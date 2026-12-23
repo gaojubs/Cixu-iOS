@@ -138,7 +138,7 @@ export function MainPages({route,setRoute,onSearch,...props}) {
         return <Animated.View key={name} accessibilityElementsHidden={!current} importantForAccessibility={current?'auto':'no-hide-descendants'}
           pointerEvents={current?'auto':'none'} style={[StyleSheet.absoluteFill,!shown&&{display:'none'},
             {transform:[{translateX:position}]}]}>
-          <Scene route={i}/>
+          <Scene home={i===0}/>
           <View style={styles.width}>
             <Page {...props} onSearch={onSearch} onRoute={choose}
               onScroll={e=>{scroll.current[i]=Math.max(0,e.nativeEvent.contentOffset.y);}}/>

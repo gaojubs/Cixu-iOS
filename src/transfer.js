@@ -24,7 +24,11 @@ async function pickFile(backup) {
   const selection = await picker.getDocumentAsync({multiple:false,type:'*/*',copyToCacheDirectory:true});
   if (selection.canceled) return null;
   const asset = selection.assets[0];
-  return {filename:asset.name,text:await new File(asset.uri).text()};
+  try { return {filename:asset.name,text:await new File(asset.uri).text()}; }
+  catch {
+    throw new Error(backup ? '无法读取这个文件，请选择词序导出的 JSON 备份。' :
+      '无法读取这个文件的文字编码，请在表格软件中另存为 CSV UTF-8 后再导入。');
+  }
 }
 
 function parseFileJSON(text) {
@@ -39,7 +43,7 @@ async function pickWords() {
   let deck = filename.replace(/\.[^.]+$/,'').trim() || '我的词库';
   if (/\.json$/i.test(filename) || /^\s*\{/.test(text)) {
     const data = parseFileJSON(text);
-    if (data?.format === 'lexiloop-backup') throw new Error('这是完整备份，请从「恢复备份」打开。');
+    if (data?.format === 'lexiloop-backup') throw new Error('这是完整备份，请在设置里点「从备份恢复」。');
     if (typeof data?.deck === 'string' && data.deck.trim()) deck = data.deck.trim();
   }
   const parsed = importer.parse(text,filename);

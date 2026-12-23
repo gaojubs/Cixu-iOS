@@ -1,10 +1,10 @@
-import React, {createContext, useContext, useEffect, useLayoutEffect, useRef, useState} from 'react';
+import React, {createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {
-  AccessibilityInfo, Animated, PanResponder, Platform, Pressable, StyleSheet, Text,
+  AccessibilityInfo, Animated, Appearance, Easing, PanResponder, Platform, Pressable, StyleSheet, Text,
   useColorScheme, View,
 } from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {GlassField} from './GlassField';
+import {GlassField,Wash} from './GlassField';
 import {GlassView, isLiquidGlassAvailable} from 'expo-glass-effect';
 import {BlurView} from 'expo-blur';
 import {SvgXml} from 'react-native-svg';
@@ -36,6 +36,11 @@ export function ThemeProvider({children}) {
   const insets=useSafeAreaInsets();
   const dark=appearance.scheme==='auto'?scheme==='dark':appearance.scheme==='dark';
   useLayoutEffect(()=>setFeedbackMode(appearance.haptics),[appearance.haptics]);
+  // Panels, menus and the keyboard belong to UIKit. Tell it too, or a panel
+  // hardly dims a page that is dark while the system is light.
+  useLayoutEffect(()=>{
+    if (!web) Appearance.setColorScheme(appearance.scheme==='auto'?'unspecified':appearance.scheme);
+  },[appearance.scheme]);
   const setOption=(key,value)=>{
     if (key==='haptics') setFeedbackMode(value,true);
     setAppearance(prev=>!Object.hasOwn(prev,key)||prev[key]===value?prev:readAppearance({...prev,[key]:value}));
@@ -79,6 +84,69 @@ export function ThemeProvider({children}) {
 }
 
 export {feedback};
+
+// Everything in a panel stands on the panel, not on the page behind it.
+export function OnPanel({children}) {
+  const t=useTheme();
+  const value=useMemo(()=>({...t,paper:t.panel,card:t.panelCard}),[t]);
+  return <Theme.Provider value={value}>{children}</Theme.Provider>;
+}
+
+// A word card or a message lies on the text of the page for a moment, so it is
+// solid. Glass is not even drawn in a view that fades in from nothing.
+export function Raised({children,style=undefined}) {
+  const t=useTheme();
+  return <View style={[{backgroundColor:t.raised,borderColor:t.line,borderWidth:StyleSheet.hairlineWidth,
+    borderRadius:22,borderCurve:'continuous',boxShadow:t.shadow},style]}>{children}</View>;
+}
+
+// Text that scrolls fades at the edge of its area. Cut off, it would look like
+// it slides below something that nobody can see.
+export function Fade({edge,color}) {
+  return <Wash angle={edge==='top'?180:0} colors={[color,color+'00']}
+    style={{position:'absolute',left:0,right:0,height:20,[edge]:0}}/>;
+}
+
+// What is being pressed looks the same everywhere: text and rows, or a picture.
+export const pressedText={opacity:.5};
+const pressedTile={opacity:.7};
+
+// A picture to choose in a list of SwiftUI. Such a list does not take a touch
+// away from React Native when it starts to scroll, so a finger that has moved
+// has chosen nothing.
+export function Tile({onPress,style=undefined,...props}) {
+  const start=useRef(null);
+  return <Pressable {...props} style={({pressed})=>[style,pressed&&pressedTile]}
+    onPressIn={event=>{start.current=event.nativeEvent;}} onPress={({nativeEvent:end})=>{
+      const from=start.current;
+      start.current=null;
+      if (!from||!(Math.hypot(end.pageX-from.pageX,end.pageY-from.pageY)>9)) onPress();
+    }}/>;
+}
+
+// Most waits are over before anyone could read about them. A sign that appears
+// at once would only flicker.
+export function Late({children}) {
+  const [due,setDue]=useState(false);
+  useEffect(()=>{
+    const timer=setTimeout(()=>setDue(true),600);
+    return ()=>clearTimeout(timer);
+  },[]);
+  return due?children:null;
+}
+
+// A mark that shows what was chosen. With Reduce Motion it only fades.
+export function Appear({shown,style=undefined,children=null}) {
+  const {lessMotion}=useTheme();
+  const stage=useRef(new Animated.Value(shown?1:0)).current;
+  useEffect(()=>{
+    const motion=Animated.timing(stage,{toValue:shown?1:0,duration:160,easing:Easing.out(Easing.cubic),useNativeDriver:!web});
+    motion.start();
+    return ()=>motion.stop();
+  },[stage,shown]);
+  return <Animated.View pointerEvents="none" style={[style,{opacity:stage,
+    transform:[{scale:lessMotion?1:stage.interpolate({inputRange:[0,1],outputRange:[.94,1]})}]}]}>{children}</Animated.View>;
+}
 
 const icons={'sunrise':'sunrise','sun.max':'sun','chart.bar':'chart','chart.xyaxis.line':'activity','book':'book',
   'slider.horizontal.3':'tune','gearshape':'tune','magnifyingglass':'search','speaker.wave.2':'volume',
@@ -132,7 +200,7 @@ export function IconButton({name,label,onPress,disabled=false,size=20,glass=fals
   if (apple) return <apple.IconButton {...{t,name,label,onPress,disabled,size,glass,color,style}}/>;
   const glyph=<Glyph name={name} size={size} color={color||t.ink}/>;
   return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label}
-    style={({pressed})=>[styles.hit,style,{opacity:disabled?.38:pressed?.54:1}]}>
+    style={({pressed})=>[styles.hit,style,{opacity:disabled?.38:1},pressed&&pressedText]}>
     {glass?<Glass style={styles.hit} radius={23}>{glyph}</Glass>:glyph}
   </Pressable>;
 }
@@ -141,9 +209,8 @@ export function Action({title,onPress,disabled=false,primary=false,style=undefin
   if (apple) return <apple.Action {...{t,title,onPress,disabled,primary,style,icon,accessibilityLabel}}/>;
   const color=primary?t.buttonInk:t.ink;
   return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel||title} disabled={disabled}
-    onPress={onPress} style={({pressed})=>[styles.button,{backgroundColor:primary?t.accent:t.reduceGlass?t.soft:undefined,
+    onPress={onPress} style={({pressed})=>[styles.button,{backgroundColor:primary?t.accent:t.soft,
       opacity:disabled?.46:pressed?.83:1,transform:[{scale:pressed?.983:1}]},style]}>
-    {!primary&&!t.reduceGlass&&<Glass radius={27} style={StyleSheet.absoluteFill}/>}
     {icon && <Glyph name={icon} size={19} color={color}/>}
     <Text adjustsFontSizeToFit numberOfLines={1} style={{fontFamily:t.body,fontWeight:'600',fontSize:17,color}}>{title}</Text>
   </Pressable>;
@@ -175,10 +242,10 @@ export function Row({label,detail=undefined,onPress=undefined,icon=undefined,chi
   </Wrapper>;
 }
 
-export function Scene({route=0,practice=false}) {
+// The background of a page. Only the first page shows the whole picture.
+export function Scene({home=false}) {
   const t=useTheme();
-  return <GlassField dark={t.dark} solid={t.reduceGlass} home={route===0&&!practice} reading={practice}
-    wallpaper={t.wallpaper} reducedMotion={t.lessMotion}/>;
+  return <GlassField dark={t.dark} solid={t.reduceGlass} home={home} wallpaper={t.wallpaper} reducedMotion={t.lessMotion}/>;
 }
 
 export function Progress({value,label}) {
@@ -265,7 +332,7 @@ function VisualPicker({items,value,onChange,style,accessibilityLabel}) {
   return <View collapsable={false} style={[styles.picker,{backgroundColor:t.soft},style]} accessibilityLabel={accessibilityLabel}
     onLayout={e=>{const w=e.nativeEvent.layout.width;width.current=Math.max(1,w);setSize(w);}} {...responder.panHandlers}>
     {size>0&&<Animated.View pointerEvents="none" style={{position:'absolute',left:3,top:3,bottom:3,
-      width:size/items.length-6,transform:[{translateX:x}]}}><Glass radius={17} style={{flex:1}}/></Animated.View>}
+      width:size/items.length-6,transform:[{translateX:x}]}}><View style={{flex:1,borderRadius:17,borderCurve:'continuous',backgroundColor:t.dark?'#5b6c82':'#ffffff'}}/></Animated.View>}
     {items.map((item,i)=><Pressable key={item.id} accessibilityRole="radio" accessibilityState={{checked:value===item.id}}
       accessibilityLabel={item.title} style={[styles.choice,{width:`${100/items.length}%`}]}
       onTouchStart={({nativeEvent:{locationX}})=>{

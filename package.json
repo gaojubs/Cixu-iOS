@@ -4,7 +4,7 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "test": "node --test tests/data.cjs tests/reading.cjs tests/library.cjs tests/round.cjs tests/routing.cjs tests/feedback.cjs tests/surfaces.cjs tests/chartSelection.cjs tests/studySwipe.cjs tests/lookupGesture.cjs tests/tabSwipe.cjs tests/updates.cjs tests/widgets.cjs tests/widgetLinks.cjs tests/icons.cjs tests/appearance.cjs tests/exampleStorage.cjs tests/exampleWords.cjs tests/searchNotebook.cjs tests/searchUndo.cjs",
+    "test": "node --test tests/data.cjs tests/reading.cjs tests/library.cjs tests/round.cjs tests/routing.cjs tests/sheets.cjs tests/feedback.cjs tests/surfaces.cjs tests/chartSelection.cjs tests/studySwipe.cjs tests/lookupGesture.cjs tests/tabSwipe.cjs tests/updates.cjs tests/widgets.cjs tests/widgetLinks.cjs tests/icons.cjs tests/appearance.cjs tests/exampleStorage.cjs tests/exampleWords.cjs tests/searchNotebook.cjs tests/searchUndo.cjs",
     "check:ios": "tsc -p tsconfig.apple.json",
     "start": "node start-iphone.cjs",
     "ios": "node start-iphone.cjs",

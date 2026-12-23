@@ -3,7 +3,7 @@ import {
   Alert, Animated, Easing, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View,
   useWindowDimensions,
 } from 'react-native';
-import { fittedHeading, Glass, Glyph, useTheme } from './ui';
+import { Fade, fittedHeading, Glyph, pressedText, Raised, useTheme } from './ui';
 import { feedback } from './feedback';
 import { readingExamples, studyExamples, isTarget, concealedMatch, lookup, partsOfSpeech } from './dictionary';
 import { exampleEntry, existingWord, isNotebookWord, normalize } from './exampleWords';
@@ -118,35 +118,46 @@ function Source({ source }) {
 }
 
 function Attribution({ rows, onMore }) {
-  const { body, muted, accent } = useTheme();
+  const { body, muted, accent, lessMotion } = useTheme();
   const [expanded, setExpanded] = useState(false);
+  const turn = useRef(new Animated.Value(0)).current;
+  function toggle() {
+    if (!expanded) feedback('select');
+    setExpanded(!expanded);
+    Animated.timing(turn, {
+      toValue: expanded ? 0 : 1, duration: lessMotion ? 0 : 160,
+      easing: Easing.out(Easing.cubic), useNativeDriver: Platform.OS !== 'web',
+    }).start();
+  }
   const credited=rows.some(row=>row.source);
   if (!credited && !onMore) return null;
   return (
     <View style={styles.attribution}>
       <View style={styles.references}>
-      {onMore ? <Pressable onPress={onMore} style={styles.more} accessibilityRole="button">
+      {onMore ? <Pressable onPress={onMore} style={({pressed})=>[styles.more,pressed&&pressedText]} accessibilityRole="button">
         <Text style={[styles.caption, { color: accent, fontFamily: body }]}>完整词条</Text>
         <Glyph name="chevron.right" size={12} color={accent} />
       </Pressable> : null}
       {credited ? <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded }}
-        style={styles.disclosure}
-        onPress={() => setExpanded(!expanded)}
+        style={({ pressed }) => [styles.disclosure, pressed && pressedText]}
+        onPress={toggle}
       >
         <Text style={[styles.caption, { fontFamily: body, color: muted }]}>例句出处</Text>
-        <Glyph name={expanded ? 'chevron.up' : 'chevron.down'} size={11} color={muted} />
+        <Animated.View style={{ transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] }) }] }}>
+          <Glyph name="chevron.down" size={11} color={muted} />
+        </Animated.View>
       </Pressable>:null}
       </View>
-      {expanded && rows.map(({ source }, index) => source ? (
+      {expanded ? <Animated.View style={{ opacity: turn }}>{rows.map(({ source }, index) => source ? (
         <Text key={index} style={[styles.source, { color: muted, fontFamily: body }]}>
           {rows.length > 1 ? '例句 ' + (index + 1) + '　' : null}
           <Source source={source} />
           {source.zhSimplified ? ' · 繁体转简体' : null}
           {source.enEdited || source.zhEdited ? ' · 已编辑' : null}
         </Text>
-      ) : null)}
+      ) : null)}</Animated.View> : null}
     </View>
   );
 }
@@ -176,7 +187,7 @@ function Definition({ meaning, compact, detail }) {
   );
 }
 
-function Sentence({ text, headword, concealed, onWord, compact }) {
+function Sentence({ text, headword, concealed, onWord, compact, lookedUp = null }) {
   const { ink, accent, serif } = useTheme();
   let cursor = 0;
   return (
@@ -197,7 +208,8 @@ function Sentence({ text, headword, concealed, onWord, compact }) {
         return (
           <Text
             key={index}
-            style={target && { color: accent, fontWeight: '600' }}
+            style={[target && { color: accent, fontWeight: '600' }, offset === lookedUp && styles.lookedUp,
+              offset === lookedUp && { textDecorationColor: accent }]}
             suppressHighlighting={!!locked}
             accessibilityRole={locked ? undefined : 'button'}
             onPress={locked ? undefined : event => onWord(token, event.nativeEvent, offset)}
@@ -211,7 +223,7 @@ function Sentence({ text, headword, concealed, onWord, compact }) {
 }
 
 function WordPeek({ result, cards, onDetail, onDismiss, addFromExample, notebookDeck, busy }) {
-  const { ink, muted, accent, serif, body, paper, lessMotion, reduceGlass } = useTheme();
+  const { ink, muted, accent, serif, body, lessMotion } = useTheme();
   const entrance=useRef(new Animated.Value(lessMotion?1:0)).current;
   useEffect(()=>{
     if(lessMotion){entrance.setValue(1);return;}
@@ -253,43 +265,45 @@ function WordPeek({ result, cards, onDetail, onDismiss, addFromExample, notebook
       {text:'取消',style:'cancel'},{text:'加入',onPress:save},
     ],'plain-text');
   }
-  const width = Math.min(314, bounds.width - 32);
-  const left = Math.max(16, Math.min(x - width / 2, bounds.width - width - 16));
-  const top = y > height + 28 ? y - height - 20 : Math.max(4, Math.min(y + 22, bounds.height - height - 4));
+  // Wider than the text below it on both sides, so that no line looks out from
+  // behind the card. Its own text continues the column of the page.
+  const width = Math.min(440, bounds.width - 16);
+  const left = Math.max(8, Math.min(x - width / 2, bounds.width - width - 8));
+  const above = y > height + 28;
+  const top = above ? y - height - 20 : Math.max(4, Math.min(y + 22, bounds.height - height - 4));
   const pos = item && partsOfSpeech(item);
   return (
     <View style={StyleSheet.absoluteFill} accessibilityViewIsModal onAccessibilityEscape={onDismiss}>
       <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="收起查词" onPress={onDismiss} />
       <Animated.View style={{position:'absolute',left,top,width,opacity:entrance,
-        transform:[{scale:entrance.interpolate({inputRange:[0,1],outputRange:[.94,1]})}]}}
+        transformOrigin:[x-left,above?'100%':0,0],transform:[{scale:entrance.interpolate({inputRange:[0,1],outputRange:[.94,1]})}]}}
         onLayout={e=>setHeight(e.nativeEvent.layout.height)}>
-        <Glass radius={24} style={styles.peek}>
-          <View style={[styles.peekInner,{backgroundColor:reduceGlass?paper:paper+(Platform.OS==='web'?'f4':'62')}]}>
-            <View style={styles.peekTop}>
-              <Text numberOfLines={1} style={[styles.peekWord, { fontFamily: serif, color: ink }]}>{item?.word || token}</Text>
-              {pos ? <Text numberOfLines={1} style={[styles.peekPos, { color: muted, fontFamily: body }]}>{pos}</Text> : null}
-              {item || existing ? (
-                <Pressable accessibilityRole="button" accessibilityLabel={'查看 ' + (existing||item).word + ' 的完整词条'}
-                  disabled={busy||saving} onPress={() => onDetail(existing||item)} style={styles.peekJump}>
-                  <Glyph name="arrow.up.right" size={18} color={accent} />
-                </Pressable>
-              ) : null}
-            </View>
-            <ScrollView style={{maxHeight:Math.max(24,bounds.height-112)}} bounces={false}>
-              <Text numberOfLines={4} style={[styles.peekGloss, { color: ink, fontFamily: body }]}>{item?.meaning || existing?.meaning || message}</Text>
-            </ScrollView>
-            <Pressable accessibilityRole={saved?'text':'button'} accessibilityLabel={status}
-              accessibilityHint={saved?existing?.deck:'保存到'+notebookDeck+'，后续学新词时优先安排'}
-              accessibilityState={{disabled,busy:saving}} accessibilityLiveRegion="polite"
-              disabled={disabled} onPress={add} style={({pressed})=>[styles.peekAdd,pressed&&styles.pressed]}>
-              <Glyph name={saved?'checkmark':'plus'} size={17} color={saved?muted:accent}/>
-              <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3}
-                style={[styles.caption,{fontFamily:body,color:saved?muted:accent,fontWeight:'600'}]}>{status}</Text>
-              <Text numberOfLines={1} maxFontSizeMultiplier={1.25}
-                style={[styles.peekDeck,{fontFamily:body,color:muted}]}>{subtitle}</Text>
-            </Pressable>
+        <Raised style={styles.peek}>
+          <View style={styles.peekTop}>
+            <Text numberOfLines={1} style={[styles.peekWord, { fontFamily: serif, color: ink }]}>{item?.word || token}</Text>
+            {pos ? <Text numberOfLines={1} style={[styles.peekPos, { color: muted, fontFamily: body }]}>{pos}</Text> : null}
+            {item || existing ? (
+              <Pressable accessibilityRole="button" accessibilityLabel={'查看 ' + (existing||item).word + ' 的完整词条'}
+                disabled={busy||saving} onPress={() => onDetail(existing||item)}
+                style={({pressed})=>[styles.peekJump,pressed&&pressedText]}>
+                <Glyph name="arrow.up.right" size={18} color={accent} />
+              </Pressable>
+            ) : null}
           </View>
-        </Glass>
+          <ScrollView style={{maxHeight:Math.max(24,bounds.height-112)}} bounces={false}>
+            <Text numberOfLines={4} style={[styles.peekGloss, { color: ink, fontFamily: body }]}>{item?.meaning || existing?.meaning || message}</Text>
+          </ScrollView>
+          <Pressable accessibilityRole={saved?'text':'button'} accessibilityLabel={status}
+            accessibilityHint={saved?existing?.deck:'保存到'+notebookDeck+'，后续学新词时优先安排'}
+            accessibilityState={{disabled,busy:saving}} accessibilityLiveRegion="polite"
+            disabled={disabled} onPress={add} style={({pressed})=>[styles.peekAdd,pressed&&pressedText]}>
+            <Glyph name={saved?'checkmark':'plus'} size={17} color={saved?muted:accent}/>
+            <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3}
+              style={[styles.caption,{fontFamily:body,color:saved?muted:accent,fontWeight:'600'}]}>{status}</Text>
+            <Text numberOfLines={1} maxFontSizeMultiplier={1.25}
+              style={[styles.peekDeck,{fontFamily:body,color:muted}]}>{subtitle}</Text>
+          </Pressable>
+        </Raised>
       </Animated.View>
     </View>
   );
@@ -315,7 +329,7 @@ function Listen({ label, onPress, pronunciation = null, sentence = false, iconOn
       onPressOut={() => press(false)}
       onPress={() => { feedback('select'); onPress(); }}
       style={({ pressed }) => [sentence ? styles.sentenceAudio : styles.pronunciation, iconOnly && styles.listenOnly,
-        pressed && styles.audioPressed]}
+        pressed && pressedText]}
     >
       {pronunciation ? <Text style={[styles.phonetic, { color: muted }]}>{pronunciation}</Text> : null}
       <Animated.View style={!lessMotion && { transform: [{
@@ -345,7 +359,7 @@ function ExampleSwitch({ active, total, onPress }) {
       accessibilityLabel={'换一句，当前第 ' + (active + 1) + ' 句，共 ' + total + ' 句'}
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => [styles.switchExample, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.switchExample, pressed && pressedText]}
     >
       <Text style={[styles.counter, { color: muted, fontFamily: body }]}>
         <Text style={{ color: accent, fontWeight: '600' }}>{active + 1}</Text> / {total}
@@ -393,9 +407,9 @@ function Headword({ card, onSpeak, detail, compact }) {
 export function StudyReading({
   card, state, revealed, detail = false, protectedWord, onSpeak, onDetail,
   notebookDeck, addFromExample, busy,
-  onPeekChange, exampleIndex = 0, reduceMotion, scrollRef, children, direction = 0,
+  onPeekChange, exampleIndex = 0, reduceMotion, scrollRef, children, direction = 0, inset = 0,
 }) {
-  const { body, muted, accent } = useTheme();
+  const { body, muted, accent, paper } = useTheme();
   const { height, fontScale } = useWindowDimensions();
   const box = useRef(null);
   const ownScroll = useRef(null);
@@ -407,7 +421,8 @@ export function StudyReading({
   const active = rows.length ? (exampleIndex + exampleStep) % rows.length : 0;
   const displayed = detail ? rows : rows.slice(active, active + 1);
   const concealed = protectedWord || (!revealed ? card.word : '');
-  const meaning = detail ? card.meaning : displayed[0]?.sense || card.meaning.trim().match(/^[^。\n]+。?/)?.[0] || card.meaning;
+  // Only an example picks one sense out of an entry. Without one, show them all.
+  const meaning = detail || !displayed.length ? card.meaning : displayed[0].sense || card.meaning.trim().match(/^[^。\n]+。?/)?.[0] || card.meaning;
   const animate = !reduceMotion && !detail;
   const atStart = useRef(revealed);
   const resumed = useRef(revealed);
@@ -467,7 +482,7 @@ export function StudyReading({
         token, item, message, row, offset,
         x: Number.isFinite(pageX) ? pageX - left : width / 2,
         y: Number.isFinite(pageY) ? pageY - top : visibleHeight / 2,
-        bounds: { width, height: visibleHeight },
+        bounds: { width, height: visibleHeight - inset },
       });
     });
   }
@@ -496,7 +511,7 @@ export function StudyReading({
     <View ref={box} style={styles.reading} collapsable={false} onLayout={dismissPeek}>
       <ScrollView
         ref={scroll}
-        contentContainerStyle={[styles.paper, { paddingTop }]}
+        contentContainerStyle={[styles.paper, { paddingTop, paddingBottom: 28 + inset }]}
         showsVerticalScrollIndicator={false}
         directionalLockEnabled
         contentInsetAdjustmentBehavior="never"
@@ -535,7 +550,8 @@ export function StudyReading({
                     </View>
                   ) : null}
                   <Sentence text={row.en} headword={card.word} concealed={concealed}
-                    onWord={(token,event,offset)=>inspect(token,event,row,offset)} compact={compact} />
+                    onWord={(token,event,offset)=>inspect(token,event,row,offset)} compact={compact}
+                    lookedUp={peek?.row === row ? peek.offset : null} />
                   <Insert animate={revealMotion} content={revealed && !(protectedWord && card.fromExample) && (row.zh || (!detail && row.usage)) ? (
                     <Text style={[styles.translation, compact && styles.translationCompact, { fontFamily: body, color: muted }]}>
                       {!detail&&row.usage ? <Text style={{ color: accent, fontWeight: '600' }}>{row.usage}{row.zh ? '　' : ''}</Text> : null}
@@ -558,6 +574,7 @@ export function StudyReading({
           </Insert>
         </Animated.View>
       </ScrollView>
+      <Fade edge={detail ? 'top' : 'bottom'} color={paper} />
       {peek ? <WordPeek result={peek} cards={state.cards} onDetail={showDetail} onDismiss={dismissPeek}
         {...{addFromExample,notebookDeck,busy}} /> : null}
     </View>
@@ -566,7 +583,7 @@ export function StudyReading({
 
 const styles = StyleSheet.create({
   reading: { flex: 1 },
-  paper: { paddingHorizontal: 24, paddingBottom: 28 },
+  paper: { paddingHorizontal: 24 },
   measuring: { position: 'absolute', top: 0, left: 0, right: 0 },
   pronunciation: { minHeight: 44, minWidth: 44, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 13 },
   phonetic: { flexShrink: 1, fontSize: 18, lineHeight: 26, letterSpacing: .15 },
@@ -579,10 +596,9 @@ const styles = StyleSheet.create({
   detailExample: { marginTop: 15 },
   root: { marginTop: 14 },
   exampleControls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, columnGap: 16 },
-  pressed: { opacity: .46 },
-  audioPressed: { opacity: .58 },
   sentenceAudio: { flexDirection: 'row', alignItems: 'center', minHeight: 44, gap: 7 },
-  listenOnly: { width: 44, justifyContent: 'center', marginRight: -10 },
+  // The symbol, not its larger target, ends at the edge of the text.
+  listenOnly: { width: 44, justifyContent: 'center', marginRight: -13 },
   switchExample: { flexDirection: 'row', alignItems: 'center', gap: 11, minHeight: 44, minWidth: 62, paddingLeft: 10 },
   counter: { fontSize: 14, lineHeight: 21, fontVariant: ['tabular-nums'] },
   pages: { flexDirection: 'row', gap: 6, paddingHorizontal: 2 },
@@ -602,13 +618,14 @@ const styles = StyleSheet.create({
   disclosure: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44 },
   caption: { fontSize: 14, lineHeight: 21, fontWeight: '500' },
   source: { fontSize: 13, lineHeight: 20, marginBottom: 6 },
-  peek: { overflow: 'hidden' },
-  peekInner: { paddingHorizontal: 17, paddingTop: 5, paddingBottom: 3 },
+  // The word that the open card explains.
+  lookedUp: { textDecorationLine: 'underline' },
+  peek: { paddingHorizontal: 16, paddingTop: 5, paddingBottom: 3 },
   peekAdd: {flexDirection:'row',alignItems:'center',gap:5,minHeight:44,marginTop:3},
   peekDeck: {flex:1,marginLeft:6,textAlign:'right',fontSize:12,lineHeight:18},
   peekTop: { flexDirection: 'row', alignItems: 'center', minHeight: 42 },
   peekWord: { fontSize: 21, fontWeight:'600', letterSpacing: -.3, flexShrink: 1 },
   peekPos: { marginLeft: 9, fontSize: 13, flexShrink: 1 },
-  peekJump: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: 'auto', marginRight: -10 },
+  peekJump: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: 'auto', marginRight: -13 },
   peekGloss: { fontSize: 15, lineHeight: 22 },
 });

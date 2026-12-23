@@ -18,7 +18,7 @@ test('home, quick start and group summary choose the same deck and never pad a s
   assert.equal(plan.preferred,'review');
   assert.equal(plan.review.left,2);
   assert.equal(plan.learn.left,19);
-  assert.equal(actionTitle(plan.review),'复习旧词 · 2 词');
+  assert.equal(actionTitle(plan.review),'复习 · 2 词');
   assert.equal(plan.review.first.id,late.id);
   const [auto]=beginSession(s,[],undefined,now);
   assert.deepEqual(auto.items.map(q=>q.id),[late.id,lessLate.id]);

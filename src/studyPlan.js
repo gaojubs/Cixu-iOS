@@ -87,10 +87,10 @@ function actionTitle(option) {
   const {mode,saved,size}=option;
   if (saved) {
     if (saved.items[saved.position].practice) return '继续练错词';
-    if (saved.mode==='mix') return '继续原来这组';
-    return mode==='review'?'继续复习':'继续背新词';
+    if (saved.mode==='mix') return '继续上次练习';
+    return mode==='review'?'继续复习':'继续学新词';
   }
-  return (mode==='review'?'复习旧词':'背新词')+' · '+size+' 词';
+  return (mode==='review'?'复习':'学新词')+' · '+size+' 词';
 }
 
 module.exports={studyPlan,beginSession,loadSessions,saveSessions,refreshSessions,nextOption,actionTitle};

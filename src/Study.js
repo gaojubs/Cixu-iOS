@@ -116,7 +116,7 @@ function Decision({ movement, reduced, onForgot, onKnow, busy }) {
   return (
     <View style={styles.actions}>
       <Animated.View style={emphasis(-1)}>
-        <Action title="没想起" icon="questionmark.circle" onPress={onForgot} disabled={busy} primary={false} style={styles.action} />
+        <Action title="不认识" icon="questionmark.circle" onPress={onForgot} disabled={busy} primary={false} style={styles.action} />
       </Animated.View>
       <Animated.View style={emphasis(1)}>
         <Action title="认识" icon="checkmark.circle" onPress={onKnow} disabled={busy} primary style={styles.action} />
@@ -127,13 +127,13 @@ function Decision({ movement, reduced, onForgot, onKnow, busy }) {
 
 function Continue({ lastGrade, onContinue, onRate, busy }) {
   const missed = lastGrade === 1;
-  const label = missed ? '其实认识' : '没想起';
+  const label = missed ? '改为认识' : '改为不认识';
   return (
     <View style={styles.actions}>
       <TextButton
         title={label}
         correction
-        accessibilityLabel={missed ? '改判为认识' : '改判为没想起'}
+        accessibilityLabel={missed ? '改为认识' : '改为不认识'}
         disabled={busy}
         onPress={() => onRate(missed ? 3 : 1)}
       />
@@ -167,7 +167,7 @@ export function Study({
 }) {
   const { top, bottom, muted, body, lessMotion: reduced } = useTheme();
   const { height } = useWindowDimensions();
-  const title = mode === 'retry' ? '再练错词' : mode === 'review' ? '复习' : mode === 'learn' ? '学新词' : '练习';
+  const title = mode === 'retry' ? '重练错词' : mode === 'review' ? '复习' : mode === 'learn' ? '学新词' : '练习';
   const completed = revealed ? index + 1 : index;
   const teachGesture = height >= 680 && !revealed && !index && !state.events.length;
   const key = card.id + '/' + index + '/' + exampleIndex;
@@ -197,7 +197,7 @@ export function Study({
       </View>
       <View style={styles.dock}>
         {teachGesture ? (
-          <Text style={[styles.gestureTip, { color: muted, fontFamily: body }]}>左滑没想起，右滑认识</Text>
+          <Text style={[styles.gestureTip, { color: muted, fontFamily: body }]}>左滑不认识，右滑认识</Text>
         ) : null}
         <DockTransition key={revealed ? 'answer' : 'question'} reduced={reduced}>
           {revealed
@@ -212,7 +212,7 @@ export function Study({
 function cardStatus(card) {
   const kind = status(card);
   if (kind === 'familiar') return '熟词 · 已停止复习';
-  if (kind === 'graduated') return '已过关';
+  if (kind === 'graduated') return '已掌握';
   if (kind === 'new') return '新词';
   const due = card.schedule.due;
   if (due <= Date.now()) return '待复习';
@@ -223,7 +223,7 @@ function cardStatus(card) {
 function confirmChange(card, kind, action, dark) {
   const deleting=kind==='delete';
   Alert.alert(deleting?'删除「'+card.word+'」？':'重新学习「'+card.word+'」？',
-    deleting?'这个词和所有学习记录都会被删除。':'这个词的自测记录会被清除，重新作为新词学习。',
+    deleting?'这个词和所有学习记录都会被删除。':'这个词的学习记录会被清除，重新作为新词学习。',
     [{text:'取消',style:'cancel'},{text:deleting?'删除':'重置',style:'destructive',onPress:action}],
     {userInterfaceStyle:dark?'dark':'light'});
 }
@@ -253,20 +253,20 @@ function WordActions({ card, state, onFamiliar, onRegrade, onUndo, onReset, onDe
       </View>
       {!card.familiar && (
         <>
-          <Text style={[styles.note, { color: muted, fontFamily: body }]}>{hasRating ? '上次自测' : '记录第一次自测'}</Text>
+          <Text style={[styles.note, { color: muted, fontFamily: body }]}>{hasRating ? '上次结果' : '认识这个词吗？'}</Text>
           <GradeChoice selectedGrade={latest?.grade} {...{ hasRating, busy, onRegrade }} />
         </>
       )}
       {Platform.OS==='ios' ? (
         hasRating && !card.familiar ? <View style={styles.links}>
-          <TextButton title="撤销上次自测" onPress={onUndo} disabled={busy}/>
+          <TextButton title="撤销上次结果" onPress={onUndo} disabled={busy}/>
         </View> : null
       ) : confirmation ? (
         <View style={styles.confirmation} onLayout={onConfirmLayout}>
           <Text accessibilityRole="alert" style={[styles.message, { fontFamily: body, color: ink }]}>
             {remove
               ? '删除 ' + card.word + ' 和它的全部学习记录？'
-              : '清除 ' + card.word + ' 的全部自测记录，重新作为新词学习？'}
+              : '清除 ' + card.word + ' 的全部学习记录，重新作为新词学习？'}
           </Text>
           <View style={styles.links}>
             <TextButton title="取消" disabled={busy} onPress={() => setConfirmation(null)} />
@@ -275,7 +275,7 @@ function WordActions({ card, state, onFamiliar, onRegrade, onUndo, onReset, onDe
         </View>
       ) : (
         <View style={styles.links}>
-          {hasRating && !card.familiar ? <TextButton title="撤销上次自测" onPress={onUndo} disabled={busy} /> : null}
+          {hasRating && !card.familiar ? <TextButton title="撤销上次结果" onPress={onUndo} disabled={busy} /> : null}
           {card.schedule ? <TextButton title="重置为新词" disabled={busy} onPress={() => setConfirmation('reset')} /> : null}
           <TextButton title="删除词条" color={warning} disabled={busy} onPress={() => setConfirmation('delete')} />
         </View>
@@ -292,7 +292,7 @@ export function WordDetail({
   const reading = useRef(null);
   const key = card.id || card.word;
   return (
-    <View style={[styles.page, { paddingTop: 9, paddingBottom: Math.max(10, bottom) }]} onAccessibilityEscape={onClose}>
+    <View style={[styles.page, { paddingTop: 12 }]} onAccessibilityEscape={onClose}>
       {Platform.OS==='ios'?<DetailHeader {...{card,nested,onClose,onEdit,busy}}
         onReset={()=>confirmChange(card,'reset',onReset,dark)}
         onDelete={onDelete?()=>confirmChange(card,'delete',onDelete,dark):undefined}/>:<View style={styles.detailHeader}>
@@ -306,6 +306,7 @@ export function WordDetail({
         revealed
         reduceMotion
         scrollRef={reading}
+        inset={Math.max(10, bottom)}
         {...{ card, state, onSpeak, onDetail, protectedWord, notebookDeck, addFromExample, busy }}
       >
         {card.id && onFamiliar ? (
@@ -323,7 +324,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   body: { flex: 1, ...Platform.select({ web: { touchAction: 'pan-y' } }) },
   page: { flex: 1, width: '100%', maxWidth: 730, alignSelf: 'center' },
-  dock: { paddingHorizontal: 22, paddingVertical: 8 },
+  dock: { paddingHorizontal: 24, paddingVertical: 8 },
   gestureTip: { fontSize: 13, lineHeight: 21, textAlign: 'center', marginBottom: 10 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   action: { minHeight: 57 },

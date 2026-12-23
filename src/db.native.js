@@ -42,13 +42,19 @@ async function read(db) {
 // builds with a small maximum parameter count.
 async function writeRows(tx, table, previous, next) {
   if (previous === next) return;
-  const before = new Map(previous.map(row => [row.id,row]));
-  const writes = [];
-  for (const row of next) {
-    if (before.get(row.id) !== row) writes.push(row);
-    before.delete(row.id);
+  let writes = [], removed = [];
+  // An answer changes one row and adds another. Look rows up by id only after
+  // some were removed or moved.
+  if (next.length >= previous.length && previous.every((row,i) => row.id === next[i].id)) {
+    writes = next.filter((row,i) => row !== previous[i]);
+  } else {
+    const before = new Map(previous.map(row => [row.id,row]));
+    for (const row of next) {
+      if (before.get(row.id) !== row) writes.push(row);
+      before.delete(row.id);
+    }
+    removed = Array.from(before.keys());
   }
-  const removed = Array.from(before.keys());
   for (let i=0; i<removed.length; i+=250) {
     const ids = removed.slice(i,i+250);
     await tx.runAsync('DELETE FROM ' + table + ' WHERE id IN (' + ids.map(() => '?').join(',') + ')',ids);

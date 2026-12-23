@@ -1,7 +1,7 @@
 import Foundation
 
 enum SharedWidgetFile {
-    private static let group = "group.org.example.cixu"
+    private static let group = "group.com.gaojunbo.cixu"
 
     // AltStore replaces the provisioning group on both bundles. Only accept
     // this app's own group, and use the system to check membership.

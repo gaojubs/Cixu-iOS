@@ -40,6 +40,9 @@ function moveLookup(drag,dy) {
 }
 
 function releaseLookup(drag,dy,vy=0) {
+  // A tap beside a panel that is already on its way out lets it go. Only a
+  // finger that moves has caught it.
+  if (drag.leaving&&Math.abs(dy)<5) return {commit:true,cue:null};
   if (drag.start==null) drag.start=drag.closing?1:0;
   const tick=moveLookup(drag,dy);
   const {closing,armed,distance,peak,threshold,ticked}=drag;

@@ -48,12 +48,13 @@ function loadBundle({asset, size}) {
 }
 
 /** @returns {Promise<boolean>} */
-export async function warmVoice() {
-  systemVoices();
+export async function warmVoice(choice = 'alba') {
   try {
-    const [file] = await Promise.all([loadBundle(words), configure()]);
+    const [file] = await Promise.all([choice === 'alba' ? loadBundle(words) : null, configure()]);
     return !!file;
   } catch { return false; }
+  // The list of voices shares a queue with the sound itself, so it comes last.
+  finally { systemVoices(); }
 }
 
 function interrupt() {

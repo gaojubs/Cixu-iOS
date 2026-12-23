@@ -1,11 +1,13 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {ActivityIndicator,Alert,AppState,Pressable,Text as Caption,View} from 'react-native';
+import {ActivityIndicator,Alert,AppState,Text as Caption,View} from 'react-native';
 import {Image} from 'expo-image';
 import {requireOptionalNativeModule} from 'expo';
-import {DisclosureGroup,HStack,Label,RNHostView,Spacer,Text} from '@expo/ui/swift-ui';
-import {font,foregroundStyle,lineLimit,minimumScaleFactor} from '@expo/ui/swift-ui/modifiers';
+import {DisclosureGroup,HStack,RNHostView,Spacer,Text,VStack} from '@expo/ui/swift-ui';
+import {font,foregroundStyle,frame,lineLimit,listRowInsets,listRowSeparator,minimumScaleFactor} from '@expo/ui/swift-ui/modifiers';
 import {feedback} from './feedback';
-import {Mark,SwiftMark} from './Symbols.ios';
+import {Mark} from './Symbols.ios';
+import {formDisclosure} from './rowStyle.ios';
+import {Appear,Tile} from './ui';
 import {iconKey,selectIcon} from './iconPolicy';
 
 const desktopIcons = {
@@ -20,10 +22,11 @@ const desktopIcons = {
 const native=requireOptionalNativeModule('CixuAppIcons');
 export const hasIconAssets=!!native;
 
-export function DesktopIcons({t,modifiers}) {
+export function DesktopIcons({t,modifiers,label}) {
   const [status,setStatus]=useState(null);
   const [pending,setPending]=useState('');
   const [narrow,setNarrow]=useState(false);
+  const [open,setOpen]=useState(false);
   const lock=useRef(false);
   const request=useRef(0);
   const refresh=useCallback(async()=>{
@@ -60,14 +63,16 @@ export function DesktopIcons({t,modifiers}) {
     }
   }
   if (!available) return null;
-  return <DisclosureGroup modifiers={modifiers}>
-    <DisclosureGroup.Label><HStack>
-      <Label title="桌面图标" icon={<SwiftMark t={t} name="app" size={19}/>}/>
-      <Spacer/>
+  return <DisclosureGroup modifiers={[formDisclosure(t),...modifiers]} isExpanded={open}
+    onIsExpandedChange={next=>{if (next) feedback('select');setOpen(next);}}>
+    <DisclosureGroup.Label><HStack spacing={8} modifiers={[frame({minHeight:32})]}>
+      {label}
+      <Spacer minLength={4}/>
       <Text modifiers={[font({textStyle:'subheadline'}),foregroundStyle(t.muted),lineLimit(1),minimumScaleFactor(.8)]}>
         {pending?'切换中…':desktopIcons[current]?.title||'自定义'}
       </Text>
     </HStack></DisclosureGroup.Label>
+    <VStack modifiers={[listRowInsets({top:2,bottom:10,leading:12,trailing:12}),listRowSeparator('hidden','top')]}>
     <RNHostView matchContents={{vertical:true}}>
       <View collapsable={false} style={{width:'100%',flexDirection:'row',flexWrap:'wrap',paddingVertical:3,rowGap:8}}
         onLayout={event=>setNarrow(event.nativeEvent.layout.width<270)}>
@@ -75,22 +80,24 @@ export function DesktopIcons({t,modifiers}) {
           const checked=id===current;
           const busy=pending===id;
           const off=!available||!!pending;
-          return <Pressable key={id} accessibilityLabel={title+'桌面图标'} accessibilityRole="radio"
+          return <Tile key={id} accessibilityLabel={title+'桌面图标'} accessibilityRole="radio"
             accessibilityState={{checked,busy,disabled:off}} disabled={off}
-            onPress={()=>select(id)} style={({pressed})=>({width:narrow?'33.33%':'16.66%',alignItems:'center',
-              minHeight:44,justifyContent:'center',opacity:pressed?.64:available?1:.46, gap:5})}>
+            onPress={()=>select(id)} style={{width:narrow?'33.33%':'16.66%',alignItems:'center',
+              minHeight:44,justifyContent:'center',gap:5}}>
             <View pointerEvents="none" style={{width:'82%',maxWidth:49,aspectRatio:1}}>
               <Image source={art} contentFit="cover" style={{width:'100%',height:'100%',borderRadius:10,borderCurve:'continuous'}}/>
-              {busy||checked?<View style={{position:'absolute',right:-3,bottom:-3,width:19,height:19,
-                borderRadius:10,backgroundColor:t.accent,alignItems:'center',justifyContent:'center',borderColor:t.paper,borderWidth:1.5}}>
-                {busy?<ActivityIndicator size="small" color={t.buttonInk}/>:<Mark name="checkmark" t={t} size={13} color={t.buttonInk}/>}
-              </View>:null}
+              <Appear shown={busy||checked} style={{position:'absolute',right:-3,bottom:-3,width:19,height:19,
+                borderRadius:10,backgroundColor:t.accent,alignItems:'center',justifyContent:'center',borderColor:t.card,borderWidth:1.5}}>
+                {busy?<ActivityIndicator size="small" color={t.buttonInk} style={{transform:[{scale:.62}]}}/>:
+                  <Mark name="checkmark" t={t} size={11} color={t.buttonInk} weight="bold"/>}
+              </Appear>
             </View>
             <Caption maxFontSizeMultiplier={1.25} numberOfLines={1} adjustsFontSizeToFit
               style={{fontSize:12,lineHeight:17,color:checked?t.accent:t.muted,fontWeight:checked?'600':'400'}}>{title}</Caption>
-          </Pressable>;
+          </Tile>;
         })}
       </View>
     </RNHostView>
+    </VStack>
   </DisclosureGroup>;
 }

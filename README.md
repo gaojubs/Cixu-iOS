@@ -31,7 +31,7 @@ npm start
 
 ### 导入自己的词库
 
-在「设置 → 添加单词与导入词库」中选择文件。支持 CSV、TSV 和 JSON。以下 CSV 使用 UTF-8 编码，第一行是列名。
+在「设置 → 添加或导入单词 → 从文件导入」中选择文件。支持 CSV、TSV 和 JSON。以下 CSV 使用 UTF-8 编码，第一行是列名。
 
 ```csv
 word,meaning

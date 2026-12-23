@@ -1,10 +1,12 @@
-import React,{useLayoutEffect,useMemo,useRef,useState} from 'react';
+import React,{memo,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Animated,Easing,Platform,Pressable,StyleSheet,View,useWindowDimensions} from 'react-native';
-import {Label,SlidePicker,useTheme} from './ui';
+import {Label,pressedText,SlidePicker,useTheme} from './ui';
 import {feedback} from './feedback';
 import {chartData,dayAt,nextDay} from './chartSelection';
 
 const web=Platform.OS==='web';
+const ease=Easing.bezier(.22,.68,.23,1);
+const quick=Easing.out(Easing.cubic);
 const periods=[{id:7,title:'7 天'},{id:14,title:'14 天'}];
 const actions=[{name:'increment',label:'下一天'},{name:'decrement',label:'前一天'}];
 
@@ -15,13 +17,43 @@ function Legend({label,count,color,review=false}){
   </View>;
 }
 
-function Bars({rows,ceiling,selected,choose,summary,t,compact}){
+// Every bar moves by itself, on the UI thread. The others step back when a day
+// is selected, and the bars of another period rise from the base line.
+function DayBar({day,h,width,strong,focus,rise,t}){
+  const strength=useRef(new Animated.Value(strong?1:.38)).current;
+  const shown=useRef(strong);
+  useLayoutEffect(()=>{
+    if(shown.current===strong)return;
+    shown.current=strong;
+    const motion=Animated.timing(strength,{toValue:strong?1:.38,duration:120,easing:quick,useNativeDriver:!web});
+    motion.start();
+    return ()=>motion.stop();
+  },[strength,strong]);
+  return <Animated.View style={[styles.bar,{height:h,width,opacity:strength,transform:[
+    {translateY:rise.interpolate({inputRange:[0,1],outputRange:[h*.49,0]})},
+    {scaleY:rise.interpolate({inputRange:[0,1],outputRange:[.02,1]})},
+  ]}]}>
+    {!!day.review&&<View style={{flex:day.review,backgroundColor:t.accent,opacity:.47}}/>}
+    {!!day.learn&&<View style={{flex:day.learn,backgroundColor:t.accent}}/>}
+    {!day.total&&<View style={{flex:1,backgroundColor:focus?t.accent:t.subtle}}/>}
+  </Animated.View>;
+}
+const Bar=memo(DayBar);
+
+function Bars({rows,ceiling,selected,choose,summary,t,compact,focus,grow}){
   const width=useRef(0);
   const touch=useRef(null);
   const cursor=useRef(new Animated.Value(0)).current;
   const [size,setSize]=useState(0);
   const count=rows.length;
   const height=compact?114:142;
+  const line=useMemo(()=>Animated.multiply(focus,.52),[focus]);
+  const rise=useRef(new Animated.Value(grow?0:1)).current;
+  useLayoutEffect(()=>{
+    const motion=Animated.timing(rise,{toValue:1,duration:220,easing:ease,useNativeDriver:!web});
+    motion.start();
+    return ()=>motion.stop();
+  },[rise]);
   function cancel(){
     if(touch.current?.moving)choose(touch.current.before,false);
     touch.current=null;
@@ -87,21 +119,16 @@ function Bars({rows,ceiling,selected,choose,summary,t,compact}){
         accessibilityActions={actions} onAccessibilityAction={e=>adjust(e.nativeEvent.actionName)} {...keyboard}>
         <View pointerEvents="none" style={[styles.columns,{height}]}>
           {[0,.5,1].map(f=><View key={f} style={[styles.grid,{top:f*height,backgroundColor:t.ink}]}/>)}
-          {selected>=0&&size>0&&<Animated.View style={[styles.guide,{backgroundColor:t.accent,
-            transform:[{translateX:cursor}]}]}/>}
+          {size>0&&<Animated.View style={[styles.guide,{backgroundColor:t.accent,
+            opacity:line,transform:[{translateX:cursor}]}]}/>}
           {rows.map((day,i)=>{
-            const focus=i===selected;
-            const active=selected<0||focus;
+            const focused=i===selected;
             const h=day.total?Math.max(3,day.total/ceiling*height):2;
             const show=count===7||step>=27||i%2===1;
             return <View style={styles.column} key={day.day}>
-              <View style={[styles.bar,{height:h,width:count===7?'47%':'57%',opacity:active?1:.38}]}>
-                {!!day.review&&<View style={{flex:day.review,backgroundColor:t.accent,opacity:.47}}/>}
-                {!!day.learn&&<View style={{flex:day.learn,backgroundColor:t.accent}}/>}
-                {!day.total&&<View style={{flex:1,backgroundColor:focus?t.accent:t.subtle}}/>}
-              </View>
+              <Bar {...{day,h,rise,t}} width={count===7?'47%':'57%'} focus={focused} strong={selected<0||focused}/>
               {show&&<Label numberOfLines={1} maxFontSizeMultiplier={1.2} style={[styles.day,
-                {fontWeight:focus?'700':'400',color:focus?t.accent:t.muted}]}>{day.axis}</Label>}
+                {fontWeight:focused?'700':'400',color:focused?t.accent:t.muted}]}>{day.axis}</Label>}
             </View>;
           })}
         </View>
@@ -115,7 +142,8 @@ function Bars({rows,ceiling,selected,choose,summary,t,compact}){
 
 // Scope a selection to this particular calendar window. Background updates
 // can refresh today's totals without disturbing the selected date.
-export function PracticeChart({days,onPeriod}){
+// A page with its own message for an empty period turns off emptyText.
+export function PracticeChart({days,onPeriod,emptyText=true}){
   const t=useTheme();
   const {width,fontScale}=useWindowDimensions();
   const narrow=width<360||fontScale>1.23;
@@ -125,6 +153,16 @@ export function PracticeChart({days,onPeriod}){
   const range=days.length+'-'+days[days.length-1].day;
   useLayoutEffect(()=>{current.current=-1;setSelected(-1);},[range]);
   const value=rows[selected]||summary;
+  const focused=selected>=0;
+  const focus=useRef(new Animated.Value(0)).current;
+  useLayoutEffect(()=>{
+    const motion=Animated.timing(focus,{toValue:focused?1:0,duration:160,easing:quick,useNativeDriver:!web});
+    motion.start();
+    return ()=>motion.stop();
+  },[focus,focused]);
+  // The chart is simply there at first. Only another period makes it move.
+  const settled=useRef(false);
+  useLayoutEffect(()=>{settled.current=true;},[]);
   function choose(i,tick=true){
     if(i===current.current)return;
     current.current=i;
@@ -135,43 +173,52 @@ export function PracticeChart({days,onPeriod}){
     accessibilityLabel="统计时段" style={narrow?styles.full:styles.picker}/>,[days.length,onPeriod,narrow]);
   return <View collapsable={false} style={styles.full}>
     {narrow&&picker}
-    <View style={[styles.header,narrow&&{marginTop:8}]}>
-      <View style={styles.grow}>
-        <Label style={{fontSize:14,color:t.muted}} numberOfLines={1} adjustsFontSizeToFit>{value.title}</Label>
-        <View style={styles.amount}>
-          <Label style={styles.total} numberOfLines={1} adjustsFontSizeToFit>{value.total}</Label>
-          <Label style={{fontSize:16,color:t.muted,fontWeight:'500'}} numberOfLines={1}>次练习</Label>
-        </View>
-      </View>
+    <View style={[styles.header,narrow&&styles.stackedHeader]}>
+      <Label style={[styles.period,{color:t.muted}]} numberOfLines={1} adjustsFontSizeToFit>{value.title}</Label>
       {!narrow&&picker}
     </View>
-    <View style={styles.legendRow}>
-      <Legend label="新词" count={value.learn} color={t.accent}/>
-      <Legend label="复习" count={value.review} color={t.accent} review/>
-      {selected>=0&&<Pressable accessibilityRole="button" accessibilityLabel="返回统计总览"
-        onPress={()=>choose(-1)} style={({pressed})=>[styles.reset,pressed&&{opacity:.45}]}>
-        <Label style={{fontSize:15,fontWeight:'500',color:t.accent}}>总览</Label>
-      </Pressable>}
-    </View>
-    {summary.total?<Bars key={range} {...{rows,ceiling,selected,choose,summary,t}} compact={narrow}/>:
-      <Label style={{fontSize:16,color:t.muted,paddingVertical:28,textAlign:'center'}}>近 {days.length} 天还没有练习</Label>}
+    {summary.total?<>
+      <View pointerEvents="none" style={[styles.amount,narrow&&styles.stackedAmount]}>
+        <Label style={styles.total} numberOfLines={1} adjustsFontSizeToFit>{value.total}</Label>
+        <Label style={{fontSize:16,color:t.muted,fontWeight:'500'}} numberOfLines={1}>次练习</Label>
+      </View>
+      <View style={styles.legendRow}>
+        <Legend label="新词" count={value.learn} color={t.accent}/>
+        <Legend label="复习" count={value.review} color={t.accent} review/>
+        <Animated.View style={[styles.reset,{opacity:focus}]} pointerEvents={focused?'auto':'none'}
+          accessibilityElementsHidden={!focused} importantForAccessibility={focused?'auto':'no-hide-descendants'}>
+          <Pressable accessibilityRole="button" accessibilityLabel="返回统计总览" disabled={!focused}
+            onPress={()=>choose(-1)} style={({pressed})=>[styles.resetButton,pressed&&pressedText]}>
+            <Label style={{fontSize:15,fontWeight:'500',color:t.accent}}>总览</Label>
+          </Pressable>
+        </Animated.View>
+      </View>
+      <Bars key={range} {...{rows,ceiling,selected,choose,summary,t,focus}} compact={narrow}
+        grow={settled.current&&!t.lessMotion}/>
+    </>:emptyText?
+      <Label style={{fontSize:16,color:t.muted,paddingVertical:28,textAlign:'center'}}>近 {days.length} 天还没有练习</Label>:null}
   </View>;
 }
 
 const styles=StyleSheet.create({
   full:{width:'100%'},grow:{flex:1},picker:{width:148},
-  header:{flexDirection:'row',alignItems:'center',gap:12},
-  amount:{flexDirection:'row',alignItems:'baseline',gap:5,marginTop:1},
+  // The date and the control share a line. The number has the next one.
+  header:{flexDirection:'row',alignItems:'center',gap:12,minHeight:44},
+  stackedHeader:{minHeight:0,marginTop:8},
+  period:{flex:1,fontSize:14},
+  amount:{flexDirection:'row',alignItems:'baseline',gap:5,marginTop:-8},
+  stackedAmount:{marginTop:1},
   total:{fontVariant:['tabular-nums'],fontSize:36,letterSpacing:-1,fontWeight:'600',flexShrink:1},
   legendRow:{flexDirection:'row',alignItems:'center',gap:18,minHeight:44,marginBottom:5},
   key:{flexDirection:'row',alignItems:'center',gap:6,flexShrink:1},
   dot:{height:9,width:9,borderRadius:5},
   legend:{fontSize:14,fontVariant:['tabular-nums'],flexShrink:1},
-  reset:{marginLeft:'auto',minHeight:44,minWidth:44,alignItems:'flex-end',justifyContent:'center'},
+  reset:{marginLeft:'auto'},
+  resetButton:{minHeight:44,minWidth:44,alignItems:'flex-end',justifyContent:'center'},
   plot:{flexDirection:'row',gap:9},
   columns:{marginTop:10,flexDirection:'row'},
   grid:{position:'absolute',left:0,right:0,height:StyleSheet.hairlineWidth,opacity:.17},
-  guide:{position:'absolute',top:-4,bottom:0,left:-.5,width:1,opacity:.52},
+  guide:{position:'absolute',top:-4,bottom:0,left:-.5,width:1},
   column:{flex:1,alignItems:'center',justifyContent:'flex-end'},
   bar:{maxWidth:28,borderTopLeftRadius:5,borderTopRightRadius:5,borderBottomLeftRadius:1.5,
     borderBottomRightRadius:1.5,borderCurve:'continuous',overflow:'hidden'},

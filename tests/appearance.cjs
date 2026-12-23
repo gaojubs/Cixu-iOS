@@ -82,3 +82,12 @@ test('unavailable, refused or unconfirmed changes cannot create a false selectio
   ios.changeIcon=async()=>{throw Error('busy');};
   await assert.rejects(selectIcon(ios,'plush'),/busy/);
 });
+
+test('gradient stops use offsets that react-native-svg accepts on iOS',()=>{
+  // ".65" parses in browsers but becomes 0 natively, cutting a hard edge
+  // across the backdrop. Keep the leading zero.
+  const source=fs.readFileSync(require.resolve('../src/GlassField.js'),'utf8');
+  const offsets=[...source.matchAll(/offset="([^"]*)"/g)].map(m=>m[1]);
+  assert.ok(offsets.length>20);
+  for (const offset of offsets) assert.match(offset,/^\d+(?:\.\d+)?%?$/,offset);
+});

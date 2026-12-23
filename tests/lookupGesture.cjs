@@ -71,3 +71,11 @@ test('interrupted spring continues at its actual position and an outward pull ha
     assert.equal(drag.value,0);
   }
 });
+
+test('a tap beside a panel that is leaving lets it go; a tap or a pull on any other panel keeps it',()=>{
+  const release=(leaving,start,dy)=>releaseLookup({...touch(true,start),leaving},dy,0).commit;
+  assert.equal(release(true,.6,0),true);     // Tapped on its way out.
+  assert.equal(release(false,.6,0),false);   // Tapped on its way in.
+  assert.equal(release(true,.6,20),false);   // Caught and pulled down again.
+  assert.equal(release(true,.6,-30),true);   // Caught and pushed up.
+});

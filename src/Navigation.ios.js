@@ -1,4 +1,4 @@
-import React,{useLayoutEffect,useMemo,useRef,useState} from 'react';
+import React,{memo,useCallback,useDeferredValue,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Keyboard,PanResponder,StyleSheet,View,useWindowDimensions} from 'react-native';
 import {Group,Host,RNHostView,TabView} from '@expo/ui/swift-ui';
 import {animation,Animation,ignoreSafeArea,tabViewStyle,tint} from '@expo/ui/swift-ui/modifiers';
@@ -18,6 +18,7 @@ const tabs=[
 const immersive=ignoreSafeArea({regions:'all',edges:'all'});
 const barStyle=tabViewStyle({type:'automatic'});
 const pageMotion=Animation.smooth({duration:.26});
+const HomePage=memo(Home),StatsPage=memo(Stats),SettingsPage=memo(Settings);
 
 // A single SwiftUI TabView owns the bar, selection and its touch handling.
 // The extra gestures are shortcuts on page content, never a second dock.
@@ -97,7 +98,14 @@ export function MainPages({route,setRoute,onSearch,panel,state,plan,now,onStart,
     return {handlers,reset};
   },[panel]);
   useLayoutEffect(()=>interaction.reset(),[interaction,route,width,height,t.reader,t.lessMotion]);
-  const common={state,plan,now,onStart,onEndPractice,onDeck,onBook,onAdd,onDetail,onSpeak,onHistory,onGoal,onData,onAbout,onSearch};
+  const go=useCallback(index=>latest.current.choose(index),[]);
+  const goHome=useCallback(()=>latest.current.choose(0),[]);
+  const onHomeScroll=useCallback(e=>{atTop.current=e.nativeEvent.contentOffset.y<2;},[]);
+  // The page in view follows every change at once. The three behind it catch
+  // up in a render of their own, which gives way to a touch.
+  const live=useMemo(()=>({state,plan,now}),[state,plan,now]);
+  const later=useDeferredValue(live);
+  const at=index=>index===route?live:later;
   return <TabMotion.Provider value={channels}>
     <View style={{flex:1,backgroundColor:t.paper}} {...interaction.handlers.panHandlers}>
     <Host style={{flex:1}} colorScheme={t.dark?'dark':'light'} seedColor={t.accent}
@@ -109,14 +117,16 @@ export function MainPages({route,setRoute,onSearch,panel,state,plan,now,onStart,
             {index===0?<Group modifiers={[immersive]}>
               <RNHostView>
                 <View style={[styles.home,{minHeight:height}]} collapsable={false}>
-                  <Scene/>
+                  <Scene home/>
                   <MovingHome style={styles.content}>
-                    <Home {...common} onRoute={choose} onScroll={e=>{atTop.current=e.nativeEvent.contentOffset.y<2;}}/>
+                    <HomePage {...at(0)} {...{onStart,onEndPractice,onSearch,onDeck,onBook,onAdd,onSpeak}}
+                      onRoute={go} onScroll={onHomeScroll}/>
                   </MovingHome>
                 </View>
               </RNHostView>
-            </Group>:index===1?<Library {...{state,onDetail,onSearch,onDeck,onAdd,onBook,onSpeak}}/>:
-              index===2?<Stats {...common} onHome={()=>choose(0)}/>:<Settings {...common}/>}
+            </Group>:index===1?<Library state={at(1).state} {...{onDetail,onSearch,onDeck,onAdd,onBook,onSpeak}}/>:
+              index===2?<StatsPage state={at(2).state} now={at(2).now} {...{onSearch,onHistory}} onHome={goHome}/>:
+                <SettingsPage state={at(3).state} {...{onDeck,onSearch,onAdd,onData,onAbout,onGoal}}/>}
           </TabView.Tab>)}
       </TabView>
     </Host>

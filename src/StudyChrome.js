@@ -69,7 +69,7 @@ export function Header({ card, index, total, title, completed, revealed, onBack,
           style={({ pressed }) => [styles.icon, pressed && styles.pressed]}
         >
           <View style={[styles.known, { borderColor: accent }]}>
-            <Text style={[styles.knownLabel, { color: accent, fontFamily: body }]} maxFontSizeMultiplier={1.2}>熟</Text>
+            <Text style={[styles.knownLabel, { color: accent, fontFamily: body }]} maxFontSizeMultiplier={1.2}>熟词</Text>
           </View>
         </Pressable>
       </View>
@@ -101,7 +101,7 @@ export function GradeChoice({ selectedGrade, hasRating, busy, onRegrade }) {
       <View style={styles.choiceRow}>
         {[1, 3].map(grade => {
           const selected = selectedGrade === grade;
-          const label = grade === 1 ? '没想起' : '认识';
+          const label = grade === 1 ? '不认识' : '认识';
           return (
             <Pressable
               key={grade}
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
   undo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, minHeight: 44, paddingHorizontal: 7 },
   link: { fontSize: 15, lineHeight: 23, fontWeight: '500' },
   icon: { alignItems: 'center', justifyContent: 'center', width: 44, height: 44 },
-  known: { borderRadius: 16, width: 31, height: 31, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  known: { borderRadius: 16, width: 44, height: 31, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   knownLabel: { fontSize: 15, fontWeight: '500' },
   progress: { flexDirection: 'row', gap: 5, marginTop: 5 },
   correction: { flexDirection: 'row', flex: 1, minHeight: 54, alignItems: 'center', justifyContent: 'center', gap: 5 },

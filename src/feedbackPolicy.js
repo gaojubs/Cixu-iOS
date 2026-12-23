@@ -4,9 +4,9 @@
 // completion callbacks and network or storage latency.
 const modes=[
   {id:'off',title:'关闭'},
-  {id:'gentle',title:'轻柔'},
+  {id:'gentle',title:'轻'},
   {id:'standard',title:'标准'},
-  {id:'distinct',title:'鲜明'},
+  {id:'distinct',title:'强'},
 ];
 const defaultMode='distinct';
 const normalizedMode=value=>modes.some(m=>m.id===value)?value:defaultMode;

@@ -13,7 +13,7 @@ import { Action, SlidePicker, useTheme } from './ui';
 
 const supportsGlass = isLiquidGlassAvailable();
 const fitLabel = [lineLimit(1), minimumScaleFactor(.7)];
-const gradeOptions = [{ id: 1, title: '没想起' }, { id: 3, title: '认识' }];
+const gradeOptions = [{ id: 1, title: '不认识' }, { id: 3, title: '认识' }];
 
 // The label owns the hit area. A frame outside a SwiftUI Button only affects
 // layout and would leave the space beside the title unresponsive.
@@ -33,14 +33,14 @@ function ButtonLabel({ title, symbol, color, bounds }) {
 }
 
 // Keep the title centred independently of the number of trailing actions.
-// The glass is 38 pt across while each tap target is at least 44 pt.
+// Every round button of the app has the 44 pt of one in the system's toolbar.
 function toolSurface(t) {
   return [
-    frame({width:38,height:38}),
+    frame({width:44,height:44}),
     supportsGlass&&!t.reduceGlass
       ? glassEffect({glass:{variant:'regular',interactive:true},shape:'circle'})
       : background(t.soft,shapes.circle()),
-    frame({width:44,height:44}),contentShape(shapes.circle()),
+    contentShape(shapes.circle()),
   ];
 }
 const leftTools=frame({width:92,alignment:'leading'});
@@ -52,9 +52,9 @@ export function DetailHeader({card,nested,onClose,onEdit,onDelete,onReset,busy})
   const t=useTheme();
   const surface=toolSurface(t);
   const hasMenu=Boolean(card.id&&onEdit&&onDelete);
-  const side=hasMenu?92:44;
+  const side=hasMenu?96:44;
   return <Host style={styles.detailHeader} alignment="center" colorScheme={t.dark?'dark':'light'}
-    seedColor={t.accent} ignoreSafeArea="container">
+    seedColor={t.accent} ignoreSafeArea="all">
     <HStack spacing={5} modifiers={[dynamicTypeSize({max:'xxLarge'})]}>
       <HStack modifiers={[frame({width:side,alignment:'leading'})]}>
         <Button onPress={onClose} modifiers={[plain,accessibilityLabel(nested?'返回':'关闭'),disabled(!!busy)]}>
@@ -62,7 +62,7 @@ export function DetailHeader({card,nested,onClose,onEdit,onDelete,onReset,busy})
         </Button>
       </HStack>
       <Text modifiers={[...centre,foregroundStyle(t.ink)]}>{card.deck}</Text>
-      <HStack spacing={4} modifiers={[frame({width:side,alignment:'trailing'}),disabled(!!busy)]}>
+      <HStack spacing={8} modifiers={[frame({width:side,alignment:'trailing'}),disabled(!!busy)]}>
         {onEdit?<Button onPress={onEdit} modifiers={[plain,accessibilityLabel(card.id?'编辑':'加入词库')]}>
           <Group modifiers={surface}><SwiftMark t={t} name={card.id?'square.and.pencil':'plus'} color={t.ink} size={19}/></Group>
         </Button>:null}
@@ -84,12 +84,13 @@ export function Header({
   const progress = index * 2 + Number(revealed);
   const surface=toolSurface(t);
   return (
+    // The round buttons stay in the line of the toolbar on the other pages.
     <Host
       style={styles.header}
-      alignment="center"
+      alignment="top"
       colorScheme={dark ? 'dark' : 'light'}
       seedColor={accent}
-      ignoreSafeArea="container"
+      ignoreSafeArea="all"
     >
       <VStack spacing={10} modifiers={[dynamicTypeSize({ max: 'xLarge' })]}>
         <HStack spacing={4} modifiers={[disabled(!!busy)]}>
@@ -109,7 +110,8 @@ export function Header({
           <Button
             onPress={onUndo}
             modifiers={[
-              buttonStyle('plain'), disabled(!canUndo), opacity(canUndo ? 1 : .38),
+              // Nothing to take back on the first card: no faint disc either.
+              buttonStyle('plain'), disabled(!canUndo), opacity(canUndo ? 1 : 0),
               accessibilityLabel(revealed?'撤回本次选择':'撤回，回到上一个词'),
             ]}
           >
@@ -123,9 +125,9 @@ export function Header({
             ]}
           >
             <Text modifiers={[
-              font({ textStyle: 'callout', weight: 'semibold' }), foregroundStyle(accent),
-              ...surface,
-            ]}>熟</Text>
+              font({ textStyle: 'subheadline', weight: 'medium' }), foregroundStyle(accent),
+              frame({width:44,height:44,alignment:'trailing'}),contentShape(shapes.rectangle()),
+            ]}>熟词</Text>
           </Button>
           </HStack>
         </HStack>
@@ -156,7 +158,7 @@ export function TextButton({
       matchContents={!correction}
       alignment="center"
       colorScheme={dark ? 'dark' : 'light'}
-      ignoreSafeArea="container"
+      ignoreSafeArea="all"
     >
       <Button
         onPress={onPress}
@@ -181,7 +183,8 @@ export function GradeChoice({ selectedGrade, hasRating, busy, onRegrade }) {
       <SlidePicker
         items={gradeOptions}
         value={selectedGrade}
-        accessibilityLabel="修改上次自测"
+        accessibilityLabel="修改上次结果"
+        tick={false}
         disabled={busy}
         onChange={grade => { if (!busy && grade !== selectedGrade) onRegrade(grade); }}
       />
@@ -207,7 +210,8 @@ export function GradeChoice({ selectedGrade, hasRating, busy, onRegrade }) {
 }
 
 const styles = StyleSheet.create({
-  header: { marginHorizontal: 19, height: 70, alignSelf: 'stretch' },
+  header: { marginHorizontal: 24, height: 70, alignSelf: 'stretch' },
+  // In the place of the system's toolbar, which the other panels have.
   detailHeader: { marginHorizontal: 16, height: 52, alignSelf:'stretch' },
   correction: { flex: 1, height: 57 },
   firstChoice: { flexDirection: 'row', gap: 10 },

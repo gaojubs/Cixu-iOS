@@ -13,18 +13,17 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#f1f6fb",
     "platforms": [
       "ios",
       "web"
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "org.example.cixu",
+      "bundleIdentifier": "com.gaojunbo.cixu",
       "buildNumber": "4",
       "entitlements": {
         "com.apple.security.application-groups": [
-          "group.org.example.cixu"
+          "group.com.gaojunbo.cixu"
         ]
       }
     },

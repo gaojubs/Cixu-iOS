@@ -102,7 +102,7 @@ struct ProgressViewContent: View {
                 let ratio = left == 0 ? CGFloat(1) : CGFloat(done) / CGFloat(left + done)
                 let small = family == .systemSmall
                 let total = VStack(alignment: small ? .leading : .center, spacing: 0) {
-                    Text(left == 0 ? "今日已练" : "今日剩余")
+                    Text(left == 0 ? "今日已学" : "今日剩余")
                         .font(.caption.weight(.medium)).foregroundStyle(.secondary)
                     Text("\(left == 0 ? done : left)")
                         .font(.system(.largeTitle, design: .rounded, weight: .semibold))
@@ -155,7 +155,7 @@ struct WordViewContent: View {
         VStack(alignment: .leading, spacing: large ? 7 : 3) {
             if let word = entry.word {
                 if !small {
-                    Text(entry.sample ? "精选词汇" : "温故")
+                    Text(entry.sample ? "精选词汇" : "学过的词")
                         .font(.caption.weight(.semibold)).foregroundStyle(ink).widgetAccentable()
                 }
                 Text(verbatim: word.word)

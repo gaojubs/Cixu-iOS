@@ -307,7 +307,7 @@ async function testTransfer() {
     constructor(folder,filename) { this.uri = filename ? folder+'/'+filename : folder; }
     create() {}
     async write(content) { mock.text = content; }
-    async text() { return mock.text; }
+    async text() { if (mock.unreadable) throw new Error('native text error'); return mock.text; }
   }
   const modules = {
     'react-native':{Platform:{OS:'ios'}},
@@ -341,7 +341,12 @@ async function testTransfer() {
     assert.equal((await transfer.pickWords()).deck,'指定词库');
     mock.text='\uFEFF'+JSON.stringify(androidBackup());
     assert.equal((await transfer.pickBackup()).events[0].legacy,true);
-    await assert.rejects(transfer.pickWords(),/恢复备份/);
+    await assert.rejects(transfer.pickWords(),/从备份恢复/);
+    // A spreadsheet saved in a Chinese encoding is a common first attempt.
+    mock.unreadable=true;
+    await assert.rejects(transfer.pickWords(),/CSV UTF-8/);
+    await assert.rejects(transfer.pickBackup(),/JSON 备份/);
+    mock.unreadable=false;
     const state = initialState(start);
     await transfer.exportBackup(state);
     assert.match(mock.uri,/词序备份-.*\.json$/);
@@ -353,12 +358,51 @@ async function testTransfer() {
   }
 }
 
+// In Cairo 24 April 2026 begins at one o'clock. The night after it is an ordinary one.
+function testClockChange() {
+  const zone = process.env.TZ;
+  process.env.TZ = 'Africa/Cairo';
+  try {
+    const evening = new Date(2026,3,24,22).getTime(), night = new Date(2026,3,25,0,30).getTime();
+    assert.equal(new Date(2026,3,24).getHours(),1);
+    let state = initialState(evening);
+    const ids = state.cards.slice(0,3).map(card=>card.id);
+    state = reduce(state,{type:'rate',id:ids[0],grade:3},evening);
+    for (const id of ids.slice(1)) state = reduce(state,{type:'rate',id,grade:3},night);
+    const {count,streak,week} = daily(state,night+1000);
+    assert.equal(count.learn,2);
+    assert.equal(streak,2);
+    assert.deepEqual(week.slice(-2).map(day=>day.learn),[1,2]);
+  } finally {
+    if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone;
+  }
+}
+
+// Two words can carry the same mark in a file that was edited or merged by hand.
+function testSharedMarks() {
+  let state = initialState(start);
+  const ids = state.cards.slice(0,3).map(card=>card.id);
+  state = reduce(state,{type:'rate',id:ids[2],grade:3},start);
+  for (const id of ids.slice(0,2)) state = reduce(state,{type:'familiar',id,value:true},start+1000);
+  const file = JSON.parse(JSON.stringify(backupOf(state)));
+  const marked = file.cards.filter(card=>card.familiar);
+  assert.equal(marked.length,2);
+  marked[0].familiarMark = marked[1].familiarMark = file.events[0].id;
+  const restored = validateBackup(file);
+  const marks = restored.cards.filter(card=>card.familiar).map(card=>card.familiarMark);
+  assert.equal(new Set([...marks,restored.events[0].id]).size,3);
+  const undone = reduce(hydrate(restored),{type:'undo',id:ids[0],eventId:marks[0]});
+  assert.deepEqual(ids.slice(0,2).map(id=>!!undone.cards.find(card=>card.id===id).familiar),[false,true]);
+}
+
 (async()=>{
   testIntervals();
   testLearner();
   testRepeatMiss();
   testMarkRevealed();
   testPortable();
+  testClockChange();
+  testSharedMarks();
   await testDatabase();
   await testTransfer();
   console.log('Passed built-in book ordering, two grades, local 1/3/7/14 intervals, graduation, next-day misses and early review, undo/correction, replacing initial and review scores with familiar, filters, quota, Android v1 import, iOS v2 round trip, real SQL rollback, concurrent writes, template and CSV/TSV/JSON intake.');

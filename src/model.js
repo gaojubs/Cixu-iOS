@@ -56,11 +56,20 @@ function status(card) {
 
 function daily(state, now = Date.now(), days = 7) {
   const totals = new Map();
+  // Neighbouring records mostly share a day. Look the date up once per day,
+  // not once per answer of a whole year.
+  let from = 1, to = 0, today;
   function record(time, first) {
     if (time > now) return;
-    const key = dayKey(new Date(time));
-    if (!totals.has(key)) totals.set(key,{learn:0,review:0});
-    totals.get(key)[first ? 'learn' : 'review']++;
+    if (time < from || time >= to) {
+      const date = new Date(time), key = dayKey(date);
+      // Where summer time starts at midnight, a day begins at one o'clock.
+      from = date.setHours(0,0,0,0);
+      to = date.setHours(24,0,0,0);
+      today = totals.get(key);
+      if (!today) totals.set(key,today = {learn:0,review:0});
+    }
+    today[first ? 'learn' : 'review']++;
   }
   for (const event of state.events) record(event.time,event.first);
   let due = 0, fresh = 0;
@@ -100,10 +109,10 @@ function queue(state, mode = 'learn', deck = '', now = Date.now()) {
   }
   const available = daily(state,now).learn;
   if (!available) return [];
-  const fresh = candidates.filter(card => !card.schedule);
+  let fresh = candidates.filter(card => !card.schedule);
   if (deck === book.deck || fresh.every(card => card.deck === book.deck)) {
-    const order = card => rank.get(card.word.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
-    fresh.sort((a,b) => order(a)-order(b));
+    fresh = fresh.map(card => ({card,order:rank.get(card.word.toLowerCase()) ?? Number.MAX_SAFE_INTEGER}))
+      .sort((a,b) => a.order-b.order).map(entry => entry.card);
   }
   // Both quick-add paths share the same new-word slots and daily goal.
   if (fresh.some(isNotebookWord)) {
@@ -144,7 +153,7 @@ function getLatest(state, id) {
 // Local calendar dates keep the next question available from the start of
 // that day, including across daylight-saving transitions.
 function advance(before, grade, time) {
-  if (grade !== 1 && grade !== 3) throw new Error('请选择「没想起」或「认识」。');
+  if (grade !== 1 && grade !== 3) throw new Error('请选择「不认识」或「认识」。');
   const level = grade === 1 ? 0 : (before?.level ?? 0) + 1;
   let due = null;
   // A miss resets the interval, never the day's progress. Optional recall
@@ -313,6 +322,8 @@ function validateBackup(input) {
   if (!Array.isArray(data.cards) || !Array.isArray(data.events)) throw new Error('备份缺少词条或学习记录。');
   const settings = settingsFrom(data.settings);
   const words = new Set(), latest = new Map(), eventIds = new Set();
+  // An undo finds a mark by its id, so no two records may share one.
+  const marks = new Set(data.events.map(row => row?.id));
   const cards = data.cards.map(row => {
     const clean = fields(row,row?.deck);
     const key = JSON.stringify([clean.deck,clean.word.toLowerCase()]);
@@ -328,7 +339,8 @@ function validateBackup(input) {
     if (row.familiar != null && typeof row.familiar !== 'boolean') throw new Error('熟词标记无效。');
     if (row.familiar) {
       card.familiar = true;
-      card.familiarMark = validId(row.familiarMark) ? row.familiarMark : identifier();
+      card.familiarMark = validId(row.familiarMark) && !marks.has(row.familiarMark) ? row.familiarMark : identifier();
+      marks.add(card.familiarMark);
     }
     if (row.familiarLearnedAt != null) {
       if (!row.familiar || row.schedule || !timestamp(row.familiarLearnedAt)) throw new Error('熟词的首次学习时间无效。');
