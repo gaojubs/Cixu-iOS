@@ -504,7 +504,7 @@ function AppContent() {
       // correction replaces Forgot. A second tap from the same double tap must
       // not dismiss the answer, change it, or mark the next word.
       blockedUntil.current=performance.now()+doubleTap;
-      continueAfter.current=performance.now()+(grade===3&&!pending?300:150);
+      continueAfter.current=performance.now()+(grade===3&&!pending?doubleTap:150);
     };
     if (item.practice&&grade!==0) {after(state);return;}
     let action;

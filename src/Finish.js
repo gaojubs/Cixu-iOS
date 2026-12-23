@@ -46,6 +46,12 @@ export function Finish({round,state,onHome,onMore,onUndo,onDetail,onSpeak,busy,m
   const [checked,setChecked]=useState(false);
   const field=useRef(null);
   const revealed=useRef(0);
+  // The summary and the exercise share the toolbar and lie where the other's
+  // buttons were. The second half of the tap that switched between them must
+  // not leave the group, start something else, or show an answer.
+  const switched=useRef(-Infinity);
+  const turn=value=>{switched.current=performance.now();setInSpelling(value);};
+  const steady=action=>(...args)=>{if (performance.now()-switched.current>=350) action(...args);};
   const arrival=useRef(new Animated.Value(t.lessMotion?1:0)).current;
   useLayoutEffect(()=>{
     if (t.lessMotion) {arrival.setValue(1);return;}
@@ -86,18 +92,18 @@ export function Finish({round,state,onHome,onMore,onUndo,onDetail,onSpeak,busy,m
     if (!checked||early()) return;
     feedback(spelling+1<options.length?'next':'select');
     if (spelling+1<options.length) setSpelling(spelling+1);
-    else {setInSpelling(false);setSpelling(0);}
+    else {turn(false);setSpelling(0);}
     setInput('');setChecked(false);
   };
   const uncertain=[...results.values()].filter(grade=>grade===1).length;
-  const back=active?()=>setInSpelling(false):onHome;
+  const back=steady(active?()=>turn(false):onHome);
   const prompt=active?blanked(active):'';
   return <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':'height'} style={styles.fill}
     onAccessibilityEscape={back}>
       <View style={[styles.toolbar,{paddingTop:Math.max(t.top,8)}]}>
         <IconButton glass label={active?'返回本组':'回到首页'} name={active?'chevron.left':'xmark'} onPress={back} disabled={busy}/>
         {active?<Label numberOfLines={1} adjustsFontSizeToFit style={styles.counter}>拼写　{spelling+1} / {options.length}</Label>:null}
-        {active?<View style={styles.balance}/>:<IconButton glass label="上一个" name="arrow.uturn.backward" onPress={onUndo} disabled={busy}/>}
+        {active?<View style={styles.balance}/>:<IconButton glass label="上一个" name="arrow.uturn.backward" onPress={steady(onUndo)} disabled={busy}/>}
       </View>
     <ScrollView key={active?active.id:'summary'} style={styles.fill} keyboardShouldPersistTaps="handled"
       contentInsetAdjustmentBehavior="never" showsVerticalScrollIndicator={false}
@@ -117,8 +123,8 @@ export function Finish({round,state,onHome,onMore,onUndo,onDetail,onSpeak,busy,m
           <Glyph name={correct?'checkmark.circle':'arrow.uturn.backward'} color={t.accent} size={18}/>
           <Label accessibilityLiveRegion="polite" style={{color:t.ink,fontSize:18,flexShrink:1,fontWeight:'500'}}>{correct?'正确':'正确拼写：'+active.word}</Label>
         </>:null}</Appear>
-        <Action title={review?'重试':checked?advance:'检查'} onPress={review?retry:checked?next:()=>check()} primary disabled={!input.trim()&&!checked}/>
-        {(!checked||review)&&<Pressable accessibilityRole="button" onPress={review?next:reveal} style={({pressed})=>[styles.rest,pressed&&pressedText]}>
+        <Action title={review?'重试':checked?advance:'检查'} onPress={steady(review?retry:checked?next:()=>check())} primary disabled={!input.trim()&&!checked}/>
+        {(!checked||review)&&<Pressable accessibilityRole="button" onPress={steady(review?next:reveal)} style={({pressed})=>[styles.rest,pressed&&pressedText]}>
           <Label style={{color:t.accent}}>{review?advance:'显示答案'}</Label>
         </Pressable>}
       </View>:<>
@@ -139,7 +145,7 @@ export function Finish({round,state,onHome,onMore,onUndo,onDetail,onSpeak,busy,m
               opacity:arrival.interpolate({inputRange:[0,.025+.085*i,1],outputRange:[.28,.28,1]}),
               transform:[{translateY:arrival.interpolate({inputRange:[0,1],outputRange:[7+i*2,0]})}],
             }}><Pressable style={({pressed})=>[styles.result,roomy&&styles.roomy,pressed&&pressedText]}
-              onPress={()=>onDetail(c)} accessibilityRole="button">
+              onPress={steady(()=>onDetail(c))} accessibilityRole="button">
               <View style={styles.entry}>
                 <Label style={{fontFamily:t.serif,fontWeight:'500',fontSize:20}} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={.7}>{c.word}</Label>
                 {roomy?<Label numberOfLines={1} style={{fontSize:14,color:t.muted}}>{c.meaning}</Label>:null}
@@ -151,12 +157,12 @@ export function Finish({round,state,onHome,onMore,onUndo,onDetail,onSpeak,busy,m
           </View>
         </View>
         <View style={{gap:11}}>
-          {!!moreTitle&&<Action title={moreTitle} primary={!hasDraft} onPress={onMore} disabled={busy}/>}
+          {!!moreTitle&&<Action title={moreTitle} primary={!hasDraft} onPress={steady(onMore)} disabled={busy}/>}
           {(!!misses||!!options.length)&&<View style={styles.extras}>
-            {!!misses&&<View style={styles.extra}><Action title={'重练错词 · '+misses+' 词'} primary={!moreTitle&&!hasDraft} onPress={onPractice} disabled={busy}/></View>}
-            {!!options.length&&<View style={styles.extra}><Action title={hasDraft?'继续拼写':'拼写练习'} primary={hasDraft||(!moreTitle&&!misses)} onPress={()=>{feedback('start');setInSpelling(true);}} disabled={busy}/></View>}
+            {!!misses&&<View style={styles.extra}><Action title={'重练错词 · '+misses+' 词'} primary={!moreTitle&&!hasDraft} onPress={steady(onPractice)} disabled={busy}/></View>}
+            {!!options.length&&<View style={styles.extra}><Action title={hasDraft?'继续拼写':'拼写练习'} primary={hasDraft||(!moreTitle&&!misses)} onPress={steady(()=>{feedback('start');turn(true);})} disabled={busy}/></View>}
           </View>}
-          <Pressable accessibilityRole="button" onPress={onHome} style={({pressed})=>[styles.rest,pressed&&pressedText]}><Label style={{color:t.accent}}>返回首页</Label></Pressable>
+          <Pressable accessibilityRole="button" onPress={steady(onHome)} style={({pressed})=>[styles.rest,pressed&&pressedText]}><Label style={{color:t.accent}}>返回首页</Label></Pressable>
         </View>
       </>}
     </ScrollView>
