@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { isLiquidGlassAvailable } from 'expo-glass-effect';
 import { Button, Group, Host, HStack, Menu, RoundedRectangle, Section, Text, VStack } from '@expo/ui/swift-ui';
 import { SwiftMark } from './Symbols.ios';
@@ -53,7 +53,10 @@ export function DetailHeader({card,nested,onClose,onEdit,onDelete,onReset,busy})
   const surface=toolSurface(t);
   const hasMenu=Boolean(card.id&&onEdit&&onDelete);
   const side=hasMenu?96:44;
-  return <Host style={styles.detailHeader} alignment="center" colorScheme={t.dark?'dark':'light'}
+  // In the place of the system's toolbar, which the other panels have. It
+  // keeps 4 points more on the wide phones, from the side and from the top.
+  const wide=useWindowDimensions().width<414?0:4;
+  return <Host style={[styles.detailHeader,{marginHorizontal:16+wide,marginTop:wide}]} alignment="center" colorScheme={t.dark?'dark':'light'}
     seedColor={t.accent} ignoreSafeArea="all">
     <HStack spacing={5} modifiers={[dynamicTypeSize({max:'xxLarge'})]}>
       <HStack modifiers={[frame({width:side,alignment:'leading'})]}>
@@ -211,8 +214,7 @@ export function GradeChoice({ selectedGrade, hasRating, busy, onRegrade }) {
 
 const styles = StyleSheet.create({
   header: { marginHorizontal: 24, height: 70, alignSelf: 'stretch' },
-  // In the place of the system's toolbar, which the other panels have.
-  detailHeader: { marginHorizontal: 16, height: 52, alignSelf:'stretch' },
+  detailHeader: { height: 52, alignSelf:'stretch' },
   correction: { flex: 1, height: 57 },
   firstChoice: { flexDirection: 'row', gap: 10 },
   firstButton: { minHeight: 48 },

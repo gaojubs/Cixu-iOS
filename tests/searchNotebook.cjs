@@ -20,6 +20,7 @@ function dictionary() {
   Module._load=function(request,...args) {
     if (request==='./dictionaryDb') return {openDictionary:async()=>({
       manifest,read:async name=>JSON.parse(gunzipSync(readPage.get(name).payload).toString('utf8')),
+      all:async(sql,params)=>db.prepare(sql).all(...params),
     })};
     return original.call(this,request,...args);
   };
@@ -67,13 +68,16 @@ test('hell → hello saves the full prefix result and leaves the existing hell c
 test('Chinese reverse lookup resolves the actual English gloss, IPA and card before saving',async()=>{
   const state=reduce(initial,{type:'homeDeck',deck:''},now);
   const result=(await search('企鹅',state.cards)).find(row=>row.word==='penguin');
-  assert.equal(result.meaning,'企鹅');
+  assert.match(result.meaning,/企鹅/);
   const full=await lookup(result.word);
   const entry=await notebookEntry(result,state.cards);
   assert.ok(entry.phonetic);
   assert.equal(entry.phonetic,full.phonetic);
   assert.equal(entry.meaning,full.meaning);
-  assert.notEqual(entry.meaning,result.meaning);
+  // A longer entry is shown in short, but saved in full.
+  const fruit=(await search('橙子',state.cards)).find(row=>row.word==='orange');
+  assert.equal((await notebookEntry(fruit,state.cards)).meaning,(await lookup('orange')).meaning);
+  assert.notEqual((await lookup('orange')).meaning,fruit.meaning);
   const updated=reduce(state,save(entry,result.word,'我的词库'),now+1);
   assert.equal(updated.homeDeck,'');
   const card=notebookIndex(updated.cards,'我的词库')(result);

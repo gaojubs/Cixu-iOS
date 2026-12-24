@@ -15,21 +15,39 @@
     "userInterfaceStyle": "automatic",
     "platforms": [
       "ios",
+      "android",
       "web"
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.gaojunbo.cixu",
+      "bundleIdentifier": "org.example.cixu",
       "buildNumber": "4",
       "entitlements": {
         "com.apple.security.application-groups": [
-          "group.com.gaojunbo.cixu"
+          "group.org.example.cixu"
         ]
       }
     },
+    "android": {
+      "package": "org.example.cixu",
+      "versionCode": 4,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-android.png",
+        "monochromeImage": "./assets/icon-android.png",
+        "backgroundColor": "#204634"
+      },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
     "plugins": [
       "./widgets/withWidgets.js",
-      "./widgets/withIcons.js",
+      "./modules/cixu-widgets/withAndroid.js",
       "expo-sqlite",
       [
         "expo-audio",

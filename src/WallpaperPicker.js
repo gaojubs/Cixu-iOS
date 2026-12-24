@@ -1,22 +1,14 @@
 import React from 'react';
 import {StyleSheet,Text,View} from 'react-native';
 import {Image} from 'expo-image';
-import {LinearGradient} from 'expo-linear-gradient';
 import {feedback} from './feedback';
 import {Appear,Tile} from './ui';
-import {wallpapers} from './wallpapers';
-
-function IcePreview({dark}) {
-  return <LinearGradient style={StyleSheet.absoluteFill} start={{x:0,y:0}} end={{x:.85,y:1}}
-    locations={[0,.39,.46,.48,.54,1]} colors={dark?
-      ['#355781','#3476b5','#9ceaff','#4773ac','#304861','#1d2736']:
-      ['#deefff','#86cdf9','#f5ffff','#79baff','#d4e9ff','#ebf1f8']}/>;
-}
+import {picture,wallpapers} from './wallpapers';
 
 export function WallpaperPicker({t}) {
   return <View collapsable={false} style={{width:'100%'}}>
     <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel="背景">
-      {wallpapers.map(({id,title,source})=>{
+      {wallpapers.map(({id,title})=>{
         const checked=id===t.wallpaper;
         return <Tile key={id} accessibilityRole="radio" accessibilityLabel={title+'背景'}
           aria-checked={checked} accessibilityState={{checked}} onPress={()=>{
@@ -27,8 +19,8 @@ export function WallpaperPicker({t}) {
           style={styles.choice}>
           <View pointerEvents="none" style={styles.preview}>
             <View style={[styles.crop,{backgroundColor:t.soft}]}>
-              {source?<Image source={source} contentFit="cover" accessible={false}
-                enforceEarlyResizing allowDownscaling style={StyleSheet.absoluteFill}/>:<IcePreview dark={t.dark}/>}
+              <Image source={picture(id,t.dark,false).source} contentFit="cover" contentPosition="top" accessible={false}
+                enforceEarlyResizing allowDownscaling style={StyleSheet.absoluteFill}/>
             </View>
             <Appear shown={checked} style={[StyleSheet.absoluteFill,styles.ring,{borderColor:t.accent}]}/>
           </View>

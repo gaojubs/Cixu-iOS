@@ -1,6 +1,6 @@
 import React, {useImperativeHandle, useLayoutEffect, useRef} from 'react';
 import {View, useWindowDimensions} from 'react-native';
-import {Button, Host, HStack, Image, TextField, useNativeState} from '@expo/ui/swift-ui';
+import {Button, Host, HStack, Image, Text, TextField, useNativeState} from '@expo/ui/swift-ui';
 import {
   accessibilityHidden, accessibilityLabel as label, autocorrectionDisabled, buttonStyle,
   contentShape, disabled, font, foregroundStyle, frame, onSubmit as submit, opacity,
@@ -48,14 +48,17 @@ export function SearchField({
       <HStack spacing={0} alignment="center" modifiers={[frame({height})]}>
         <Image systemName="magnifyingglass" size={embedded?20:17} color={t.muted}
           modifiers={[...hit, accessibilityHidden()]} onPress={focus}/>
-        <TextField ref={field} text={text} placeholder={placeholder} axis="horizontal"
+        <TextField ref={field} text={text} axis="horizontal"
           onTextChange={changed} modifiers={[
             textFieldStyle('plain'), textInputAutocapitalization('never'), autocorrectionDisabled(),
             font({textStyle:embedded?'title3':'body'}),
             foregroundStyle(t.ink), label(accessibilityLabel), submitLabel('search'),
             frame({minWidth:0, maxWidth:Infinity, alignment:'leading'}),
             submit(() => onSubmit?.(text.get())),
-          ]}/>
+          ]}>
+          {/* The system's grey for a hint is too faint on a picture. */}
+          <TextField.Placeholder><Text modifiers={[foregroundStyle(t.muted)]}>{placeholder}</Text></TextField.Placeholder>
+        </TextField>
         <Button onPress={clear} modifiers={[
           buttonStyle('plain'), label(clearLabel), disabled(empty), accessibilityHidden(empty), opacity(empty ? 0 : .76),
         ]}>

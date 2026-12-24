@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {
   ActivityIndicator, Animated, FlatList, Keyboard, PanResponder, Platform,
   Pressable, StyleSheet, useWindowDimensions, View,
@@ -7,12 +7,17 @@ import {useTheme, Glyph, Label, pressedText, Scene} from './ui';
 import {SearchField} from './SearchField';
 import {lookup, normalize, search, searchLocal, warmup, notebookEntry} from './dictionary';
 import {notebookIndex} from './exampleWords';
+import {spokenMeaning} from './spoken';
+import {useTranscription} from './useTranscription';
 import {canUndoSearchAdd} from './model';
 import {feedback} from './feedback';
-import {lookupDrag,moveLookup,releaseLookup} from './lookupGesture';
+import {takeLookup,placeLookup,moveLookup,releaseLookup,spring,arrival} from './lookupGesture';
+import {hand} from './hand';
+import {useBack} from './back';
 
 const step = 30;
 const web = Platform.OS === 'web';
+const flush = web?null:new Animated.Value(0,{useNativeDriver:true});
 const keepFocus=web?{onMouseDown:event=>event.preventDefault()}:{};
 // Keep recent selections only for this session. No query log on disk.
 let recentWords = [];
@@ -48,8 +53,10 @@ function NotebookButton({card,notebook}) {
 
 function Result({card, onPress, onSpeak, rowHeight, exact, last, notebook, stacked}) {
   const t = useTheme();
-  const phonetic = card.phonetic?.trim();
-  const transcription = phonetic && (phonetic.startsWith('[')||phonetic.startsWith('/') ? phonetic : '/'+phonetic+'/');
+  const {meaning,note} = useMemo(()=>spokenMeaning(card),[card.word,card.meaning]);
+  // The slang has a line of its own, or a long entry would push it out.
+  const split = exact && !!meaning && !!note;
+  const transcription = useTranscription(exact ? card : {word:''});
   return (
     <View style={[styles.result,{minHeight:rowHeight}]}>
       <Pressable accessibilityRole="button" onPress={() => onPress(card)} style={({pressed}) => [styles.entry, pressed && pressedText]}>
@@ -59,9 +66,10 @@ function Result({card, onPress, onSpeak, rowHeight, exact, last, notebook, stack
           {exact && !!transcription && <Label numberOfLines={1} adjustsFontSizeToFit minimumFontScale={.8}
             style={[styles.phonetic,stacked&&styles.stackedPhonetic,{color:t.muted}]}>{transcription}</Label>}
         </View>
-        <Label numberOfLines={exact?2:1} style={[styles.meaning, {color:exact?t.ink:t.muted}]}>
-          {card.meaning?.replace(/\s+/g, ' ') || (card.lemma ? '原形 ' + card.lemma : '')}
+        <Label numberOfLines={exact&&!split?2:1} style={[styles.meaning, {color:exact?t.ink:t.muted}]}>
+          {(split?meaning:[meaning,note].join(' ')).replace(/\s+/g, ' ').trim() || (card.lemma ? '原形 ' + card.lemma : '')}
         </Label>
+        {split && <Label numberOfLines={1} style={[styles.meaning, {color:t.ink}]}>{note.replace(/\s+/g, ' ')}</Label>}
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={'朗读 ' + card.word}
         onPress={() => {feedback('select');onSpeak(card.word);}} style={({pressed})=>[styles.accessory, pressed&&pressedText]}>
@@ -74,7 +82,7 @@ function Result({card, onPress, onSpeak, rowHeight, exact, last, notebook, stack
 }
 
 function LookupBackdrop({progress,onDismiss}) {
-  // A page of its own, as solid as the one it covers. Nothing shines through.
+  // The picture of the page below turns soft. Its text does not shine through.
   return <Animated.View style={[StyleSheet.absoluteFill,{opacity:progress}]}>
     <Scene/>
     <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="收起查词"
@@ -82,16 +90,21 @@ function LookupBackdrop({progress,onDismiss}) {
   </Animated.View>;
 }
 
-export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDeck, addFromSearch, undoSearchAdd,
-  active = true, open = true, panel = undefined}) {
+// The field belongs to SwiftUI, which keeps its touches to itself. While the
+// panel moves, a finger on the field has to catch it like anywhere else.
+function Shield({ref}) {
+  const [up,setUp]=useState(false);
+  useImperativeHandle(ref,()=>setUp,[]);
+  return up?<View style={StyleSheet.absoluteFill}/>:null;
+}
+
+export function SearchSheet({state, onSpeak, onDetail, onOpen, onClose, busy, notebookDeck, addFromSearch, undoSearchAdd,
+  active = true, open = true, panel = undefined, shift = undefined, asked = undefined}) {
   const t = useTheme();
   const {height, width, fontScale=1} = useWindowDimensions();
   const input = useRef(null);
   const list = useRef(null);
-  const closeRequested = useRef(false);
-  const transition = useRef(null);
   const selection = useRef(0);
-  const hasShown = useRef(false);
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(step);
   const [retry, setRetry] = useState(0);
@@ -106,9 +119,13 @@ export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDe
   const session=useMemo(()=>open?{}:null,[open]);
   const [keyboard, setKeyboard] = useState(0);
   const [header, setHeader] = useState(54);
-  const [frozen, setFrozen] = useState(null);
-  const progress = useRef(new Animated.Value(0)).current;
-  const gesture = useRef({offset:0, listTop:0, viewport:0, content:0, canDismiss:false, drag:null, pull:null});
+  // How far the panel has come into the window, in points. The page below
+  // moves by the same amount.
+  const own = useRef(null);
+  const y = shift || (own.current ||= new Animated.Value(0));
+  const motion = useRef({target:0, run:null, drag:null, focus:false, timer:0}).current;
+  const shield = useRef(null);
+  const gesture = useRef({offset:0, listTop:0, viewport:0, content:0, inList:false, canDismiss:false, slop:0, began:0, base:0});
   const options = useRef(null);
   const term = normalize(query);
   // Freeze the ranking for the current query. Membership uses live cards,
@@ -132,7 +149,7 @@ export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDe
   const failed = valid && !results.available;
   const top = Math.max(t.top + 9, 18);
   const room = Math.max(48,height-keyboard-top-header-14-(keyboard?8:Math.max(18,t.bottom)));
-  const exact = !!term && !!rows[0] && normalize(rows[0].word)===term;
+  const exact = !!term && !!rows[0] && (rows[0].asked===term || normalize(rows[0].word)===term);
   const panelWidth=Math.min(590,width-(width<360?28:36));
   // Leave two full tap targets beside every result. Move the IPA below the
   // headword when the two would compete for the remaining horizontal space.
@@ -143,218 +160,226 @@ export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDe
   const extra = exact ? Math.ceil((stacked?52:30)*Math.max(1,fontScale)) : 0;
   const minRow = Math.ceil(47*Math.max(1,fontScale)+22);
   const fits = Math.max(1,Math.floor((room-extra)/minRow));
-  const rowHeight = frozen?.rowHeight ?? Math.max(minRow,Math.min(minRow+10,Math.floor((room-extra)/fits)));
+  const fittedRow = Math.max(minRow,Math.min(minRow+10,Math.floor((room-extra)/fits)));
+  const contentHeight = Math.max(1,rows.length)*fittedRow + extra + (hasMore||failed?48:0);
+  const listHeight = contentHeight>room ? Math.min(room,fits*fittedRow+extra) : contentHeight;
+  const fitted = {rowHeight:fittedRow, desired:Math.min(room,term ? listHeight : recentWords.length*50)};
+  // The keyboard leaves together with the panel. The list keeps its size on
+  // the way out.
+  const shown = useRef(null);
+  if (open) shown.current = fitted;
+  const {rowHeight, desired} = shown.current || fitted;
   const leadHeight = rowHeight+extra;
-  const contentHeight = Math.max(1,rows.length)*rowHeight + extra + (hasMore||failed?48:0);
-  const listHeight = contentHeight>room ? Math.min(room,fits*rowHeight+extra) : contentHeight;
-  const desired = frozen?.desired ?? Math.min(room,term ? listHeight : recentWords.length*50);
   // The pull distance is independent of the keyboard and the number of hits.
-  const travel = frozen?.travel ?? (top + header + 18);
-  // The same native value drives the entire presentation. The page below is
-  // gone before the first row appears, so no text ever lies on other text.
-  // Clamp all alphas during the field's small elastic overpull.
-  const motion=useMemo(()=>{
-    const map=(inputRange,outputRange)=>progress.interpolate({inputRange,outputRange,extrapolate:'clamp'});
-    const stops=[0,1,1+10/travel];
+  const travel = top + header + 18;
+  // The field and the rows are one sheet that hangs above the page. The page has
+  // faded out before the first row is seen, so no text ever lies on other text.
+  const looks=useMemo(()=>{
+    const part=(from,to)=>y.interpolate({inputRange:[from*travel,to*travel],outputRange:[0,1],extrapolate:'clamp'});
     return {
-      material:map([0,.5],[0,1]),
-      field:[{translateY:map(stops,[-travel,0,10])},
-        {scale:map([0,.48,.92],[.96,.982,1])}],
-      resultsOpacity:map([0,.5,.95],[0,0,1]),
-      resultsY:map(stops,[-35,0,5]),
+      backdrop:part(0,.8),
+      sheet:t.lessMotion?{opacity:part(0,1)}:
+        {transform:[{translateY:y.interpolate({inputRange:[0,travel],outputRange:[-travel,0]})}]},
+      rows:part(.65,1),
     };
-  },[progress,travel]);
-  options.current = {active, open, onClose, session, lessMotion:t.lessMotion, travel, desired, rowHeight};
+  },[y,travel,t.lessMotion]);
+  options.current = {active, open, onOpen, onClose, session, lessMotion:t.lessMotion, travel};
+  // A panel at rest stays in its place when that place moves.
+  useLayoutEffect(()=>{
+    if (motion.target&&!motion.run&&!motion.drag) y.setValue(travel);
+  },[y,motion,travel]);
 
-  function freezeLayout() {
-    // Keyboard dismissal and late search results must not change the distance
-    // under the finger or resize the list while it is leaving the screen.
-    const {travel, desired, rowHeight} = options.current;
-    if (desired) setFrozen({travel, desired, rowHeight});
-  }
-
-  function track(drag,dy) {
-    const cue=moveLookup(drag,dy);
-    if (drag.start!=null&&!options.current.lessMotion) progress.setValue(drag.value);
+  function follow(cue) {
+    const {drag} = motion;
+    if (drag.from!==null&&!options.current.lessMotion) y.setValue(drag.y);
     if (cue) feedback(cue);
   }
-
-  function commitDrag(drag,dy,vy) {
-    const {commit,cue}=releaseLookup(drag,dy,vy);
-    if (cue) feedback(cue);
-    return commit;
-  }
-
-  function settle(dismiss, vy = 0, preview = false) {
-    if (closeRequested.current && !preview) return;
-    const ticket = {dismiss};
-    transition.current = ticket;
-    gesture.current.drag = null;
-    if (dismiss && !preview) {
-      freezeLayout();
-      closeRequested.current = true;
-      selection.current++;
-    }
-    // Gesture velocity is points/ms. The native spring operates in units of
-    // progress/second, so an interrupted flick picks up at release speed.
-    const travel = Math.max(1,options.current.travel);
-    const target = {toValue:dismiss?0:1,useNativeDriver:!web};
-    const animation = options.current.lessMotion ? Animated.timing(progress,{...target,duration:0}) :
-      Animated.spring(progress,{...target,velocity:Math.max(-9,Math.min(9,vy*1000/travel)),
-        stiffness:690,damping:47,mass:1,overshootClamping:true,
-        restDisplacementThreshold:.9/travel,restSpeedThreshold:28/travel});
-    animation.start(({finished}) => {
-      if (transition.current !== ticket) return;
-      transition.current = null;
-      if (!finished || gesture.current.drag || preview) return;
-      if (!dismiss) {
-        setFrozen(null);
-        if (!hasShown.current && options.current.active && !closeRequested.current) {
-          hasShown.current = true;
-          input.current?.focus();
-        }
-      }
-      else if (options.current.active) {
-        // Delay keyboard dismissal until the panel actually leaves. A finger
-        // that catches it mid-flight keeps the insertion point and keyboard.
-        input.current?.blur();
-        options.current.onClose();
-      }
+  // A finger holds the panel, wherever it is and whatever it was doing.
+  function grab({slop=0,began=0,time=0}={}) {
+    const moving = !!motion.run;
+    motion.drag = takeLookup({travel:options.current.travel,target:motion.target,moving,slop,began,time});
+    hand.moving = true;
+    shield.current?.(true);
+    clearTimeout(motion.timer);
+    if (!moving) return;
+    const {drag} = motion;
+    motion.run = null;
+    y.stopAnimation(value=>{
+      if (motion.drag===drag) follow(placeLookup(drag,value));
     });
+    // The question for the place waits in a queue until some value is set.
+    if (!web) flush.setValue(0);
   }
+  function drag(dy,time) {
+    if (motion.drag) follow(moveLookup(motion.drag,dy,time));
+  }
+  function drop(dy,time) {
+    const {drag} = motion;
+    // The finger may have moved on with the very event that lifts it.
+    if (dy!==drag.dy) follow(moveLookup(drag,dy,time));
+    const result = releaseLookup(drag,time);
+    const {target,velocity,cue} = result, {open} = options.current;
+    if (!target&&open) close(velocity);
+    else drive(target,velocity);
+    if (cue) feedback(cue);
+    return !!target&&!open; // The app has to open the lookup.
+  }
+  // Back to what the app knows of.
+  function cancel() {
+    const {open} = options.current;
+    if (motion.drag||!!motion.target!==open) drive(open?1:0);
+  }
+  // The panel goes to its place or out of sight, with the speed it has. Nobody
+  // has to wait for the end: a finger can take it at any moment.
+  function drive(target, velocity = 0) {
+    const {travel,lessMotion} = options.current;
+    const to = target?travel:0, run = {}, from = motion.drag?.y||0;
+    const speed = Math.max(-2600,Math.min(2600,velocity));
+    y.stopAnimation();
+    clearTimeout(motion.timer);
+    if (!target) motion.focus = false;
+    else if (!lessMotion) motion.timer = setTimeout(askForKeyboard,arrival(to-from,speed));
+    Object.assign(motion,{target,run,drag:null});
+    hand.moving = true;
+    shield.current?.(true);
+    const ended = ({finished}) => {
+      if (motion.run !== run || !finished) return;
+      motion.run = null;
+      hand.moving = false;
+      shield.current?.(false);
+      y.setValue(to);
+      if (target) {askForKeyboard();return;}
+      if (web) options.current.onClose();
+      else park();
+    };
+    if (lessMotion) Animated.timing(y,{toValue:to,duration:150,useNativeDriver:!web}).start(ended);
+    else Animated.spring(y,{toValue:to,velocity:speed,...spring,
+      restDisplacementThreshold:.4,restSpeedThreshold:8,useNativeDriver:!web}).start(ended);
+  }
+  // iOS holds the main thread for a tenth of a second to bring its keyboard,
+  // and the panel would stand still that long. So it is asked for once the
+  // panel has arrived.
+  function askForKeyboard() {
+    if (!motion.focus||!motion.target||motion.drag||!options.current.open) return;
+    motion.focus = false;
+    input.current?.focus();
+  }
+  // Out of sight, it forgets what was looked up.
+  function park() {
+    selection.current++;
+    shown.current = null;
+    Object.assign(gesture.current,{offset:0,viewport:0,content:0});
+    setQuery('');setResults(null);setLimit(step);setKeyboard(0);
+    setSource(null);setAddFailed('');resolved.current.clear();
+  }
+  // The page takes touches again at once, and the keyboard leaves together
+  // with the panel.
+  function close(velocity = 0) {
+    if (!options.current.open||!motion.target&&!motion.drag) return;
+    selection.current++;
+    input.current?.blur();
+    drive(0,velocity);
+    if (!web) options.current.onClose();
+  }
+  const leaving = () => !motion.target;
 
-  // A single layer is parked just outside the iPhone window. The same
-  // native transform handles a partial pull, a cancelled pull and opening.
+  // The panel is parked just outside the window. What a page does with it goes
+  // through here, always to the latest drawing.
+  const actions = useRef(null);
+  actions.current = {grab,drag,drop,drive,cancel};
   useEffect(()=>{
     if (!panel) return;
     panel.current = {
-      begin() {
-        if (options.current.open) return;
-        transition.current = null;
-        const pull = lookupDrag(false,options.current.travel);
-        gesture.current.pull = pull;
-        progress.stopAnimation(value=>{
-          if (gesture.current.pull !== pull || pull.released) return;
-          pull.start = value;
-          track(pull,pull.dy);
-        });
-      },
-      move(dy) {
-        const pull = gesture.current.pull;
-        if (pull&&!pull.released) track(pull,dy);
-      },
-      release(dy,vy) {
-        const pull = gesture.current.pull;
-        if (!pull||pull.released) return false;
-        pull.released=true;
-        // The handoff must use the displayed speed, not the finger's raw
-        // speed past the elastic stop, or a long pull snaps further away.
-        const commit=commitDrag(pull,dy,vy);
-        pull.velocity = pull.value>=1?Math.min(0,vy):vy*pull.travel/pull.length;
-        if (commit) return true;
-        gesture.current.pull = null;
-        settle(true,pull.velocity,true);
-        return false;
-      },
-      cancel() {
-        if (!gesture.current.pull) return;
-        gesture.current.pull = null;
-        settle(true,0,true);
-      },
+      arriving: () => !!motion.run&&!!motion.target,
+      show() {if (!motion.target||motion.drag) actions.current.drive(1);},
+      grab: at => actions.current.grab(at),
+      move: (dy,time) => actions.current.drag(dy,time),
+      release: (dy,time) => !!motion.drag&&actions.current.drop(dy,time),
+      cancel: () => actions.current.cancel(),
     };
     return ()=>{panel.current = null;};
-  },[panel,progress]);
+  },[panel,motion]);
 
   const responder = useMemo(()=>PanResponder.create({
-    onStartShouldSetPanResponderCapture: event => {
+    onStartShouldSetPanResponderCapture: ({nativeEvent}) => {
       const data = gesture.current;
-      const y = event.nativeEvent.pageY;
-      data.initialDy=0;
-      const inList = y >= data.listTop && y <= data.listTop + data.viewport;
+      data.slop = 0;
+      data.began = nativeEvent.timestamp;
+      data.inList = nativeEvent.pageY >= data.listTop && nativeEvent.pageY <= data.listTop + data.viewport;
       // A swipe that starts mid-list keeps scrolling that list, even if it reaches
       // the end. A fresh upward swipe at the end can dismiss the sheet.
-      data.canDismiss = !inList || data.offset + data.viewport >= data.content - 2;
-      // Catch a moving panel immediately, including during dismissal. When
-      // resting, leave taps, text selection and result scrolling untouched.
-      return !!transition.current && options.current.active;
+      data.canDismiss = !data.inList || data.offset + data.viewport >= data.content - 2;
+      // Catch a moving panel immediately, also one that was let go so shortly
+      // before that touches still come here. When resting, leave taps, text
+      // selection and result scrolling untouched.
+      return !!motion.run && (options.current.active || !options.current.open);
     },
     onMoveShouldSetPanResponderCapture: (_, g) => {
-      const take=options.current.active && gesture.current.canDismiss && g.numberActiveTouches===1 &&
-        (g.dy < -5 || !!transition.current && g.dy > 5) && Math.abs(g.dy)>Math.abs(g.dx)*1.25;
-      // PanResponder zeroes dy at grant, sometimes losing most of a fast swipe.
-      if (take) gesture.current.initialDy=g.dy;
+      const data = gesture.current;
+      const take = options.current.active && data.canDismiss && g.numberActiveTouches===1 &&
+        (g.dy < -5 || !data.inList && g.dy > 7) && Math.abs(g.dy)>Math.abs(g.dx)*1.25;
+      if (take) data.slop = g.dy;
       return take;
     },
-    onPanResponderGrant: () => {
-      const leaving = closeRequested.current;
-      transition.current = null;
-      closeRequested.current = false;
-      freezeLayout();
-      const drag = lookupDrag(true,options.current.travel);
-      drag.leaving = leaving;
-      drag.initialDy=drag.dy=gesture.current.initialDy||0;
-      gesture.current.drag = drag;
-      // The native driver reports its position asynchronously. Retain the
-      // latest movement while waiting and discard callbacks from old drags.
-      progress.stopAnimation(value => {
-        if (gesture.current.drag !== drag) return;
-        drag.start = value;
-        track(drag,drag.dy);
-      });
+    onPanResponderGrant: ({nativeEvent}) => {
+      const {slop,began} = gesture.current;
+      gesture.current.base = nativeEvent.pageY;
+      actions.current.grab({slop,began,time:nativeEvent.timestamp});
     },
     onPanResponderStart: (_,g) => {
-      if (g.numberActiveTouches>1&&gesture.current.drag) settle(false);
+      if (g.numberActiveTouches>1&&motion.drag) actions.current.cancel();
     },
-    onPanResponderMove: (_, g) => {
-      const drag = gesture.current.drag;
-      if (!drag) return;
-      if (g.numberActiveTouches!==1) {settle(false);return;}
-      track(drag,drag.initialDy+g.dy);
+    onPanResponderMove: ({nativeEvent}, g) => {
+      if (!motion.drag) return;
+      if (g.numberActiveTouches!==1) {actions.current.cancel();return;}
+      actions.current.drag(nativeEvent.pageY-gesture.current.base,nativeEvent.timestamp);
     },
-    onPanResponderRelease: (_, g) => {
-      const drag = gesture.current.drag;
-      if (drag) settle(commitDrag(drag,drag.initialDy+g.dy,g.vy),g.vy);
+    onPanResponderRelease: ({nativeEvent}) => {
+      if (!motion.drag) return;
+      if (actions.current.drop(nativeEvent.pageY-gesture.current.base,nativeEvent.timestamp)) options.current.onOpen?.('gesture');
     },
-    onPanResponderTerminate: () => {if (gesture.current.drag) settle(false);},
-  }),[progress]);
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderTerminate: () => {if (motion.drag) actions.current.cancel();},
+  }),[motion]);
 
   useEffect(() => {
     if (!open) {
-      transition.current = null;
-      closeRequested.current = false;
-      hasShown.current = false;
-      gesture.current.offset = 0;
-      gesture.current.drag = gesture.current.pull = null;
-      selection.current++;
-      progress.setValue(0);
-      gesture.current.viewport = gesture.current.content = 0;
-      setQuery('');setResults(null);setFrozen(null);setLimit(step);setKeyboard(0);
-      setSource(null);setAddFailed('');resolved.current.clear();
+      // The app put it away, behind a sheet that lies on top of it.
+      if (motion.target) {
+        y.stopAnimation();
+        clearTimeout(motion.timer);
+        Object.assign(motion,{target:0,run:null,drag:null,focus:false});
+        hand.moving = false;
+        shield.current?.(false);
+        y.setValue(0);
+        park();
+      }
       return;
     }
-    if (!active) {
-      input.current?.blur();
-      setSource(null);
-      // The keyboard can finish hiding while the detail sheet is on top
-      // and our frame listeners are detached.
-      setKeyboard(0);
-      selection.current++;
-      return;
-    }
-    // A word can open while the panel is leaving. Bring the panel back after
-    // it, rather than leave it half gone and deaf to every touch.
-    if (hasShown.current&&!closeRequested.current) return;
-    closeRequested.current = false;
-    const pull = gesture.current.pull;
-    gesture.current.pull = null;
-    settle(false,pull?.velocity||0);
+    if (asked?.current) {setQuery(asked.current);asked.current = '';}
+    if (web) drive(1);
+    // Pushed away again before the app had opened it.
+    else if (leaving()&&!motion.drag) {options.current.onClose();return;}
+    motion.focus = true;
+    if (!motion.run) askForKeyboard();
+  }, [open]);
+  useEffect(() => {
+    if (!open||active) return;
+    input.current?.blur();
+    setSource(null);
+    // The keyboard can finish hiding while the detail sheet is on top
+    // and our frame listeners are detached.
+    setKeyboard(0);
+    selection.current++;
   }, [active,open]);
+  useBack(open&&active, () => close());
   useEffect(() => () => {
     selection.current++;
-    transition.current = null;
-    gesture.current.drag = null;
-    progress.stopAnimation();
-  }, [progress]);
+    clearTimeout(motion.timer);
+    Object.assign(motion,{run:null,drag:null});
+    hand.moving = false;
+    y.stopAnimation();
+  }, [y,motion]);
 
   useEffect(() => {
     if (web || !active) return;
@@ -394,7 +419,7 @@ export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDe
       {word:card.word,meaning:card.meaning,phonetic:card.phonetic,dictionary:true};
   }
   async function toggle(card,saved) {
-    if (saving.current||busy||!active||closeRequested.current||options.current.session!==session) return;
+    if (saving.current||busy||!active||leaving()||options.current.session!==session) return;
     if (savedFor(card)!==saved || (saved&&!canUndoSearchAdd(session,saved,card.word))) return;
     const key=normalize(card.word);
     saving.current=true;
@@ -421,7 +446,7 @@ export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDe
   const notebook={savedFor,toggle,session,pending,failed:addFailed,busy:!!busy||!!pending,deck:notebookDeck};
 
   async function show(card, submitted = '') {
-    if ((!card && !submitted) || closeRequested.current) return;
+    if ((!card && !submitted) || leaving()) return;
     const id = ++selection.current;
     if (submitted) {
       // Return can arrive before the debounced search. Do not open an
@@ -432,7 +457,7 @@ export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDe
     card=liveResult(card);
     let full = card;
     if (card.dictionary) full = await lookup(card.word, state.cards).catch(() => null) || card;
-    if (id !== selection.current || !options.current.active || closeRequested.current) return;
+    if (id !== selection.current || !options.current.active || leaving()) return;
     const recent={word:card.word,meaning:full.meaning,lemma:full.lemma,inferredForm:full.inferredForm};
     recentWords=[recent,...recentWords.filter(row=>normalize(row.word)!==normalize(card.word))].slice(0,3);
     input.current?.blur();
@@ -457,17 +482,18 @@ export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDe
     <View style={[StyleSheet.absoluteFill, web && open && !active && styles.hidden]}
       accessibilityViewIsModal={active} accessibilityElementsHidden={!active}
       importantForAccessibility={active ? 'yes' : 'no-hide-descendants'}
-      onAccessibilityEscape={() => settle(true)}
+      onAccessibilityEscape={() => close()}
       pointerEvents={active ? 'auto' : 'none'} {...responder.panHandlers}>
-      <LookupBackdrop progress={motion.material} onDismiss={()=>settle(true)}/>
+      <LookupBackdrop progress={looks.backdrop} onDismiss={()=>close()}/>
+      <Animated.View pointerEvents="box-none" style={[StyleSheet.absoluteFill,looks.sheet]}>
       <View pointerEvents="box-none" style={[styles.content,{marginTop:top,width:panelWidth}]}>
-        <Animated.View style={{transform:motion.field}} onLayout={e=>setHeader(e.nativeEvent.layout.height)}>
+        <View onLayout={e=>setHeader(e.nativeEvent.layout.height)}>
           <SearchField embedded ref={input} value={query} onChangeText={type}
             accessibilityLabel="英文单词或中文释义" placeholder="查单词或中文释义"
-            onSubmit={text=>show(null,normalize(text))} onEscape={()=>settle(true)}/>
-        </Animated.View>
-        <Animated.View pointerEvents="box-none" style={[styles.body,{height:desired,opacity:motion.resultsOpacity,
-          transform:[{translateY:motion.resultsY}]}]}>
+            onSubmit={text=>show(null,normalize(text))} onEscape={()=>close()}/>
+          <Shield ref={shield}/>
+        </View>
+        <Animated.View pointerEvents="box-none" style={[styles.body,{height:desired,opacity:looks.rows}]}>
           {!term ? recentWords.map(card=>
             <View key={card.word} style={styles.recentRow}>
               <Pressable accessibilityRole="button" accessibilityLabel={'重新查询 '+card.word}
@@ -504,6 +530,7 @@ export function SearchSheet({state, onSpeak, onDetail, onClose, busy, notebookDe
           }
         </Animated.View>
       </View>
+      </Animated.View>
     </View>
   );
 }

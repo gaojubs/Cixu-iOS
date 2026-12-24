@@ -1,7 +1,10 @@
 'use strict';
 
-// Search, popovers and the final transaction must agree on spelling.
+// Search, popovers and the final transaction must agree on spelling. Most
+// words are plain already, and there may be many thousands of them.
+const plain = /^[a-z](?:[a-z' -]*[a-z])?$/;
 function normalize(value) {
+  if (typeof value === 'string' && plain.test(value)) return value;
   return String(value ?? '').trim().toLowerCase().replace(/’/g, "'")
     .replace(/[‐‑]/g, '-').normalize('NFD').replace(/\p{M}/gu, '');
 }
@@ -21,6 +24,13 @@ function existingWord(cards, word, token, preferredDeck) {
     other ||= card;
   }
   return other;
+}
+
+// The cards of one word in all lists. Few words have the same length, and only
+// those need a closer look.
+function cardsOf(cards, word) {
+  const key = spellingKey(word);
+  return cards.filter(card => card.word.length === word.length && spellingKey(card.word) === key);
 }
 
 // Some inflections are also words with their own meaning, e.g. "saw".
@@ -103,5 +113,5 @@ function inLibraryFilter(card, filter, status) {
   return filter==='all'||status(card)===filter;
 }
 
-module.exports={normalize,spellingKey,existingWord,exampleEntry,exampleDeck,inLibraryFilter,
+module.exports={normalize,spellingKey,existingWord,cardsOf,exampleEntry,exampleDeck,inLibraryFilter,
   inflection,notebookIndex,notebookFields,isNotebookWord};

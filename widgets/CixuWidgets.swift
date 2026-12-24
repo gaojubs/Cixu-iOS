@@ -12,11 +12,11 @@ struct StudyWord: Decodable {
     let id, word, phonetic, meaning, example: String
 }
 
-// Decodable ignores appearance keys written by older hosts.
 private struct Snapshot: Decodable {
     let days: [StudyDay]
     let words: [StudyWord]
     let excluded: [String]
+    let theme: String?
 
     static func read() -> Snapshot? {
         guard let url = SharedWidgetFile.url,
@@ -30,6 +30,7 @@ struct CixuEntry: TimelineEntry {
     let day: StudyDay?
     let word: StudyWord?
     let sample: Bool
+    let theme: WidgetTheme
 
     var wordURL: URL? {
         guard let word else { return URL(string: "cixu-community://widget/library") }
@@ -54,7 +55,7 @@ private struct CixuProvider: TimelineProvider {
         CixuEntry(date: Date(),
                   day: StudyDay(day: "", goal: 20, learned: 14, reviewed: 5, learn: 6, due: 3,
                                 streak: 7, week: [9, 15, 8, 20, 24, 12, 19]),
-                  word: Self.samples.first, sample: true)
+                  word: Self.samples.first, sample: true, theme: .named(Snapshot.read()?.theme))
     }
 
     private func entry(_ date: Date, _ snapshot: Snapshot?) -> CixuEntry {
@@ -71,7 +72,7 @@ private struct CixuProvider: TimelineProvider {
             pool = Self.samples.filter { !blocked.contains($0.id) }
         }
         let word = pool.isEmpty ? nil : pool[(ordinal * 4 + phase) % pool.count]
-        return CixuEntry(date: date, day: day, word: word, sample: sample)
+        return CixuEntry(date: date, day: day, word: word, sample: sample, theme: .named(snapshot?.theme))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (CixuEntry) -> Void) {

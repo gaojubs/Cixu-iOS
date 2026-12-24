@@ -21,11 +21,10 @@ import {Scene,useTheme} from './ui';
 import {formRow,formRowBackground,hairline,listRow,ownStyles,pageEdges} from './rowStyle.ios';
 import {daily,history,status} from './model';
 import {libraryContentHeight,libraryIndex,previewMeaning,rowPronunciation} from './libraryData';
-import {Segments,BookMenu} from './Apple';
+import {useRelated} from './related';
+import {Segments,BookMenu,sectionTitle} from './Apple';
 import {SwiftMark} from './Symbols.ios';
-import {DesktopIcons,hasIconAssets} from './DesktopIcons.ios';
 import {WallpaperPicker} from './WallpaperPicker';
-import {MovingContent} from './TabMotion.ios';
 import {PracticeChart} from './PracticeChart';
 
 const plain=buttonStyle('plain');
@@ -57,7 +56,7 @@ function numberMotion(t,value) {
     animation(Animation.smooth({duration:.28}),value)];
 }
 
-function Page({title,route,onSearch,onAdd=undefined,children}) {
+function Page({title,onSearch,onAdd=undefined,children}) {
   const t=useTheme();
   return <NavigationStack>
     <Toolbar>
@@ -65,7 +64,7 @@ function Page({title,route,onSearch,onAdd=undefined,children}) {
         <Group modifiers={[unbounded]}><RNHostView>
           <View pointerEvents="none" style={{flex:1}}><Scene/></View>
         </RNHostView></Group>
-        <MovingContent route={route}>{children}</MovingContent>
+        {children}
       </ZStack>
       <Toolbar.Content>
         {onAdd?<ToolbarItem placement="topBarTrailing">
@@ -146,7 +145,8 @@ function LibraryScreen({state,onDetail,onSearch,onDeck,onAdd,onBook,onSpeak}) {
   const query=useNativeState('');
   const [cleared,setCleared]=useState(0);
   const index=useMemo(()=>libraryIndex(state.cards,state.homeDeck),[state.cards,state.homeDeck]);
-  const cards=useMemo(()=>index(filter,text),[index,filter,text]);
+  const close=useRelated(text);
+  const cards=useMemo(()=>index(filter,text,close),[index,filter,text,close]);
   function clearFilter() {
     setCleared(n=>n+1);
     query.set('');
@@ -164,8 +164,7 @@ function LibraryScreen({state,onDetail,onSearch,onDeck,onAdd,onBook,onSpeak}) {
     arrow:<DetailArrow t={t}/>,reader:t.reader,
   }),[t.ink,t.muted,t.accent,t.dark,t.reader,contentHeight,width,fontScale]);
   const render=useCallback(({item})=><LibraryWord {...{item,style,onDetail,onSpeak}}/>,[style,onDetail,onSpeak]);
-  const filtered=!!text||filter!=='all';
-  return <Page {...{onSearch,onAdd}} title="词库" route={1}>
+  return <Page {...{onSearch,onAdd}} title="词库">
     <List modifiers={[listStyle('plain'),scrollContentBackground('hidden'),scrollDismissesKeyboard('interactively'),
       searchDrawer(query,cleared,setText),...viewport]}>
       <HStack modifiers={[...clear,listRowInsets({top:0,bottom:0,leading:20,trailing:20})]}>
@@ -177,8 +176,9 @@ function LibraryScreen({state,onDetail,onSearch,onDeck,onAdd,onBook,onSpeak}) {
       {cards.length?<List.ForEach data={cards} recycling overscanCount={15}
         estimatedItemSize={contentHeight} keyExtractor={keyFor}>{render}</List.ForEach>:
         <Empty symbol={text?'text.magnifyingglass':filter==='familiar'?'checkmark.circle':'book.closed'}
-          action={filtered?'清除筛选':'添加或导入单词'} onPress={filtered?clearFilter:onAdd}
-          message={text?'词库中没有匹配的词':filter==='all'?'这里还没有词':
+          action={text?'查整本词典':filter!=='all'?'清除筛选':'添加或导入单词'}
+          onPress={text?()=>onSearch('library',text.trim()):filter!=='all'?clearFilter:onAdd}
+          message={text?(state.homeDeck?'“'+state.homeDeck+'”':'词库')+'里没有匹配的词':filter==='all'?'这里还没有词':
           ({new:'没有未学的词',learning:'还没有在学的词',graduated:'还没有掌握的词',familiar:'还没有标记熟词',notebook:'查词时点「＋」即可收藏'})[filter]}/>}
     </List>
   </Page>;
@@ -239,7 +239,7 @@ export function Stats({state,now,onSearch,onHistory,onHome}) {
       </HStack>
     </Button>;
   },[cardMap,onHistory,now,width,t.muted,t.accent,t.ink,t.dark]);
-  return <Page title="统计" route={2} onSearch={onSearch}>
+  return <Page title="统计" onSearch={onSearch}>
     <List modifiers={[listStyle('plain'),scrollContentBackground('hidden'),...viewport]}>
       <VStack spacing={20} modifiers={[...clear,listRowInsets({top:6,bottom:14,leading:20,trailing:20})]}>
         <RNHostView matchContents={{vertical:true}}>
@@ -353,20 +353,20 @@ export function Settings({state,onDeck,onSearch,onAdd,onData,onAbout,onGoal}) {
   const {height,fontScale}=useWindowDimensions();
   const compact=height-t.top-t.bottom<842 || fontScale>1.05;
   const rowBackground=formRowBackground(t);
-  return <Page title="设置" route={3} onSearch={onSearch}>
+  return <Page title="设置" onSearch={onSearch}>
     <Form modifiers={[scrollContentBackground('hidden'),listSectionSpacing(compact?'compact':'default'),tint(t.accent),...viewport]}>
-      <Section title="学习" modifiers={[rowBackground]}>
+      <Section header={sectionTitle(t,'学习')} modifiers={[rowBackground]}>
         <ChoiceRow t={t} label="当前词库" icon="book" detail={state.homeDeck||'全部词库'} onPress={onDeck}/>
         <ChoiceRow t={t} label="每日新词" icon="scope" detail={state.settings.goal+' 词'} onPress={onGoal}/>
       </Section>
-      <Section title="声音与触感" modifiers={[rowBackground]}>
+      <Section header={sectionTitle(t,'声音与触感')} modifiers={[rowBackground]}>
         <ChoiceRow t={t} label="朗读声音" icon="speaker.wave.2" detail={{alba:'Alba · 英式',us:'系统 · 美式',gb:'系统 · 英式'}[t.voice]} onPress={()=>onAbout('voice')}/>
         <Toggle isOn={t.speak} onIsOnChange={v=>t.setOption('speak',v)} modifiers={[compactRow,frame({minHeight:32})]}>
           <RowLabel t={t} title="自动朗读新单词" icon="waveform"/>
         </Toggle>
         <MenuRow t={t} label="触感反馈" icon="hand.tap" items={hapticModes} value={t.haptics} onChange={v=>t.setOption('haptics',v)}/>
       </Section>
-      <Section title="外观" modifiers={[rowBackground]}>
+      <Section header={sectionTitle(t,'外观')} modifiers={[rowBackground]}>
         <MenuRow t={t} label="显示模式" icon="circle.lefthalf.filled" items={schemes} value={t.scheme}
           onChange={v=>{feedback('select');t.setOption('scheme',v);}}/>
         <VStack modifiers={[stretch,listRowInsets({top:9,bottom:9,leading:12,trailing:12}),underText]}>
@@ -374,14 +374,13 @@ export function Settings({state,onDeck,onSearch,onAdd,onData,onAbout,onGoal}) {
             <WallpaperPicker t={t}/>
           </RNHostView>
         </VStack>
-        {hasIconAssets?<DesktopIcons t={t} modifiers={[compactRow]} label={<RowLabel t={t} title="桌面图标" icon="app"/>}/>:null}
       </Section>
-      <Section title="词库与数据" modifiers={[rowBackground]}>
+      <Section header={sectionTitle(t,'词库与数据')} modifiers={[rowBackground]}>
         <ChoiceRow t={t} label="添加或导入单词" icon="plus" onPress={onAdd}/>
         <ChoiceRow t={t} label="导出备份" icon="square.and.arrow.up" disclosure={false} onPress={()=>onData('export')}/>
         <ChoiceRow t={t} label="从备份恢复" icon="arrow.counterclockwise" disclosure={false} onPress={()=>onData('restore')}/>
       </Section>
-      <Section title="关于词序" modifiers={[rowBackground]} footer={
+      <Section header={sectionTitle(t,'关于词序')} modifiers={[rowBackground]} footer={
         <VStack alignment="leading" spacing={4} modifiers={[stretch,foregroundStyle(t.muted),padding({bottom:8})]}>
           <Text modifiers={versionLine}>{'版本 '+version.installed+(!__DEV__&&Updates.isEnabled?'（'+version.update+'）':'')}</Text>
         </VStack>}>

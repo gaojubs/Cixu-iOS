@@ -63,6 +63,26 @@ struct EdgeFade: ViewModifier, Record {
     }
 }
 
+// The same for a page of React Native. There is a picture behind it, so a strip
+// in the colour of the page would be seen.
+final class FadingView: ExpoView {
+    var top: CGFloat = 0 { didSet { setNeedsLayout() } }
+    var bottom: CGFloat = 0 { didSet { setNeedsLayout() } }
+    private let shape = CAGradientLayer()
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let height = max(bounds.height, 1)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        shape.frame = bounds
+        shape.locations = [0, min(1, top / height), max(0, 1 - bottom / height), 1].map { NSNumber(value: Double($0)) }
+        shape.colors = [top > 0 ? UIColor.clear : .black, .black, .black, bottom > 0 ? .clear : .black].map(\.cgColor)
+        layer.mask = shape
+        CATransaction.commit()
+    }
+}
+
 // A list takes the background from the row itself, not from inside a button
 // style. It also reports no press at all for a quick tap, so light the row up
 // from its action as well. That is seen before the app starts to build a panel.

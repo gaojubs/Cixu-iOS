@@ -6,7 +6,6 @@ const path=require('node:path');
 const os=require('node:os');
 const {execFileSync}=require('node:child_process');
 const xcode=require('xcode');
-const {installIcons}=require('../widgets/withIcons');
 const {installTarget}=require('../widgets/withWidgets');
 
 const projectRoot=path.resolve(__dirname,'..');
@@ -26,33 +25,13 @@ function createProject(t) {
   return {platformProjectRoot,projectName,pbx,catalog,project};
 }
 
-test('the iOS catalog contains five alternate icons, the unchanged default and no tab templates',async t=>{
-  const {platformProjectRoot,projectName,pbx,catalog,project}=createProject(t);
-  await installIcons(project,{projectRoot,platformProjectRoot,projectName});
-  fs.writeFileSync(pbx,project.writeSync());
-  const parsed=xcode.project(pbx);
-  parsed.parseSync();
-  const names=['CixuPlush','CixuCeladon','CixuChrome','CixuWoodcut','CixuMidnight'];
-  const configs=Object.values(parsed.pbxXCBuildConfigurationSection())
-    .filter(x=>x.buildSettings?.ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES);
-  assert.deepEqual(configs.map(x=>x.name).sort(),['Debug','Release']);
-  for (const {buildSettings} of configs) {
-    assert.equal(buildSettings.ASSETCATALOG_COMPILER_APPICON_NAME,'AppIcon');
-    assert.deepEqual(buildSettings.ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES,names);
+test('the app has one icon on the home screen and nothing that changes it',()=>{
+  const {plugins}=require('../app.json').expo;
+  assert.ok(!plugins.some(plugin=>/icons/i.test(plugin)));
+  assert.deepEqual(require('../modules/cixu-widgets/expo-module.config.json').apple.modules.filter(name=>/icon/i.test(name)),[]);
+  for (const file of fs.readdirSync(path.join(projectRoot,'src'))) {
+    assert.doesNotMatch(fs.readFileSync(path.join(projectRoot,'src',file),'utf8'),/桌面图标|CixuAppIcons/,file);
   }
-  assert.deepEqual(fs.readdirSync(path.join(catalog,'AppIcon.appiconset')),[]);
-  for (const name of names) {
-    const dir=path.join(catalog,name+'.appiconset');
-    const {images}=JSON.parse(fs.readFileSync(path.join(dir,'Contents.json'),'utf8'));
-    assert.deepEqual(images,[{filename:name+'.png',idiom:'universal',platform:'ios',size:'1024x1024'}]);
-    const png=fs.readFileSync(path.join(dir,images[0].filename));
-    assert.equal(png.readUInt32BE(0),0x89504e47);
-    assert.equal(png.readUInt32BE(16),1024);
-    assert.equal(png.readUInt32BE(20),1024);
-    assert.equal(png[25],2,'RGB without alpha');
-  }
-  assert.deepEqual(fs.readdirSync(catalog).sort(),
-    ['AppIcon',...names].map(name=>name+'.appiconset').sort());
 });
 
 test('WidgetKit embeds offline samples without any image files',t=>{

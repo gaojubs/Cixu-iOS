@@ -1,4 +1,5 @@
 {
-  "platforms": ["apple"],
-  "apple": { "modules": ["CixuWidgetsModule", "CixuAppIconsModule", "CixuWarmupModule"] }
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["CixuWidgetsModule", "CixuWarmupModule", "CixuMeaningModule", "CixuVoiceModule"] },
+  "android": { "modules": ["expo.modules.cixu.VoiceModule", "expo.modules.cixu.MeaningModule", "expo.modules.cixu.BarsModule", "expo.modules.cixu.SaveModule", "expo.modules.cixu.PackModule"] }
 }

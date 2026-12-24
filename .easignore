@@ -13,7 +13,6 @@
 !/assets
 !/assets/**
 /assets/pictures/
-/assets/launcher/material-*.webp
 !/src
 !/src/**
 !/shared
@@ -22,6 +21,7 @@
 !/widgets/**
 !/modules
 !/modules/**
+/modules/cixu-widgets/android/build/
 !/scripts
 /scripts/*
 !/scripts/altstore-ios.sh

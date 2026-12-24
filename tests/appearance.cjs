@@ -2,11 +2,10 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {readAppearance,wallpaperNames}=require('../src/appearance');
-const {iconNames,iconKey,selectIcon}=require('../src/iconPolicy');
 
 test('legacy combinations converge without losing the display, speech and haptic settings',()=>{
   for (const theme of ['meadow','backrooms','verdantia','scp']) {
-    for (const material of Object.keys(iconNames)) {
+    for (const material of ['classic','plush','woodcut','midnight']) {
       for (const scheme of ['dark','light','auto']) {
         const expected={scheme,haptics:'gentle',speak:true,voice:'gb'};
         const previous={...expected,theme,material};
@@ -46,7 +45,6 @@ test('native controls and tab labels use system symbols independently of the lau
   for (const name of tabs) assert.ok(names.has(name),name);
   assert.match(symbols,/<Image systemName=\{name\}/);
   assert.match(symbols,/<SymbolView name=\{name\}/);
-  assert.doesNotMatch(src('DesktopIcons.ios.js'),/setOption/);
   assert.doesNotMatch(src('Navigation.ios.js'),/assetName|t\.material/);
   for (const file of ['ui.js','Apple.ios.js','Pages.js','NativeScreens.ios.js','Sheets.js','Symbols.ios.js']) {
     const source=src(file);
@@ -55,39 +53,11 @@ test('native controls and tab labels use system symbols independently of the lau
   }
 });
 
-test('five UIKit names and nil restore agree with the bridge and every change is read back',async()=>{
-  const swift=fs.readFileSync(require.resolve('../modules/cixu-widgets/ios/CixuAppIconsModule.swift'),'utf8');
-  let name='',changes=[];
-  const ios={readIcon:async()=>({supported:'yes',current:name}),changeIcon:async v=>{changes.push(v); name=v;}};
-  assert.equal(iconKey(''), 'classic');
-  assert.equal(iconKey('Other'),undefined);
-  for(const key of [...Object.keys(iconNames),'classic','classic']) {
-    if(iconNames[key]) assert.ok(swift.includes('"'+iconNames[key]+'"'));
-    assert.equal(await selectIcon(ios,key),key);
-    assert.equal(iconKey(name),key);
+test('every wallpaper has a tall picture and a soft one for day and night',()=>{
+  const source=fs.readFileSync(require.resolve('../src/wallpapers.js'),'utf8');
+  for (const id of Object.keys(wallpaperNames)) for (const kind of ['tall','day','night']) {
+    const file='../assets/wallpapers/'+id+'-'+kind+'.webp';
+    assert.ok(source.includes("require('"+file+"')"),file);
+    assert.ok(fs.statSync(require.resolve(file)).size>1000,file);
   }
-  assert.deepEqual(changes,[...Object.keys(iconNames).filter(x=>x!=='classic').map(x=>iconNames[x]),'']);
-});
-
-test('unavailable, refused or unconfirmed changes cannot create a false selection',async()=>{
-  let changes=0;
-  const ios={readIcon:async()=>({supported:'no',current:''}),changeIcon:async()=>{changes++;}};
-  await assert.rejects(selectIcon(null,'plush'));
-  await assert.rejects(selectIcon(ios,'toString'));
-  await assert.rejects(selectIcon(ios,'plush'));
-  assert.equal(changes,0);
-  ios.readIcon=async()=>({supported:'yes',current:''});
-  await assert.rejects(selectIcon(ios,'plush'),/confirm/);
-  assert.equal(changes,1);
-  ios.changeIcon=async()=>{throw Error('busy');};
-  await assert.rejects(selectIcon(ios,'plush'),/busy/);
-});
-
-test('gradient stops use offsets that react-native-svg accepts on iOS',()=>{
-  // ".65" parses in browsers but becomes 0 natively, cutting a hard edge
-  // across the backdrop. Keep the leading zero.
-  const source=fs.readFileSync(require.resolve('../src/GlassField.js'),'utf8');
-  const offsets=[...source.matchAll(/offset="([^"]*)"/g)].map(m=>m[1]);
-  assert.ok(offsets.length>20);
-  for (const offset of offsets) assert.match(offset,/^\d+(?:\.\d+)?%?$/,offset);
 });

@@ -2,6 +2,7 @@
 
 const {daily,status}=require('./model');
 const {isTarget,normalize,studyExamples}=require('./dictionary');
+const {cardPhonetic}=require('./ipa');
 
 // Limit custom imports to the text that could actually fit in a widget. Keep
 // the card ID intact because it is also the destination of the deep link.
@@ -32,7 +33,7 @@ function recentWords(state,round,now) {
     const key=normalize(card.word);
     if (seen.has(key) || hidden.some(word=>isTarget(card.word,word))) continue;
     seen.add(key);
-    words.push({id:card.id,word:excerpt(card.word,64),phonetic:excerpt(card.phonetic,80),
+    words.push({id:card.id,word:excerpt(card.word,64),phonetic:excerpt(cardPhonetic(card),80),
       meaning:excerpt(card.meaning,140),example:excerpt(studyExamples(card)[0]?.en,220)});
     if (words.length===6) break;
   }

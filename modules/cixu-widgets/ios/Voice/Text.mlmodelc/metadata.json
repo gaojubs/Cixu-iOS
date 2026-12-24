@@ -1,0 +1,129 @@
+[
+  {
+    "metadataOutputVersion" : "3.0",
+    "storagePrecision" : "Float32",
+    "outputSchema" : [
+      {
+        "hasShapeFlexibility" : "0",
+        "isOptional" : "0",
+        "dataType" : "Float32",
+        "formattedType" : "MultiArray (Float32)",
+        "shortDescription" : "",
+        "shape" : "[]",
+        "name" : "mean",
+        "type" : "MultiArray"
+      },
+      {
+        "hasShapeFlexibility" : "0",
+        "isOptional" : "0",
+        "dataType" : "Float32",
+        "formattedType" : "MultiArray (Float32)",
+        "shortDescription" : "",
+        "shape" : "[]",
+        "name" : "spread",
+        "type" : "MultiArray"
+      },
+      {
+        "hasShapeFlexibility" : "0",
+        "isOptional" : "0",
+        "dataType" : "Float32",
+        "formattedType" : "MultiArray (Float32)",
+        "shortDescription" : "",
+        "shape" : "[]",
+        "name" : "length",
+        "type" : "MultiArray"
+      }
+    ],
+    "modelParameters" : [
+
+    ],
+    "author" : "Piper, en_GB-alba-medium",
+    "specificationVersion" : 7,
+    "license" : "CC BY 4.0",
+    "mlProgramOperationTypeHistogram" : {
+      "Ios16.constexprCast" : 55,
+      "Ios16.matmul" : 24,
+      "Ios16.rsqrt" : 36,
+      "SliceByIndex" : 30,
+      "Ios16.softplus" : 3,
+      "Concat" : 15,
+      "Ios16.abs" : 4,
+      "Ios16.linear" : 12,
+      "Ios16.reduceSum" : 18,
+      "Ios16.cumsum" : 7,
+      "Ios16.sqrt" : 3,
+      "Ios16.reshape" : 26,
+      "Ios16.mul" : 200,
+      "Ios16.gather" : 1,
+      "Squeeze" : 12,
+      "Reverse" : 4,
+      "Ios16.realDiv" : 6,
+      "Ios16.less" : 1,
+      "Ios16.conv" : 69,
+      "Ios16.cast" : 7,
+      "Ios16.greaterEqual" : 3,
+      "Ios16.add" : 132,
+      "ExpandDims" : 16,
+      "Ios16.exp" : 1,
+      "Ios16.fillLike" : 4,
+      "Ios16.lessEqual" : 3,
+      "Ios16.sub" : 78,
+      "Ios16.gelu" : 24,
+      "Transpose" : 22,
+      "Ios16.reduceMean" : 72,
+      "Ios16.relu" : 6,
+      "Ios16.softmax" : 12,
+      "Ios16.clip" : 3
+    },
+    "computePrecision" : "Mixed (Float32, Int32)",
+    "isUpdatable" : "0",
+    "stateSchema" : [
+
+    ],
+    "availability" : {
+      "macOS" : "13.0",
+      "tvOS" : "16.0",
+      "visionOS" : "1.0",
+      "watchOS" : "9.0",
+      "iOS" : "16.0",
+      "macCatalyst" : "16.0"
+    },
+    "modelType" : {
+      "name" : "MLModelType_mlProgram"
+    },
+    "inputSchema" : [
+      {
+        "dataType" : "Int32",
+        "hasShapeFlexibility" : "1",
+        "isOptional" : "0",
+        "shapeFlexibility" : "1 × 4...1500",
+        "shapeRange" : "[[1, 1], [4, 1500]]",
+        "formattedType" : "MultiArray (Int32 1 × 40)",
+        "type" : "MultiArray",
+        "shape" : "[1, 40]",
+        "name" : "signs",
+        "shortDescription" : ""
+      },
+      {
+        "dataType" : "Float32",
+        "hasShapeFlexibility" : "1",
+        "isOptional" : "0",
+        "shapeFlexibility" : "1 × 2 × 4...1500",
+        "shapeRange" : "[[1, 1], [2, 2], [4, 1500]]",
+        "formattedType" : "MultiArray (Float32 1 × 2 × 40)",
+        "type" : "MultiArray",
+        "shape" : "[1, 2, 40]",
+        "name" : "noise",
+        "shortDescription" : ""
+      }
+    ],
+    "userDefinedMetadata" : {
+      "com.github.apple.coremltools.conversion_date" : "2026-12-24",
+      "com.github.apple.coremltools.source" : "torch==2.15.0",
+      "com.github.apple.coremltools.version" : "9.0",
+      "com.github.apple.coremltools.source_dialect" : "TorchScript"
+    },
+    "generatedClassName" : "Text",
+    "method" : "predict"
+  }
+]

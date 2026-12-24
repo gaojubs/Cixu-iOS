@@ -24,10 +24,17 @@ async function pickFile(backup) {
   const selection = await picker.getDocumentAsync({multiple:false,type:'*/*',copyToCacheDirectory:true});
   if (selection.canceled) return null;
   const asset = selection.assets[0];
-  try { return {filename:asset.name,text:await new File(asset.uri).text()}; }
-  catch {
+  const copy = new File(asset.uri);
+  try {
+    const text = await copy.text();
+    // Android writes this sign for all that it cannot read, and goes on.
+    if (text.includes('\uFFFD')) throw new Error('This is not UTF-8');
+    return {filename:asset.name,text};
+  } catch {
     throw new Error(backup ? '无法读取这个文件，请选择词序导出的 JSON 备份。' :
       '无法读取这个文件的文字编码，请在表格软件中另存为 CSV UTF-8 后再导入。');
+  } finally {
+    try { copy.delete(); } catch { /* The system empties this folder as well. */ }
   }
 }
 
@@ -67,12 +74,10 @@ async function saveFile(filename,text,mimeType) {
     return;
   }
   const {File,Paths} = require('expo-file-system');
-  const sharing = require('expo-sharing');
-  if (!await sharing.isAvailableAsync()) throw new Error('设备当前无法打开分享菜单。');
   const target = new File(Paths.cache,filename);
   target.create({overwrite:true});
   await target.write(text);
-  await sharing.shareAsync(target.uri,{mimeType});
+  return require('./save').save(target.uri,filename,mimeType);
 }
 
 function exportBackup(state) {

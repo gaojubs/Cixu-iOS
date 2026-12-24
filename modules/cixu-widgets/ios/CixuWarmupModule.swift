@@ -30,6 +30,7 @@ public final class CixuWarmupModule: Module {
         Name("CixuWarmup")
 
         OnCreate {
+            SmoothAnimations.enable()
             ViewModifierRegistry.register(SearchDrawer.name) { params, appContext, send in
                 try SearchDrawer(from: params, appContext: appContext, send: send)
             }
@@ -45,6 +46,19 @@ public final class CixuWarmupModule: Module {
             ViewModifierRegistry.register(RowDisclosure.name) { params, appContext, _ in
                 try RowDisclosure(from: params, appContext: appContext)
             }
+        }
+
+        // Versions up to 2.16 could change the icon on the home screen. Only the
+        // app's own one is left, so take it back once.
+        OnAppBecomesActive {
+            if UIApplication.shared.alternateIconName != nil {
+                UIApplication.shared.setAlternateIconName(nil)
+            }
+        }
+
+        View(FadingView.self) {
+            Prop("top") { (view: FadingView, value: Double) in view.top = value }
+            Prop("bottom") { (view: FadingView, value: Double) in view.bottom = value }
         }
 
         AsyncFunction("prepareTab") { (index: Int, promise: Promise) in
@@ -95,5 +109,30 @@ public final class CixuWarmupModule: Module {
             field.removeFromSuperview()
             return true
         }.runOnQueue(.main)
+    }
+}
+
+// React Native moves its animations with a display link that names no frame rate.
+// A ProMotion screen then falls to 60 frames as soon as the finger is lifted, in
+// the middle of a movement. Ask for the full rate while something moves. Without
+// the expected parts of React Native nothing is changed.
+private enum SmoothAnimations {
+    private static var enabled = false
+
+    static func enable() {
+        let start = NSSelectorFromString("startAnimationLoopIfNeeded")
+        guard !enabled, let manager = NSClassFromString("RCTNativeAnimatedNodesManager"),
+              let method = class_getInstanceMethod(manager, start),
+              let variable = class_getInstanceVariable(manager, "_displayLink") else { return }
+        enabled = true
+        typealias Start = @convention(c) (AnyObject, Selector) -> Void
+        let original = unsafeBitCast(method_getImplementation(method), to: Start.self)
+        let faster: @convention(block) (AnyObject) -> Void = { object in
+            original(object, start)
+            guard let link = object_getIvar(object, variable) as? CADisplayLink,
+                  link.preferredFrameRateRange.maximum != 120 else { return }
+            link.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)
+        }
+        method_setImplementation(method, imp_implementationWithBlock(faster))
     }
 }

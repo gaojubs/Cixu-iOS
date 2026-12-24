@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {StyleSheet, View, useWindowDimensions} from 'react-native';
+import {Pressable, StyleSheet, View, useWindowDimensions} from 'react-native';
 import {feedback} from './feedback';
+import {deckCounts,waiting} from './decks';
 import {Mark,SwiftMark} from './Symbols.ios';
 import {isLiquidGlassAvailable} from 'expo-glass-effect';
 import {BottomSheet,Button,Group,Host,HStack,Image,Label,Menu,Picker,ProgressView,RNHostView,Section,Spacer,Text,Gauge} from '@expo/ui/swift-ui';
@@ -24,7 +25,15 @@ function Inline({t,children,...props}) {
   return <Host ignoreSafeArea="all" colorScheme={scheme(t)} {...props}>{children}</Host>;
 }
 
-function Action({t,title,onPress,disabled:off=false,primary=false,icon,style,accessibilityLabel:spoken}) {
+// SwiftUI keeps every touch on its controls, so no pull could begin there and
+// the button would fire at the end of it. On the home page React Native takes
+// the touch, and SwiftUI only draws.
+function Through({label,onPress,style=undefined,children}) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
+    style={({pressed})=>[style,pressed&&{opacity:.8,transform:[{scale:.985}]}]}>{children}</Pressable>;
+}
+
+function Action({t,through=false,title,onPress,disabled:off=false,primary=false,icon,style,accessibilityLabel:spoken}) {
   const {fontScale}=useWindowDimensions();
   const {minHeight=54}=StyleSheet.flatten(style)||{};
   const height=Math.max(minHeight,Math.ceil(25*fontScale)+24);
@@ -32,8 +41,8 @@ function Action({t,title,onPress,disabled:off=false,primary=false,icon,style,acc
   const kind=primary?'borderedProminent':'bordered';
   // What cannot be pressed yet is grey, so its title needs the colour of text.
   const color=primary&&!off?t.buttonInk:t.ink;
-  return <View style={[{height,alignSelf:'stretch'},style]}>
-    <Inline t={t} style={{flex:1}} seedColor={t.accent} alignment="center">
+  const box=[{height,alignSelf:'stretch'},style];
+  const button=<Inline t={t} style={{flex:1}} seedColor={t.accent} alignment="center" pointerEvents={through?'none':'auto'}>
     <Button onPress={onPress} modifiers={[
       buttonStyle(kind),controlSize('large'),buttonBorderShape('capsule'),...(primary?[tint(t.accent)]:[]),
       disabled(off),accessibilityLabel(spoken||title),
@@ -43,8 +52,8 @@ function Action({t,title,onPress,disabled:off=false,primary=false,icon,style,acc
         <Text modifiers={[font({textStyle:'headline'}),...single]}>{title}</Text>
       </HStack>
     </Button>
-    </Inline>
-  </View>;
+  </Inline>;
+  return through?<Through label={spoken||title} onPress={onPress} style={box}>{button}</Through>:<View style={box}>{button}</View>;
 }
 
 // The size of a button in the system's toolbar, which the other pages use.
@@ -110,8 +119,8 @@ function Today({t,date,shortDate,learn,goal,due,onPress}) {
   const metric=[font({textStyle:'subheadline',weight:'medium'}),monospacedDigit(),...single];
   const height=Math.max(44,Math.ceil(23*fontScale)+14);
   const summary='新词 '+learn+'/'+goal+'   待复习 '+due;
-  return <Inline t={t} style={{height,alignSelf:'stretch'}} seedColor={t.accent}>
-    <Button onPress={onPress} modifiers={[plain,accessibilityLabel(date+'，新词完成 '+learn+' 个，目标 '+goal+' 个，待复习 '+due+' 个。查看统计')]}>
+  return <Through onPress={onPress} label={date+'，新词完成 '+learn+' 个，目标 '+goal+' 个，待复习 '+due+' 个。查看统计'}>
+    <Inline t={t} style={{height,alignSelf:'stretch'}} seedColor={t.accent} pointerEvents="none">
       <HStack spacing={6} modifiers={[fill,frame({height}),fullTarget]}>
         <Text modifiers={[font({textStyle:'subheadline',weight:'semibold'}),foregroundStyle(t.ink),...single]}>
           {compact?shortDate:date}
@@ -123,20 +132,27 @@ function Today({t,date,shortDate,learn,goal,due,onPress}) {
         <Text modifiers={[...metric,foregroundStyle(t.ink)]}>{summary}</Text>
         <Image systemName="chevron.right" color={t.muted} size={11} modifiers={[accessibilityHidden()]}/>
       </HStack>
-    </Button>
-  </Inline>;
+    </Inline>
+  </Through>;
 }
 
+// The system's grey for the name of a section is too faint on a picture.
+export const sectionTitle=(t,title)=><Text modifiers={[foregroundStyle(t.muted)]}>{title}</Text>;
+
 export function BookMenu({t,state,onDeck,onBook,onAdd,home=false}) {
-  const decks=useMemo(()=>Array.from(new Set(state.cards.map(c=>c.deck))),[state.cards]);
+  const own=[...deckCounts(state.cards).keys()],more=waiting(state.cards);
   return <Menu modifiers={home?[plain]:[]}
     label={<HStack spacing={7} modifiers={[frame({minHeight:44}),...(home?[foregroundStyle(t.ink)]:[]),fullTarget,
       font(home?{textStyle:'headline'}:{textStyle:'subheadline',weight:'medium'})]}>
       <Label title={state.homeDeck||'全部词库'} icon={<SwiftMark t={t} name="book" size={18} color={home?t.ink:t.accent}/>} modifiers={single}/>
       <Image systemName="chevron.down" size={12}/>
     </HStack>}>
-    {['',...decks].map(name=><Button key={'deck-'+name} label={name||'全部词库'}
+    {['',...own].map(name=><Button key={'deck-'+name} label={name||'全部词库'}
       systemImage={name===state.homeDeck?'checkmark':undefined} onPress={()=>onBook(name)}/>)}
+    {more.length?<Section title="内置词库">
+      {more.map(({name,count})=><Button key={'add-'+name} label={name+' · '+count.toLocaleString()+' 词'}
+        systemImage="plus" onPress={()=>onBook(name)}/>)}
+    </Section>:null}
     <Section>
       <Button label="管理词库" systemImage="books.vertical" onPress={onDeck}/>
       <Button label="添加或导入" systemImage="plus" onPress={onAdd}/>
@@ -172,10 +188,12 @@ function PanelSheet({t,state,stack,open,locked,onLeave,onGone,children}) {
     const {type}=stack[stack.length-1];
     const compact=stack.every(({type:kind,card})=>heights[kind]&&!(kind==='detail'&&card.id));
     const small=compact&&fontScale<=1.22&&height>=670;
-    // One row for each deck and one for all of them.
-    const rows=type==='deck'?new Set(state.cards.map(c=>c.deck)).size+1:0;
+    // One row for each deck, one for all of them, and one to remove any of
+    // several. The lists that are still waiting have a title of their own.
+    const own=deckCounts(state.cards).size,more=waiting(state.cards).length;
+    const extra=type==='deck'?(own+1+more+Number(own>1))*50+(more?56:0):0;
     last.current={children,small,
-      ideal:Math.min(height*.72,Math.round((heights[type]+rows*50)*Math.max(fontScale,1)))};
+      ideal:Math.min(height*.8,Math.round((heights[type]+extra)*Math.max(fontScale,1)))};
   }
   const {small,ideal,children:content}=last.current||{};
   const size=small?{height:ideal}:'large';

@@ -1,0 +1,1796 @@
+# Word families, for scripts/build-families.py.
+#
+# A line of words: they belong together, although the rules of word formation do not say so.
+# A line that starts with "-": the first word has nothing to do with the others, they only look alike.
+
+strong strength strengthen strongly
+long length lengthen lengthy prolong
+broad breadth broaden broadly
+deep depth deepen deeply
+high height heighten highly
+wide width widen widely
+young youth youthful youngster
+foul filth filthy
+merry mirth merrily
+slow sloth slowly
+gay gaiety
+poor poverty poorly impoverish
+proud pride proudly
+brief brevity briefly
+grand grandeur
+vain vanity
+hot heat heated
+full fill fulfil fulfill
+cold chill chilly
+die death dead deadly deathly
+live life alive lively living lifeless
+lose loss lost loser
+choose choice choosy
+speak speech speaker speechless
+think thought thinker thoughtful thoughtless
+know knowledge knowledgeable known unknown
+give gift giver gifted
+see sight seer
+sell sale seller
+sing song singer
+sit seat
+fly flight flyer
+bleed blood bloody bloodless
+feed food feeder
+tell tale teller
+do deed doer
+bear birth born bearer
+steal stealth stealthy
+thief theft thieve
+hate hatred hateful
+laugh laughter laughable
+weigh weight weighty
+grow growth grower
+freeze frost frozen frosty freezer
+break breakage breakable
+strike stroke striker
+bind bond bondage binder
+bend bent
+shoot shot shooter
+lend loan lender
+lay layer
+draw drawer drawing
+defend defense defence defender defensive
+offend offense offence offender offensive
+pretend pretense pretence pretension pretentious
+expend expense expenditure expensive
+respond response responsive respondent
+suspend suspense suspension suspender
+suspect suspicion suspicious
+resolve resolution resolute
+evolve evolution evolutionary
+revolve revolution revolutionary
+revolt revolution
+succeed success successful succession successive successor
+exceed excess excessive
+proceed process procedure procession
+accede access accession
+concede concession
+recede recession recess recessive
+intercede intercession
+precede precedent precedence
+repel repulsion repulsive repellent
+appeal appellant
+apparent appear appearance apparently
+receive receipt reception recipient receptive receiver
+deceive deceit deception deceitful deceptive
+conceive concept conception conceptual conceivable
+perceive perception perceptive perceptible percept
+move motion movement movable mobile mobility motionless remove
+mobile mobilize mobility
+remove removal removable
+obey obedience obedient disobey disobedient obediently
+excel excellence excellent
+inherit inheritance heritage heir hereditary heredity heiress
+persevere perseverance
+please pleasure pleasant pleased pleasing pleasurable displease
+poet poem poetry poetic
+theory theoretical theorist theorize theoretically
+machine mechanic mechanical mechanism mechanize machinery
+technique technical technician technology technological technically
+medicine medical medicate medicinal medication
+minimum minimal minimize minimise
+maximum maximal maximize maximise
+summary summarize summarise sum
+quantity quantitative quantify
+quality qualitative
+literature literary literate
+crime criminal criminology
+spectacle spectacular spectator
+miracle miraculous
+hero heroic heroine heroism
+tooth teeth teethe toothless
+child childhood childish childless childlike
+woman womanhood womanly
+man manly manhood
+king kingdom kingship
+wise wisdom wisely unwise
+one once oneness
+two twice
+three third thrice
+five fifth fifty fifteen
+four fourth forty fourteen
+nine ninth ninety nineteen
+first firstly
+second secondary secondly
+use useful useless user usage usable misuse reuse
+absent absence absentee
+present presence presently
+maintain maintenance maintainer
+abstain abstinence abstention abstinent
+sustain sustenance sustainable
+retain retention retentive
+attain attainment attainable
+adhere adhesion adhesive adherence adherent
+cohere cohesion cohesive coherence coherent
+collide collision
+devour devourer
+analyze analyse analysis analyst analytic analytical
+paralyze paralyse paralysis paralytic
+synthesis synthesize synthetic
+emphasis emphasize emphasise emphatic
+hypothesis hypothesize hypothetical
+diagnose diagnosis diagnostic
+criticize criticise critic critical criticism critique
+prophesy prophecy prophet prophetic
+sympathy sympathize sympathise sympathetic sympathetically
+apology apologize apologise apologetic
+suicide suicidal
+homicide homicidal
+parent parental
+peace peaceful pacify pacific
+war warrior warlike
+law lawyer lawful lawless
+busy business
+noun nominal
+name nominal nameless rename
+verb verbal
+void devoid
+hunger hungry hungrily
+anger angry angrily
+winter wintry
+clothe cloth clothes clothing
+teach teacher teaching
+bake baker bakery
+beg beggar
+lie liar
+burgle burglar burglary
+conquer conquest conqueror
+acquire acquisition acquisitive
+inquire inquiry enquiry inquisitive
+require requirement requisite
+question query questionable questionnaire
+tyrant tyranny tyrannical
+enemy enmity
+hostile hostility
+friend friendly friendship befriend friendless unfriendly
+neighbor neighborhood neighboring
+neighbour neighbourhood neighbouring
+satisfy satisfaction satisfactory satisfied satisfying
+liquefy liquid
+example exemplify exemplary
+title entitle titular
+number numerical numerous numeral innumerable
+science scientific scientist scientifically
+heal health healthy healer healthful unhealthy
+bath bathe bather
+breath breathe breathless breathing
+grass graze grassy
+glass glaze glassy
+gold golden gild
+wood wooden woody
+wool woolen woollen woolly
+brass brazen
+lead leaden
+silk silken silky
+fire fiery
+star starry stellar
+sun sunny solar
+moon lunar
+day daily
+hand handle
+nose nasal
+mouth mouthful
+voice vocal vocalist
+sky skyward
+sea seaward
+custom customary customize accustom
+advance advancement advanced
+exhaust exhaustion exhausted exhaustive
+excite excitement excited exciting
+choir choral chorus
+vary various variety variable variation varied variant
+occur occurrence
+begin beginning beginner
+swim swimmer swimming
+run runner running
+rob robber robbery
+stop stoppage stopper
+drama dramatic dramatist dramatize dramatically
+tragedy tragic tragically tragedian
+comedy comic comedian comical
+strategy strategic strategist
+energy energetic energize energetically
+system systematic systematically systematize
+problem problematic
+symptom symptomatic
+climate climatic
+aroma aromatic
+diplomat diplomacy diplomatic diplomatically
+democrat democracy democratic
+aristocrat aristocracy aristocratic
+bureaucrat bureaucracy bureaucratic
+autocrat autocracy autocratic
+photograph photographer photography photographic photo
+telegraph telegraphic telegram
+biography biographer biographical
+geography geographer geographical geographic
+philosophy philosopher philosophical philosophize
+psychology psychologist psychological
+psychiatry psychiatrist psychiatric
+astronomy astronomer astronomical
+astronaut astronautics
+architect architecture architectural
+grammar grammarian grammatical
+library librarian
+history historian historic historical
+politics political politician politically politicize
+economy economic economical economics economist economize
+physics physicist physical
+physical physically
+chemistry chemist chemical
+mathematics mathematician mathematical
+electricity electric electrical electrician electrify
+electron electronic electronics
+athlete athletic athletics
+gymnast gymnastic gymnastics gymnasium
+magic magician magical
+beauty beautiful beautify beautifully beautician
+glamour glamorous
+humour humorous humorist
+humor humorous humorist
+vigour vigorous vigorously
+odour odorous
+labour laborious labourer
+colour colourful colourless
+honour honourable honorary
+favour favourable favourite
+favor favorable favorite
+courage courageous encourage discourage
+benefit beneficial beneficiary
+province provincial
+race racial racist racism
+face facial
+space spacious spatial
+finance financial
+office officer official officially
+influence influential
+prejudice prejudicial
+sacrifice sacrificial
+palace palatial
+caprice capricious
+suspicion suspicious
+nutrition nutritious nutrient nutritional
+ambition ambitious ambitiously
+caution cautious cautiously
+superstition superstitious
+religion religious
+region regional
+rebel rebellion rebellious
+contagion contagious
+infection infectious
+muscle muscular
+circle circular circulate encircle circulation
+triangle triangular
+rectangle rectangular
+molecule molecular
+vehicle vehicular
+spectacle spectacular
+single singular singly
+angle angular
+joke joker
+fool foolish folly
+warm warmth warmly
+dry drought dryness dryer drily
+flat flatten flatly
+sweet sweeten sweetness
+moist moisture moisten
+soft soften softly softness
+loose loosen loosely
+tight tighten tightly
+threat threaten threatening
+fright frighten frightening
+haste hasten hasty hastily
+less lessen lesser
+worse worsen
+like liken likeness alike
+wake awake awaken waken
+rise arise
+rouse arouse
+shame ashamed shameful shameless
+sleep asleep sleepy sleepless
+part partial partly partner partition participate
+participate participant participation
+principal principally
+principle principled
+simple simplify simplicity simply simplification
+pure purify purity purely purification
+clear clarify clarity clearly clarification
+false falsify falsehood falsely
+just justice justify justly justification
+real reality realize realise realistic really realism
+equal equality equalize equally
+moral morality moralize morally
+mortal mortality immortal
+central centre center centralize
+able ability enable unable
+stable stability stabilize unstable
+noble nobility nobly
+humble humility humbly
+gentle gently gentleness
+visible visibility vision visual
+flexible flexibility
+responsible responsibility responsibly irresponsible
+possible possibility possibly impossible
+probable probability probably
+sense sensible sensitive sensation sensory sensitivity
+tolerate tolerance tolerant tolerable tolerantly toleration
+dominate dominant dominance domination
+hesitate hesitation hesitant hesitance hesitantly
+immigrate immigrant immigration
+emigrate emigrant emigration
+migrate migrant migration migratory
+contaminate contamination contaminant
+pollute pollution pollutant
+apply application applicant applicable applied appliance
+supply supplier
+rely reliable reliance reliant reliability
+comply compliance compliant
+ally alliance allied
+vigil vigilant vigilance
+abound abundant abundance
+abundant abundance abundantly
+fragrance fragrant
+arrogance arrogant arrogantly
+elegance elegant elegantly
+brilliance brilliant brilliantly
+violent violence violently
+silent silence silently silencer
+urge urgent urgency urgently
+emerge emergence emergent emergency
+converge convergence convergent
+reside residence resident residential
+preside president presidency presidential
+govern government governor governmental governance
+environment environmental environmentalist environmentally
+depart departure
+compose composer composition composite
+oppose opposition opposite opponent opposing
+suppose supposition supposedly
+propose proposal proposition
+dispose disposal disposable disposition
+impose imposition imposing
+expose exposure exposition
+pose posture
+purpose purposeful purposely
+suit suitable suitability suitably
+credit credible creditor creditable
+memory memorize memorable memorial memorise
+mystery mysterious mystify mysteriously
+victory victorious victor
+injury injure injurious injured
+perjury perjure
+fury furious furiously infuriate
+envy envious enviable
+glory glorious glorify
+study student studious
+luxury luxurious luxuriously
+fantasy fantastic fantasize
+category categorical categorize
+necessity necessary necessarily necessitate unnecessary
+secretary secretarial
+secret secrecy secretly secretive
+private privacy privately privatize
+accurate accuracy accurately inaccurate
+delicate delicacy delicately
+intimate intimacy intimately
+pirate piracy
+candidate candidacy
+bankrupt bankruptcy
+infant infancy infantile
+vacant vacancy vacate
+frequent frequency frequently infrequent
+fluent fluency fluently
+efficient efficiency efficiently inefficient
+sufficient sufficiency sufficiently insufficient suffice
+decent decency decently indecent
+transparent transparency
+consistent consistency consistently inconsistent
+currency current
+agent agency
+sincere sincerity sincerely
+severe severity severely
+extreme extremity extremely extremist
+curious curiosity curiously
+generous generosity generously
+anxious anxiety anxiously
+notorious notoriety notoriously
+pious piety
+proper propriety properly improper
+dirt dirty
+China Chinese
+Japan Japanese
+France French Frenchman
+England English Englishman
+Britain British Briton
+Germany German
+Spain Spanish Spaniard
+Italy Italian
+Russia Russian
+Greece Greek Grecian
+Turkey Turkish Turk
+Poland Polish Pole
+Denmark Danish Dane
+Sweden Swedish Swede
+Finland Finnish Finn
+Norway Norwegian
+Netherlands Dutch
+Holland Dutch
+Ireland Irish Irishman
+Scotland Scottish Scot Scotch
+Wales Welsh
+Switzerland Swiss
+Portugal Portuguese
+Belgium Belgian
+Austria Austrian
+Hungary Hungarian
+Canada Canadian
+America American Americanize
+Mexico Mexican
+Brazil Brazilian
+Argentina Argentine
+Australia Australian
+India Indian
+Korea Korean
+Thailand Thai
+Vietnam Vietnamese
+Egypt Egyptian
+Africa African
+Asia Asian Asiatic
+Europe European
+Israel Israeli
+Iraq Iraqi
+Iran Iranian
+Persia Persian
+Arabia Arabian Arab Arabic
+Rome Roman
+Athens Athenian
+Paris Parisian
+Peru Peruvian
+Cuba Cuban
+Chile Chilean
+Christ Christian Christianity Christmas
+Buddha Buddhism Buddhist
+Islam Islamic
+Venice Venetian
+Shakespeare Shakespearean Shakespearian
+crisis critical
+message messenger
+gas gaseous
+mistake mistaken mistakenly unmistakable unmistakably
+volume voluminous
+metal metallic
+contemporary contemporaneous
+catholic catholicism
+remain remainder remaining remains
+mix mixture mixed mixer
+write writer writing written unwritten
+empire emperor imperial imperialism imperialist empress
+giant gigantic
+equate equation
+enthusiasm enthusiastic enthusiast enthusiastically
+merchant merchandise
+practice practise practical practically practitioner practicable
+horizon horizontal horizontally
+money monetary
+stimulate stimulus stimulation stimulant stimulating
+chaos chaotic chaotically
+drink drunk drinker drunken drunkard drinking
+organ organic organism organically
+galaxy galactic
+constituent constituency
+magnificent magnificence magnificently
+monopoly monopolize monopolistic monopolist
+conscience conscientious conscientiously
+bore boring bored boredom
+testify testimony testimonial
+parallel unparalleled
+wild wildness wildly wilderness
+precede precedent precedence preceding unprecedented
+comment commentary commentator
+diabetes diabetic
+bacteria bacterial bacterium
+smoke smoking smoker smoky
+long longing
+range ranger
+rain rainy
+wind windy
+father fatherly fatherhood
+mother motherly motherhood
+brother brotherly brotherhood
+neighbor neighborly
+cost costly
+time timely timeless timer untimely
+gorgeous gorgeousness gorgeously
+encrypt encryption encrypted
+family subfamily familial
+scorch scorching scorcher scorched
+cocaine coca
+Luther Lutheran
+Cromwell cromwellian
+Orwell Orwellian
+Hitchcock Hitchcockian
+pasteurize pasteurization pasteurized pasteur
+mountaineer mountaineering mountain mountainous
+partial impartial impartiality impartially partiality
+- accede accessory
+- access accessory
+- accession accessory
+- action transaction
+- act transact
+- actor reactor
+- advent adventure
+- aerate aerial
+- allegation allegiance allegory
+- allege allegory allegiance
+- animal animation animate
+- animate animosity
+- annuity annually
+- apple apply applied
+- appointment disappointment
+- appoint disappoint
+- appropriately appropriation
+- arbitrary arbitrate arbitration arbitrator arbiter
+- arch archer
+- arrogate arrogance arrogant
+- article articulate articulation
+- assent assess asset
+- asset assess
+- audit audience audition auditory auditorium audible
+- auditor audience audition auditory auditorium audible
+- author authority authorize authorise authoritative authorization authorisation authorized authorised authoritarian
+- backing backwards backward
+- bale baleful
+- band bandage bandit
+- base abase abasement
+- bat batter battery
+- batter battery
+- battery battered batting
+- behold beholden
+- bite bitter
+- bitter bitterly bitten
+- bleed bless
+- blood bless
+- brand brandish
+- broad abroad
+- brace bracelet
+- bud buddy
+- bug buggy
+- burn burnish
+- caliber calibrate calibration
+- calibre calibrate calibration
+- capture caption captious
+- caption captious
+- car career carrier carriage carry careless
+- carry career
+- card discard
+- care career careen caress carry caries
+- carer career caress
+- carrie carrier carriage carry
+- cast caste
+- casual casualty
+- cause caustic
+- cease decease
+- cede recede
+- celebrity celebration
+- cession recession intercession cessation
+- chart charter
+- chastise chastity
+- civilian civility
+- claim declaim
+- clarion clarity
+- class classic classical
+- clean clear
+- cleaver cleavage
+- close closet disclose foreclose
+- closed closet
+- closely closet
+- closeness closet
+- closure disclosure
+- cobble cobbler
+- colloquial colloquium
+- come income outcome overcome become comely welcome
+- commend commence comment
+- comment commence commit
+- commit comment
+- commission commit committed commitment
+- commodity commodious
+- communal communicative communism communist communicable communicate communication
+- commune communism communist communicate communication
+- community communicate communication communism communist communicable communicative
+- compass compassion
+- compatible compassion
+- compete competent competence competency
+- competition competent competence competency
+- competitive competent competence competency
+- competitor competent competence competency
+- complete complement compliment
+- completion complement
+- complex complexion
+- complexity complexion
+- compliance compliment complication complicity
+- compliant compliment
+- comply complement compliment complicity
+- compose compost discompose
+- composition compost
+- composure composition
+- conceal concern conceive conceit
+- concern conceive
+- conceive conceit
+- concentric concentrated concentration concentrate
+- concert disconcert
+- conduct conducive conduce conduit
+- confer confess confine
+- conscious conscience
+- consent consist
+- conservation conservatory
+- constituency constitution constitute
+- contain contention continent content
+- contend content
+- content contention contentious
+- contented contention contentious
+- convent convention
+- converse conversant conversion
+- conversely conversion conversation
+- conversion conversation
+- convert conversant conversation
+- corn acorn corner
+- coronary coronation
+- corporal corporation corporate
+- count discount county counterpart
+- counter encounter
+- county country
+- course recourse discourse intercourse concourse
+- court courage courteous courtesy
+- cover covert discover recover discovery recovery recoverable
+- coverage covert discovery recovery
+- covering covert discover recover
+- covered covert recovered
+- covert coverlet
+- coy coward
+- cozy cozen
+- creation recreation
+- create recreation creature
+- creative creature recreation
+- crow crowd
+- crypt cryptic
+- cure curry curious
+- current recurrent
+- curt cursory
+- custom customer costume
+- customary customer
+- cute acute
+- dam damage
+- dave david
+- debar debate
+- decorous decorative decorated decorate
+- decry decree
+- deduct deductive
+- deductible deductive
+- deem redeem
+- defect defecate
+- definitely definition
+- degree degrade
+- delicacy delicious
+- delicate delicious
+- delicately delicious
+- deny denude
+- depart department
+- departure department
+- deportment deportation
+- deprecate depreciation depreciate
+- depress deprive
+- depression depredation
+- design designate designation
+- designer designation designate
+- designing designation designate
+- destiny destination
+- dexter dexterity dexterous
+- dictation diction dictionary
+- diction dictate dictator prediction
+- dictate dictionary
+- die dice
+- different indifferent indifference indifferently
+- difference indifference indifferent
+- diploma diplomatic diplomat diplomacy
+- disciple discipline
+- discrete discretion discreet
+- dismal dismay
+- disparage disparate
+- distort distress
+- diverse diversion divert
+- diversify diversion
+- diversity diversion
+- dog underdog
+- dot doting
+- dress redress
+- drive dress overdress
+- driver dress overdress
+- dump dumpy
+- duplicate duplicity
+- efficient coefficient
+- elevate eleven
+- enter entree
+- entrance entree trance
+- entry entree
+- equable equation equally
+- equally equation
+- equator equation equate
+- errant erratic
+- evening even
+- expedient expedition expedite
+- expediency expedition expedite
+- expert experience experiment
+- experience experiment
+- explicit explicable
+- face facet interface
+- fact factor facet
+- factor factory
+- fair fairy
+- fairness fairy
+- family familiar familiarity
+- fault default
+- feast feasible
+- feat defeat feasible feature
+- fence defence
+- fender defender
+- fiery fierce
+- figure prefigure transfigure
+- file defile
+- finance fine finable
+- fine define finance finish final finite
+- finery refinery
+- finish finite
+- finite definite
+- fir firing
+- firm infirm infirmary
+- flick flicker
+- flow flower
+- flute flutter
+- fly flee flit
+- for force forth forty forward former
+- fore forth before for foreign forest
+- forbid forbear
+- forget forgive
+- form former formula inform
+- formal formation formative format
+- formally formation
+- formation information
+- formative informative
+- former formation formative reformer transformer informer form formal reform transform
+- forte fortify fortitude
+- fortify fortitude
+- fraction infraction refraction
+- fringe infringe
+- fruition fruitless fruitful
+- fund refund
+- fuse infuse defuse
+- fusion infusion effusion
+- general generate generation generative generous generator generic genera
+- generally generate generation generic
+- generic generous generate generation
+- generous generate generation
+- gestate gesture
+- get beget
+- ginger gingerly
+- glow glower
+- grade gradual graduate gradient
+- gradation degradation graduate
+- gradual graduate gradation gradient graduation
+- grand grant
+- grave engrave
+- gravel gravely grave
+- greg gregory
+- grey green
+- grid grate
+- guide guy
+- gull gullible
+- gust gustation gustatory disgust
+- gusty gustation gustatory
+- gut gutter
+- guy guile
+- habit habitable inhabit habitat
+- half behalf
+- hand handsome
+- handy handsome
+- handily handsome
+- handiness handsome
+- happen happy happily happiness
+- hard hart
+- hare hart
+- hate hat
+- harmonium harmonize harmonic
+- head heady
+- heath heathen
+- heave heaven heavy
+- heaven heavy
+- hind hinder hindrance
+- behind hinder hindrance
+- hold behold
+- holder beholder
+- homely homeless
+- hone honey honest
+- humility humiliate humiliating humiliation
+- illustrate illustrious
+- illustration illustrious
+- impart impartial
+- impassive impatient impatience
+- imperial imperious imperative
+- imperious imperative
+- impersonal impersonation impersonate
+- implant implement
+- implement imply
+- implicit implicate
+- import important importance
+- importer important importance
+- impossible impotent impotence imposing impose
+- impregnable impregnate
+- incidence incision
+- incident incision coincident
+- incidence coincidence
+- incorporate incorporeal
+- incorporation incorporeal
+- indicate indict
+- indication indict
+- industry indulge
+- inform informal inferior
+- informal information informative
+- ingenious ingenuous
+- ingenuity ingenuous
+- inherit inherent
+- innocence innocuous
+- innocent innocuous
+- inside insidious
+- insider insidious
+- instance instate
+- instant instate instance
+- insular insulate insulation
+- insult insulation insulate
+- integer integrate integration
+- integrity integration integrate
+- intelligence intelligible
+- intelligent intelligible
+- intend intense intensive superintend intensity
+- intended intensive
+- intention intensive
+- intent intense intensive
+- intern internal internally internet
+- internal internet
+- investiture invest investor investment
+- jet jetty
+- john johnny
+- joe joan
+- journal journey
+- judiciary judicious
+- judicial judicious
+- julie juliet
+- junction injunction
+- jury injury
+- kindle kindly kind
+- late latency latent
+- lease release
+- ledge ledger
+- let letter lesion lesson lessee lessor
+- liable reliable
+- liability reliability
+- liberate deliberate
+- liberation deliberation
+- light delight delighted delightful
+- lime sublime
+- limp limpid
+- line linen lineage
+- liquor liquefy liquidity
+- list enlist listen
+- literal literacy literate literature literary
+- literally literacy literate
+- loft aloft
+- lust luster
+- machine machination
+- machinery machination
+- magnate magnitude
+- magnificent magnify
+- magnificence magnify
+- man many manage manner
+- mantle dismantle
+- master postmaster
+- mate inmate material
+- matter material mattress
+- maze amaze
+- mean demean meander
+- mediate median medium immediate
+- mediation median medium
+- medical medicaid
+- medication medicaid
+- member dismember remember remembrance
+- merge submerge emerge
+- mess message
+- mete meter
+- method methodist
+- mine undermine
+- minion minister
+- miser misery miserable
+- miserly misery miserable
+- miss dismiss remiss amiss mission missile
+- mission missile missive intermission transmission remission submission permission
+- missive submissive missile
+- mode modern modify modular modest
+- modular modulate
+- module modulate
+- momentous momentum
+- most foremost
+- motion motive
+- motile motive
+- mound mount
+- mute mutation mutter
+- nation native
+- naught naughty
+- needle needless
+- net internet
+- neutral neutron
+- nomination denomination
+- nominal nominate
+- not notion note notable notify
+- notable notary notation
+- note denote notify notion notice
+- notice notion
+- notify notion
+- occupation preoccupation
+- occupied preoccupied
+- official officious
+- officially officious
+- officer officious
+- opera operate operation
+- optimal optimism optimist optimistic
+- order ordinal ordinance ordinary
+- ordinal ordinance ordinary orderly
+- oriental orientation
+- ostensible ostentation
+- oval ovum
+- over overt overly
+- overt overly overture
+- overtly overture
+- pad paddy
+- page pageant
+- palatial palatable
+- pale palette
+- pallid palliative
+- palter paltry
+- pandemic pandemonium
+- parch parchment
+- park parker
+- parker parking
+- parley parlance parlor
+- part party parting depart impart particle
+- partial parting
+- party parting partition
+- parting partition partial
+- particle particular
+- particular particulate
+- pass passive passion compass
+- passion passive compassion
+- passing passion passive
+- passive impassive patient patience impatient
+- paste pastry pasture
+- pat patter patten
+- patient passive impassive
+- peer peery
+- pen penny
+- percent perceive
+- percussion repercussion
+- pervade pervious
+- pet petty pettish
+- petition repetition
+- phone phonetic
+- physician physical physicist physically physics
+- pie pied
+- pill pillage
+- pine repine
+- placate place
+- placid placate
+- plain explain explanation complain
+- plan plane plant plate play planet
+- planner planer plant play
+- planning planing plant play
+- plane plant play planet
+- plant plate play
+- plantation play
+- planter play
+- plate platter platelet
+- play display replay reply plywood
+- player prayer
+- playing plan plane
+- plead pleasure
+- poke poker
+- pole polish
+- police policy politics polity political polite
+- policy politics political polity polite
+- polite politics political politic polity
+- politely politics politic
+- poll polly
+- ponder ponderous
+- popular populous population populate populace
+- port deport disport portal porter report transport import export
+- portal porter
+- porter reporter importer
+- pose dispose interpose impose expose position positive posit
+- posit deposit positive
+- position exposition positive preposition deposition disposition imposition transposition composition opposition deposit
+- positive preposition
+- posterior posterity
+- posture imposture
+- postulate expostulate
+- pot potation
+- potency potential potentate
+- potent potential potentate
+- potentate potential
+- pray praise
+- precise precious
+- premise premature
+- presentation presentiment
+- presently presentiment presentation
+- present represent representation
+- press depress impress express oppress suppress
+- pressing depressing
+- pressure depression
+- price precious
+- prim primal primary primitive
+- primacy primate
+- primate primitive
+- prime primitive
+- privacy privation privy
+- private privation deprive
+- privately privy
+- probable probation probe probity probate reprobate
+- probably probation probe probity probate
+- probability probation probe probity probate
+- probe probation probity
+- procedure processor
+- process procure procurement
+- processor proceeding procedure
+- proceed procure
+- prodigal prodigious
+- profess proffer
+- profession profess professor
+- proof reproof
+- prop proper property
+- proper property
+- property propriety
+- prove improve reprove
+- provide provisory provident province
+- provision provisory provisional
+- public republic
+- pulse repulse impulse
+- punctual punctuate puncture
+- puppy puppet
+- put putative input
+- quality qualify qualification
+- quest request bequest inquest conquest
+- radio radiate radius
+- rage outrage
+- raise praise arise
+- ramp rampant rampage
+- rampage rampant
+- range derange orange
+- rate ratio ratify ration berate irate
+- rating ratio ratify ration
+- ratio rational
+- ration rational
+- rave raven ravish ravenous
+- raven ravenous
+- reading readiness
+- really rely
+- recent receive recency
+- recently receive
+- rectify rectitude
+- regime regiment regimen
+- regimen regiment
+- region regiment
+- regret regression regress regressive
+- relate relish rely reliance
+- relation rely reliance relish
+- relative reliance rely
+- relish reliance rely reliable
+- remiss remission
+- repeal repeat repent
+- replay replace reply
+- reply replicate replica
+- reprise reprisal
+- reside residual residue
+- respective respected respectful
+- response responsibility
+- responsible response respond respondent
+- responsibility response respond
+- responsive responsible responsibility
+- retrace retract
+- revel revelation reveal
+- revert reverence reverent reversible reversal reverse
+- reverse reversion reverence
+- reversal reversion
+- reversible reversion
+- revisit revision
+- rid riding riddle
+- ride deride override
+- round around surround
+- route routine
+- roy royal
+- rub rubbish
+- rust rustic
+- rusty rustic
+- sale salary salute
+- salute salutary
+- salve salvation salvage
+- sauce saucer
+- scar scary scarce scare
+- science prescience conscience
+- score underscore
+- scribe inscribe prescribe subscribe describe
+- search research
+- secrecy secretary secrete secretion
+- secret secretary secretion secrete
+- secretary secrete secretion
+- secretly secretion
+- section dissection intersection
+- see seed seize seem
+- seem seemly
+- seminar seminary
+- sentence sentiment
+- serene serenade
+- serve preserve reserve deserve conserve observe
+- service reserve reservation
+- servant reserve reservation
+- server reserve
+- set inset
+- sever several severity severe
+- severe several
+- shift shiftless
+- shiftiness shiftless
+- should shoulder
+- show shower
+- showing shower
+- side reside subside beside preside
+- sign ensign resign design signature assign
+- signal signature
+- signet signature
+- signature sign signal
+- singe singing single
+- skate skier skid
+- skit skittish
+- slaver slavish
+- slip slipper
+- slippery slipper
+- snore snort
+- social society sociology
+- sole solitude solo
+- solution dissolution
+- sort resort
+- source resource
+- spar sparing spare
+- spate spatter
+- speak bespeak
+- special specify specific specification species specimen
+- specially specify specific
+- specify speculate species
+- specific speculate species
+- spin spined spine
+- spire inspire aspire expire conspire
+- spite despite
+- spur spurt
+- stable state static
+- stag staging stage stagger
+- stage state static
+- stain stainless
+- stall stallion forestall install
+- stance instance substance circumstance
+- stand understand standard
+- standing understanding outstanding
+- stare start
+- state static statue status station stature stable stern instate stance statistic estate
+- stated static station
+- stately stature static
+- station stationary stationery stature static
+- status static statue statute
+- steer stern
+- step instep
+- sting stingy
+- stinging stingy
+- stock stocking
+- store storey story restore
+- stow bestow
+- strain restrain
+- strict restrict
+- string stringent strive
+- stringent astringent
+- strip outstrip stripe
+- study understudy
+- stupid stupor
+- subside subsidize subsidy
+- suit suite
+- suited suite
+- sumptuous presumptuous
+- supplant supplement supply
+- supple supplement supply supplant
+- supply supplicate supplicant suppliant
+- support suppress suppression suppressive
+- supporter suppress suppressor
+- surge resurge
+- swelter swelling swell
+- table tablet
+- tact tactic tactical tacit
+- take mistake
+- tamp tamper
+- tangent tangible
+- tap taper tape
+- tape taper
+- tar tarry
+- temper temperature
+- temperance temperature
+- temperate temperature
+- temporal temporize
+- temporary temporize
+- tend distend intend tender tension extend pretend attend contend
+- tension distension pretension
+- terminate exterminate determine
+- termination determination
+- test testify detest contest
+- testify testiness testing
+- the thy theme then
+- tin tined tiny
+- tire retire entire attire
+- tired retired
+- toad toady
+- tone atone
+- tract tractor traction distract extract attract contract
+- traction detraction subtraction distraction extraction tractor
+- tractor extractor contractor
+- trade tradition
+- treat treaty treatise entreat retreat
+- treaty entreaty treatise treatment
+- treatise treatment
+- tribute distribute contribute
+- trumpet trumpery
+- tuition intuition
+- underline underlying
+- university universally universal universe
+- unused unusual
+- urban urbane
+- urbane urbanize
+- use usual usually peruse abuse
+- user usual
+- used usual
+- useful usual
+- vacancy vacation
+- vacant vacation
+- vacate vacation
+- vain vein
+- vanish vanity
+- vapid vapor
+- ventral ventricular
+- verse version versed versatile verge
+- versed versatile
+- version aversion inversion reversion subversion conversion
+- very verify
+- vest invest vestige
+- vestment investment
+- vicar vicarious
+- view interview
+- vigil vigour
+- violate violence violent
+- violation violence violent
+- virtual virtuous virtue
+- virtually virtuous virtue
+- virtuous virtuosity
+- visage envisage
+- vision division revision supervision provision
+- visit vision
+- vocation vocative invocation
+- void avoid
+- wane want
+- ward outward forward
+- ware wary aware
+- water waiter
+- wave waver
+- way always away
+- wear weary
+- wee wean
+- white whiting
+- whole wholesale
+- wick wicker wicked
+- wit witness
+- with wither within
+- write underwrite
+- wry wring awry
+- happy hap hapless mishap
+- long belong along
+- beauty beau
+- live liver
+- excite cite citation
+- possible possess possession impose potent
+- think though
+- thought though
+- danger dang
+- peace pace
+- medical medial median medium mediate
+- medicine medial median medium
+- modern mod
+- stare star
+- fit fine
+- feed fee
+- fee fish food
+- commit commend recommend
+- press present represent president
+- slope slop sloppy
+- specific speculate speculation
+- communication communist communal commune
+- wood underwood
+- food fish foot
+- apply appear
+- position repository
+- agency reagent
+- agent reagent
+- angle angler
+- angular angler
+- apart counterpart
+- aspire aspirate
+- aspiring aspirate
+- ban bane
+- barb barber
+- bearable arable
+- bear arable bee
+- bearing arable bee
+- bee been being beer birth born
+- bridge abridge
+- brute brut
+- butcher butch
+- can cane canny cannister canister
+- candid candidate candidacy candidature
+- capital capitate capitation capitulate capitated
+- capitulate recapitulate
+- capitulation recapitulate
+- carnage carnal
+- cede supercede supersede
+- cession precession procession precede precedence
+- charity char chary
+- charitable char chary
+- Christ chris Chris
+- Christmas chris Chris
+- chronic chronicle
+- clare clarity clear
+- collar collate
+- colon colony colonize colonial colonise
+- colonic colony colonize colonial
+- comic comity
+- comical comity
+- condition recondite
+- recondition recondite
+- consume consummate consummation
+- consummate consumable
+- contain continence
+- coordinate ordinate ordination
+- coordinator ordination
+- cornice corner cornered
+- country count counter counting countless
+- cure curator curate
+- dangle dang
+- decimal decimate decimation
+- generate degenerate
+- delegate relegate legate
+- delegation relegation
+- deliver liver livery
+- delivery liver livery
+- device deviance deviation deviate deviant devious
+- devise deviance deviation deviate deviant devious
+- diction interdict interdiction addict addiction
+- dilatory dilator dilate dilation
+- display displace
+- disseminate inseminate
+- employ ploy
+- employee ploy
+- employer ploy
+- deploy ploy
+- casement encase case
+- vide vision visual evident video envision divide provide
+- port portable
+- portable export import report deport deportation transport support
+- facade face faceless
+- fact face faceless
+- flake flak
+- flaky flak
+- forge forgive
+- forgery forgive
+- gentile gentility gentle genteel
+- cogent gent gently gentle
+- gradually graduated graduate postgraduate undergraduate graduation
+- grad gradation
+- grateful grate grating
+- gratefully grate grating
+- have behave misbehave behavior
+- hospitality hospital hospitalize hospitalization
+- hospitable hospital hospitalize
+- hum humor humorist humorless humour humid
+- legal legible illegible
+- illegal legible illegible
+- imp impious impiety imping impel
+- impasse impassive passive
+- impeach peach peachy
+- impediment pediment
+- impose post poster
+- imposter poster superimpose
+- impostor poster
+- proper proprietary
+- improper proprietary
+- properly proprietary
+- improve improvise improvisation
+- improvement improvise improvisation
+- improving improvise improvisation
+- incarnation carnation carnal
+- incarnate carnation carnal
+- India indie
+- Indian indie
+- influence fluency fluent effluence confluence affluence
+- gratitude ingratiate
+- ingratitude ingratiate ingratiating
+- sane sanitary sanitation sanitize sanitise
+- sanity sanitary sanitation sanitize sanitise
+- insane sanitary sanitation sanitize
+- insanity sanitary sanitation sanitize
+- tang tangible intangible tangent tangle
+- tangy tangible intangible
+- intersect intersex
+- intersection intersex
+- lame lament lamentable
+- lamely lament
+- layer outlay
+- legacy delegate legate relegate
+- line lining
+- logic logistics logistic
+- logical logistics logistic
+- mammal mamma
+- mammalian mamma
+- man master postmaster mast
+- marquee marque
+- mine min
+- mining min
+- missive missing missy miss
+- negligee negligible negligent neglect
+- nominate denominate denomination denominator
+- nominee denominate
+- nomination denominator
+- obvious obviate
+- obviously obviate
+- occupy preoccupy
+- occupancy preoccupy
+- occupant preoccupy
+- organism organize reorganize organization
+- organic organize organization reorganize
+- organically organize organization reorganize
+- outset subset set
+- due subdue
+- overdue subdue
+- overly lying lie over
+- pal palliative palate
+- palate pally
+- par pare paring
+- parity pare paring
+- pension pensive
+- pensioner pensive
+- petty pettish
+- pious copious copiously
+- political Polish polish
+- politics Polish polish
+- policy Polish
+- pound impound
+- pounding impound
+- query queer
+- rancid rancor rancour rancorous
+- recollect collect collectable
+- recollection collectable collected collectible collect collection
+- regal regale
+- regality regale
+- rend rent rentable rental
+- rest restive
+- restful restive
+- resting restive
+- retract tract tractable intractable
+- retractable tractable
+- roll enroll enrol enrolled enrollment
+- rolling enroll enrolled
+- romantic Roman Rome
+- romance Roman Rome
+- rout route router routine
+- sanction sanctify sanctity sanctuary
+- scare scarce scarcely scarcity
+- scrap scrape scraper scraping
+- scrappy scrape scraper scraping
+- scrapper scrape scraper scraping
+- seal set reset seat
+- sentiment presentiment
+- sentimental presentiment
+- sentimentally presentiment
+- session supersede supersession possession obsession
+- severe severed severance
+- shin shine shiny shiner
+- simp simple simply simper
+- skin skint
+- slate slant slanted
+- slater slant slanted
+- spiral spirit spirited spire
+- state stately superstition
+- station superstition
+- stone ston
+- stony ston
+- stupid stupefy
+- succeed succor
+- succession succor
+- suffer suffice sufficient
+- sufferer suffice
+- suffering suffice
+- superfluous superfluid fluid
+- superfluity superfluid
+- temper tempera
+- temperament tempera
+- test testator teste testament testy
+- tester testator teste testy
+- testing testy
+- time tim
+- total tote
+- totally tote
+- tour detour
+- tourist detour
+- trace tract traction
+- tract traceable tracer retrace tractable tractability intractable
+- traction retrace
+- transient transitive
+- tribute tributary
+- trip triple
+- umber umbrage
+- under underage
+- vent vend vendor
+- vindictive vindicator
+- vindictiveness vindicate vindicator
+- vocation revoke revocable evoke provoke
+- vocational revoke revocable
+- wear wearily wearisome
+- whisk whisker whiskered
+- wiggle wigg
+- andy andean ande
+- angela angelic
+- aura aural
+- asteroid steroid steroidal
+- asteroidal steroid steroidal
+- aspen asp
+- arbitrage arbitrate arbitration arbitrator arbitral arbiter
+- vail avail countervail prevail
+- ball ballistic ballistics
+- banquet banque
+- bar Barry
+- bast baste baster
+- holden beholden hold
+- blanket blank blankness blankly
+- bounty bounce bouncy
+- brazen brazier braze
+- breviary brevity brief
+- bug bugger
+- cap cape caped
+- cara carat
+- caroline carole
+- cent center centre central centric
+- colic cola colon colonic
+- compline compliment comply
+- congeal congee
+- cosy cose
+- vert covert overt
+- crude cruddy
+- crudity cruddy
+- cyclical encyclical
+- cyclic encyclical
+- dateline dateless
+- decrement decry decree
+- demeanor demean demeaning
+- demeanour demean demeaning
+- expiate expire expiry expiration
+- flat flatter flattery flattering
+- gait gaiter
+- gibbon gibbous
+- granular granite granitic
+- granule granite granitic
+- grim grime grimy
+- gullet gully gulley gull
+- hype hyper
+- individual indivisible divisible
+- prejudicial judicial judicious
+- judicially judicious
+- lard larder
+- largess large largely largeness enlarge
+- legit legible
+- levee leven
+- malleable mallory
+- mete metier
+- mortar mortice
+- mute mutt
+- nap nappy
+- pat pacy
+- pane counterpane
+- pear pearl pearly
+- picket picking picky pick
+- pin Pinter
+- pint Pinter
+- plantation implantation
+- pol polar pollen poll
+- predicament predicate predication
+- prudence prudery prudish
+- prudent prudery
+- rag rage raging
+- real areal
+- rebate bate abate
+- replant replicate replicable
+- reposition repose
+- restage rest restless
+- roe roan
+- roy royce
+- ruddy rudd
+- Scottish scott Scott
+- slater slat slate
+- slav slave slavery slavish
+- span spanner
+- specular specter spectre
+- stab stable stably
+- steeple steep steeply steepness
+- understory understate understated
+- string striation striate
+- substation substance
+- suffragan suffrage suffragist
+- tractable extract extractable
+- tractor distract distractor
+- trophic atrophic atrophy trophy
+- wary war warlike
+- wily will wilful willful
+- feud feudal feudalism
+- indenture dent indent denture
+- solid soluble solution
+- solidify soluble
+- positive dispose disposed disposition posit
+- scission scissor scissors
+- rescission scissor scissors
+- request require requirement requisite prerequisite
+- recess receive reception receiver receptive
+- recession receive reception receiver receptive
+- censure censor censored censorious censorship
+- continent continence
+- prude prudent prudence
+- prior priory
+- leer leery
+- Polish polish polished polar polarize polarization
+- Pole pole polar polarize polarization
+- Poland polar polarize
+- unless less lessen lesser
+- brittany Britain Britannia British Briton
+- Easter east eastern
+- Finnish finny
+- Titanic titanium titania
+- Romania Roman Rome Romanesque
+- Romanian Roman Rome Romanesque
+- Albany Albania albanian
+- Philippine Philipp
+- Browning brown browned
+- Coventry covent
+- forgive forge forging forger forgery
+- submissive mit
+- submit mit
+- submission mit
+- restate stage restage
+- restatement stage restage
+- seer seely
+- solve solvent insolvent insolvency solvency
+- instate install installment instalment installation
+- actual act action active activity activate react interact actor
+- actually act action active activity activate react interact actor
+- actuality act action active activity activate react interact actor
+- absolve absolute absolutely absoluteness
+- allude allure alluring allurement
+- allusion allure alluring allurement
+- adultery adulterate adulteration adulterated
+- adulterous adulterate adulteration adulterated
+- amass mass massive massively
+- angular angling angler
+- forearm armored armor
+- beforehand hand handle handling
+- brevity debrief debriefing
+- callus callous callously callousness
+- castor cast casting caster
+- chancellor chancel
+- commission commit committee
+- commissioned commit committee
+- countess count counter countless account
+- disparate par parity
+- edifice edify edification edifying
+- entrancing entrance entrant enter entry
+- entranced entrance entrant enter entry
+- enlighten light lighten lightly lighting lightning lightness lightless
+- enlightenment light lighten lightly lighting lightning lightness lightless
+- enlightened light lighten lightly lighting lightning lightness lightless
+- enlightening light lighten lightly lighting lightning lightness lightless
+- unenlightened light lighten lightly lighting lightning lightness lightless
+- extend tense tension tensile
+- extent tense tension tensile
+- extension tense tension tensile
+- extended tense tension tensile
+- gall gallant gallantry
+- gravitate grave gravely
+- hapless happen happening
+- upholstery holster
+- upholsterer holster
+- mortify mortal immortal mortality
+- mortification mortal immortal mortality
+- impend pendant depend
+- impending pendant depend
+- incur cure curable
+- remedy mediate intermediate intermediation mediation mediator
+- remedial mediate intermediate intermediation mediation mediator
+- ion union unionize unionized
+- indeed deed do misdeed
+- pit pitt
+- potter potty
+- reprobate probate probation probity
+- repose postural poser pose posture
+- rev revive revival
+- seize seal sealed sealant
+- stage story storied storey
+- statistics state statement static stated stat
+- statistical state statement static stated stat
+- statistic state statement static stated stat
+- stellar state
+- supersede superset
+- tract subtract subtraction
+- unconscionable unconscious unconsciously unconsciousness conscious consciously consciousness subconscious subconsciously
+
+# A line that starts with "~": all of them belong to one word, but the first is not
+# shown with the others, because that word has two meanings (race: racer, racial).
+
+~ racial racer racy outrace racing
+~ racist racer racy outrace racing
+~ racism racer racy outrace racing
+~ resound soundness unsound soundly
+~ utterly utterance
+~ windy unwind
+~ timely timer
+~ crisis critic criticism criticize criticise critique critically
+~ longing length lengthy prolong lengthen
+~ hardly harden hardship hardy
+~ revolt revolve revolver
+~ racy race outrace racing
+~ format reform deformation deform
+~ novelty novelist novelistic
+~ enclose closely closeness closing
+~ enclosure closely closeness closing
+~ misconduct conductor conduction conductive
+~ patience inpatient outpatient
+~ impartial parti apartness part partly partner participant participation participate participatory apart partition
+~ impartiality parti apartness part partly partner participant participation participate participatory apart partition
+~ impartially parti apartness part partly partner participant participation participate participatory apart partition
+~ partiality parti apartness part partly partner participant participation participate participatory apart partition
+~ partnership impartial partiality impartiality impartially

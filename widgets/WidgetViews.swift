@@ -2,21 +2,45 @@ import Foundation
 import SwiftUI
 import WidgetKit
 
+// The colours of the wallpaper that was chosen in the app, by day and at night.
+// They are those of src/appearance.js, and tests/widgets.cjs compares the two.
+struct WidgetTheme {
+    let base, accent: (day: UInt32, night: UInt32)
+
+    static let ice = WidgetTheme(base: (0xebf4fc, 0x1c2937), accent: (0x0058ba, 0x8bceff))
+    private static let all: [String: WidgetTheme] = [
+        "ice": ice,
+        "tide": WidgetTheme(base: (0xeaf5f1, 0x192c26), accent: (0x006b4a, 0x7edcb6)),
+        "dawn": WidgetTheme(base: (0xfaf0ee, 0x322321), accent: (0xad2529, 0xffada5)),
+        "frost": WidgetTheme(base: (0xeff2fc, 0x222736), accent: (0x3551bb, 0xafc4ff)),
+        "iris": WidgetTheme(base: (0xf4f0fa, 0x2b2433), accent: (0x7339bd, 0xd5b4ff)),
+    ]
+
+    // Versions before this one always wrote "glass".
+    static func named(_ name: String?) -> WidgetTheme { name.flatMap { all[$0] } ?? ice }
+
+    private static func color(_ pair: (day: UInt32, night: UInt32), _ scheme: ColorScheme) -> Color {
+        let hex = scheme == .dark ? pair.night : pair.day
+        return Color(red: Double(hex >> 16) / 255, green: Double(hex >> 8 & 0xff) / 255, blue: Double(hex & 0xff) / 255)
+    }
+    func base(_ scheme: ColorScheme) -> Color { Self.color(base, scheme) }
+    func accent(_ scheme: ColorScheme) -> Color { Self.color(accent, scheme) }
+}
+
 // WidgetKit owns the glass, tint and contrast in clear or accented modes.
 // Only supply a soft light source in full colour. Keep it removable for StandBy.
 private struct GlassBackground: View {
+    let theme: WidgetTheme
     @Environment(\.widgetRenderingMode) private var mode
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         if mode == .fullColor {
             let dark = scheme == .dark
-            let base = dark ? Color(red: 0.133, green: 0.180, blue: 0.243)
-                            : Color(red: 0.945, green: 0.965, blue: 0.984)
             LinearGradient(colors: [.white.opacity(dark ? 0.10 : 0.85), .clear,
-                                    .cyan.opacity(dark ? 0.12 : 0.08)],
+                                    theme.accent(scheme).opacity(dark ? 0.16 : 0.12)],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
-                .background(base)
+                .background(theme.base(scheme))
         } else {
             Color.clear
         }
@@ -25,18 +49,13 @@ private struct GlassBackground: View {
 
 private extension View {
     @ViewBuilder
-    func glassPage() -> some View {
+    func glassPage(_ theme: WidgetTheme) -> some View {
         if #available(iOS 17.0, *) {
-            self.containerBackground(for: .widget) { GlassBackground() }
+            self.containerBackground(for: .widget) { GlassBackground(theme: theme) }
         } else {
-            self.padding(14).background(GlassBackground())
+            self.padding(14).background(GlassBackground(theme: theme))
         }
     }
-}
-
-private func accent(for scheme: ColorScheme) -> Color {
-    scheme == .dark ? Color(red: 0.541, green: 0.796, blue: 1)
-                    : Color(red: 0.024, green: 0.357, blue: 0.761)
 }
 
 private struct SyncPrompt: View {
@@ -94,7 +113,7 @@ struct ProgressViewContent: View {
     }
 
     var body: some View {
-        let ink = accent(for: scheme)
+        let ink = entry.theme.accent(scheme)
         Group {
             if let day = entry.day {
                 let left = day.learn + day.due
@@ -139,7 +158,7 @@ struct ProgressViewContent: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-        .glassPage()
+        .glassPage(entry.theme)
     }
 }
 
@@ -149,7 +168,7 @@ struct WordViewContent: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        let ink = accent(for: scheme)
+        let ink = entry.theme.accent(scheme)
         let large = family == .systemLarge
         let small = family == .systemSmall
         VStack(alignment: .leading, spacing: large ? 7 : 3) {
@@ -179,7 +198,7 @@ struct WordViewContent: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
-        .glassPage()
+        .glassPage(entry.theme)
     }
 }
 
@@ -218,7 +237,7 @@ struct WeekViewContent: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        let ink = accent(for: scheme)
+        let ink = entry.theme.accent(scheme)
         let small = family == .systemSmall
         Group {
             if let day = entry.day {
@@ -251,6 +270,6 @@ struct WeekViewContent: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-        .glassPage()
+        .glassPage(entry.theme)
     }
 }

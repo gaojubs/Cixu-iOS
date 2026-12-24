@@ -3,9 +3,8 @@ import {StyleSheet,View} from 'react-native';
 import {requireOptionalNativeModule} from 'expo';
 import {Group,Host,RNHostView} from '@expo/ui/swift-ui';
 import {presentationDetents} from '@expo/ui/swift-ui/modifiers';
-import {readingExamples,searchLocal} from './dictionary';
-import {inflection} from './exampleWords';
-import {sentenceAudio} from './sentenceAudio';
+import {steps as data} from './headStart';
+import {hand} from './hand';
 import {FormSheet} from './Sheets';
 
 const native=requireOptionalNativeModule('CixuWarmup');
@@ -28,12 +27,6 @@ const views=native?[
   // It lies in what a sheet puts around its content once it opens.
   async(_,show)=>{show(true);await wait(350);show(false);return true;},
 ]:[];
-const data=[
-  cards=>readingExamples(cards.find(card=>!card.examples)),
-  ...Array.from('abcdefghijklmnopqrstuvwxyz',letter=>()=>inflection(letter)),
-  cards=>searchLocal('~',cards,1),
-  ()=>sentenceAudio(''),
-];
 const total=views.length+data.length;
 
 export function Preparation({idle,state}) {
@@ -45,6 +38,7 @@ export function Preparation({idle,state}) {
     if (!idle||done.current>=total) return;
     let timer,live=true,misses=0;
     async function next() {
+      if (hand.moving) {timer=setTimeout(next,400);return;}
       const at=done.current,view=at<views.length;
       let ready=!view;
       try {
@@ -61,7 +55,7 @@ export function Preparation({idle,state}) {
   return <View pointerEvents="none" style={styles.unseen} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
     <Host style={styles.page}><Group modifiers={sheet}><RNHostView><View collapsable={false} style={styles.page}>
       <FormSheet sheet={sample} state={state} busy={false} error=""
-        {...{onClose:ignore,onPush:ignore,onCommit:ignore,onData:ignore,onDetail:ignore,onSpeak:ignore}}/>
+        {...{onClose:ignore,onPush:ignore,onBook:ignore,onCommit:ignore,onData:ignore,onDetail:ignore,onSpeak:ignore}}/>
     </View></RNHostView></Group></Host>
   </View>;
 }

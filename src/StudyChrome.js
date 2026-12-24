@@ -1,4 +1,4 @@
-// Fallback for the web preview. Metro resolves StudyChrome.ios.js on iPhone.
+// Metro resolves StudyChrome.ios.js on iPhone. Android and the web share this one.
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Glass, Glyph, useTheme } from './ui';
@@ -126,7 +126,7 @@ export function GradeChoice({ selectedGrade, hasRating, busy, onRegrade }) {
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: 22 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', marginLeft: -8, marginRight: -6, minHeight: 52 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', marginLeft: -8, minHeight: 52 },
   back: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingHorizontal: 6, gap: 5 },
   title: { fontSize: 16, fontWeight: '600' },
   counter: { flex: 1, fontSize: 14, textAlign: 'center', fontVariant: ['tabular-nums'], paddingHorizontal: 3 },

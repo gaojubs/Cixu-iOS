@@ -17,7 +17,11 @@ test('library keeps array identity on idle refreshes and finds every original ma
       const q=normalize(value);
       const reference=state.cards.filter(c=>inLibraryFilter(c,filter,status)&&
         (normalize(c.word).includes(q)||c.meaning.toLowerCase().includes(q)));
-      assert.deepEqual(index(filter,value).map(c=>c.id),reference.map(c=>c.id));
+      // The closest word comes first, and some that only look like it follow.
+      const found=index(filter,value);
+      for(const card of reference) assert.ok(found.includes(card),value+' '+card.word);
+      assert.equal(new Set(found).size,found.length);
+      assert.equal(index(filter,value).map(c=>c.id).join(),found.map(c=>c.id).join());
     }
   }
 });
@@ -47,4 +51,17 @@ test('gloss previews stay one line while search retains all senses; estimated co
   assert.equal(libraryContentHeight(1),53);
   assert.ok(libraryContentHeight(2)>=92);
   assert.equal(libraryContentHeight(.8),53);
+});
+
+test('slang and phrases are explained, also for a word that a list only knows in its first sense',async()=>{
+  const {spokenMeaning,spokenExample}=require('../src/spoken');
+  const entries=require('../assets/spoken.json');
+  const slay={word:'slay',meaning:'v. 杀害，残杀',deck:'GRE'};
+  assert.equal(spokenMeaning(slay).meaning,slay.meaning);
+  assert.match(spokenMeaning(slay).note,/^\[俚\] v\. 惊艳全场/);
+  assert.deepEqual(spokenMeaning({word:'no cap',meaning:'[俚] 不骗你，说真的'}),{meaning:'',note:'[俚] 不骗你，说真的'});
+  assert.deepEqual(spokenMeaning({word:'orange',meaning:'n. 橙子'}),{meaning:'n. 橙子',note:''});
+  assert.ok(spokenExample('Slay').zh);
+  assert.equal(spokenExample('constructor'),null);
+  for (const [word,[meaning,en,zh]] of Object.entries(entries)) assert.ok(meaning&&word===word.toLowerCase()&&Boolean(en)===Boolean(zh),word);
 });

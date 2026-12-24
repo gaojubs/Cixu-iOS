@@ -21,7 +21,7 @@ apps=("$stage"/Cixu.xcarchive/Products/Applications/*.app)
 if (( ${#apps[@]} != 1 )); then echo "Expected one device app"; exit 1; fi
 app="${apps[0]}"
 plist="$app/Info.plist"
-test "$(plutil -extract CFBundleIdentifier raw "$plist")" = com.gaojunbo.cixu
+test "$(plutil -extract CFBundleIdentifier raw "$plist")" = org.example.cixu
 test "$(plutil -extract DTPlatformName raw "$plist")" = iphoneos
 binary="$(plutil -extract CFBundleExecutable raw "$plist")"
 xcrun lipo -verify_arch arm64 "$app/$binary"
@@ -32,7 +32,7 @@ if test -s "$updates"; then
   test "$(plutil -extract EXUpdatesEnabled raw "$updates")" = false
 fi
 extension="$app/PlugIns/CixuWidgets.appex"
-test "$(plutil -extract CFBundleIdentifier raw "$extension/Info.plist")" = com.gaojunbo.cixu.widgets
+test "$(plutil -extract CFBundleIdentifier raw "$extension/Info.plist")" = org.example.cixu.widgets
 test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$extension/Info.plist")" = com.apple.widgetkit-extension
 xcrun lipo -verify_arch arm64 "$extension/CixuWidgets"
 test -s "$extension/CixuWidgetSamples.json"
@@ -48,9 +48,6 @@ for lib in "$app"/Frameworks/*.framework "$app"/Frameworks/*.dylib "$extension"/
 done
 # A second payload from the same device archive needs only the existing
 # app identifier. No extension or application group on this variant.
-for icon in CixuPlush CixuCeladon CixuChrome CixuWoodcut CixuMidnight; do
-  plutil -extract "CFBundleIcons.CFBundleAlternateIcons.$icon" xml1 -o - "$plist" > /dev/null
-done
 single="$stage/standalone/Payload/$(basename "$app")"
 mkdir -p "$single"
 rsync -a --exclude='/PlugIns/' --exclude='/_CodeSignature/' "$app/" "$single/"
@@ -61,7 +58,7 @@ unzip -tq "$root/build/Cixu-Icons.ipa"
 for bundle in "$extension" "$app"; do
   codesign --force --sign - --timestamp=none --entitlements "$root/widgets/Widgets.entitlements" "$bundle"
   codesign --display --entitlements :- "$bundle" > "$stage/entitlements.plist"
-  /usr/libexec/PlistBuddy -c "Print :com.apple.security.application-groups:0" "$stage/entitlements.plist" | grep -Fx 'group.com.gaojunbo.cixu'
+  /usr/libexec/PlistBuddy -c "Print :com.apple.security.application-groups:0" "$stage/entitlements.plist" | grep -Fx 'group.org.example.cixu'
 done
 mkdir "$stage/Payload"
 ditto "$app" "$stage/Payload/$(basename "$app")"

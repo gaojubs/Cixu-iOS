@@ -1,11 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Alert, Animated, Easing, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View,
+  Alert, Animated, Easing, Keyboard, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View,
   useWindowDimensions,
 } from 'react-native';
-import { Fade, fittedHeading, Glyph, pressedText, Raised, useTheme } from './ui';
+import { Fading } from './Fading';
+import { fittedHeading, Glyph, Input, pressedText, Raised, textUnits, useTheme } from './ui';
 import { feedback } from './feedback';
+import { useBack } from './back';
+import { isExamDeck } from './decks';
 import { readingExamples, studyExamples, isTarget, concealedMatch, lookup, partsOfSpeech } from './dictionary';
+import { spokenExample, spokenMeaning } from './spoken';
+import { useTranscription } from './useTranscription';
+import { useFamily } from './useFamily';
 import { exampleEntry, existingWord, isNotebookWord, normalize } from './exampleWords';
 
 const wordPattern = /([a-zÀ-ÖØ-öø-ÿĀ-ž]+(?:['’‐‑-][a-zÀ-ÖØ-öø-ÿĀ-ž]+)*)/gi;
@@ -162,7 +168,7 @@ function Attribution({ rows, onMore }) {
   );
 }
 
-function Definition({ meaning, compact, detail }) {
+function Definition({ meaning, note, compact, detail }) {
   const { ink, muted, body, serif } = useTheme();
   const { fontScale } = useWindowDimensions();
   const lines = meaning.split(/\r?\n/);
@@ -172,7 +178,7 @@ function Definition({ meaning, compact, detail }) {
   // Only align complete dictionary entries. Free-form notes, phrases and
   // accessibility-size text keep their original wrapping and line breaks.
   if (fontScale > 1.25 || !senses.every(Boolean)) {
-    return <Text style={[textStyle, { paddingTop: dense ? 7 : 12 }]}>{meaning}</Text>;
+    return <Text style={[textStyle, { paddingTop: dense ? 7 : 12 }]}>{[meaning, note].filter(Boolean).join('\n')}</Text>;
   }
   const column = Math.ceil((Math.max(...senses.map(row => row[1].length)) * 8.5 + 7) * fontScale);
   return (
@@ -182,6 +188,38 @@ function Definition({ meaning, compact, detail }) {
           <Text style={[styles.pos, { minWidth: column, fontFamily: serif, color: muted }]}>{part}.</Text>
           <Text style={[textStyle, { flex: 1 }]}>{gloss}</Text>
         </View>
+      ))}
+      {note ? <Text style={textStyle}>{note}</Text> : null}
+    </View>
+  );
+}
+
+// The other words that belong to this one, each with its own page.
+function Family({ rows, onWord }) {
+  const { ink, muted, body, serif } = useTheme();
+  const { width, fontScale } = useWindowDimensions();
+  // Large text needs the whole width for the word.
+  const stacked = fontScale > 1.25;
+  // The meanings start in one column behind the longest word.
+  const longest = Math.max(...rows.map(row => textUnits(row.word)));
+  const column = Math.min(longest * 17 * fontScale, Math.min(730, width) * .4);
+  return (
+    <View style={styles.family}>
+      <Text accessibilityRole="header" style={[styles.caption, { fontFamily: body, color: muted }]}>派生词</Text>
+      {rows.map((row, index) => (
+        <Pressable key={row.word} onPress={() => onWord(row)} accessibilityRole="button"
+          accessibilityLabel={row.word + '，' + row.part + ' ' + row.meaning} accessibilityHint="查看词条"
+          style={({ pressed }) => [styles.relative, pressed && pressedText]}>
+          <Text style={[styles.pos, { width: 38 * fontScale, fontFamily: serif, color: muted }]}>
+            {row.part === rows[index - 1]?.part ? '' : row.part}
+          </Text>
+          <View style={stacked ? styles.fill : styles.relativeText}>
+            <Text numberOfLines={1} accessibilityLanguage="en-US"
+              style={[styles.relativeWord, !stacked && { minWidth: column }, { fontFamily: serif, color: ink }]}>{row.word}</Text>
+            <Text numberOfLines={1} style={[styles.relativeGloss, !stacked && styles.fill, { fontFamily: body, color: muted }]}>{row.meaning}</Text>
+          </View>
+          <Glyph name="chevron.right" size={11} color={muted} />
+        </Pressable>
       ))}
     </View>
   );
@@ -223,7 +261,7 @@ function Sentence({ text, headword, concealed, onWord, compact, lookedUp = null 
 }
 
 function WordPeek({ result, cards, onDetail, onDismiss, addFromExample, notebookDeck, busy }) {
-  const { ink, muted, accent, serif, body, lessMotion } = useTheme();
+  const { ink, muted, accent, soft, serif, body, lessMotion } = useTheme();
   const entrance=useRef(new Animated.Value(lessMotion?1:0)).current;
   useEffect(()=>{
     if(lessMotion){entrance.setValue(1);return;}
@@ -236,12 +274,22 @@ function WordPeek({ result, cards, onDetail, onDismiss, addFromExample, notebook
   const [saving,setSaving]=useState(false);
   const [added,setAdded]=useState(false);
   const [failed,setFailed]=useState(false);
+  // The iPhone asks for a missing meaning in a dialog, the others in the card.
+  const [asking,setAsking]=useState(false);
+  const [meaning,setMeaning]=useState('');
+  const [room,setRoom]=useState(Infinity);
+  useEffect(()=>{
+    if (!asking) return;
+    const shown=Keyboard.addListener('keyboardDidShow',e=>setRoom(e.endCoordinates.screenY));
+    const hidden=Keyboard.addListener('keyboardDidHide',()=>setRoom(Infinity));
+    return ()=>{shown.remove();hidden.remove();};
+  },[asking]);
   const lock=useRef(false);
   const entry=useMemo(()=>exampleEntry(item,token,row),[item,token,row]);
   const existing=useMemo(()=>existingWord(cards,entry.word,token,notebookDeck),[cards,entry,token,notebookDeck]);
   const saved=!!existing||added;
   const status=added?'已加入单词本':existing&&isNotebookWord(existing)?'已在单词本':existing?'词库已有':
-    saving?'正在加入…':failed?'重试加入':entry.meaning?'加入单词本':'补充释义并加入';
+    saving?'正在加入…':failed?'重试加入':entry.meaning||asking?'加入单词本':'补充释义并加入';
   const subtitle=normalize(entry.word)!==normalize(token)?'原形 '+entry.word:existing?.deck||notebookDeck;
   const disabled=!!busy||saved||saving;
   async function save(meaning) {
@@ -260,7 +308,7 @@ function WordPeek({ result, cards, onDetail, onDismiss, addFromExample, notebook
   }
   function add() {
     if (entry.meaning) return save(entry.meaning);
-    if (Platform.OS==='web') return save(globalThis.prompt('为 '+token+' 填写释义'));
+    if (Platform.OS!=='ios') return asking?save(meaning):setAsking(true);
     Alert.prompt(token,'离线词典没有释义，填写后将连同例句加入单词本。',[
       {text:'取消',style:'cancel'},{text:'加入',onPress:save},
     ],'plain-text');
@@ -270,7 +318,8 @@ function WordPeek({ result, cards, onDetail, onDismiss, addFromExample, notebook
   const width = Math.min(440, bounds.width - 16);
   const left = Math.max(8, Math.min(x - width / 2, bounds.width - width - 8));
   const above = y > height + 28;
-  const top = above ? y - height - 20 : Math.max(4, Math.min(y + 22, bounds.height - height - 4));
+  const bottom = Math.min(bounds.height, room - bounds.top);
+  const top = Math.max(4, Math.min(above ? y - height - 20 : y + 22, bottom - height - (asking ? 12 : 4)));
   const pos = item && partsOfSpeech(item);
   return (
     <View style={StyleSheet.absoluteFill} accessibilityViewIsModal onAccessibilityEscape={onDismiss}>
@@ -293,6 +342,9 @@ function WordPeek({ result, cards, onDetail, onDismiss, addFromExample, notebook
           <ScrollView style={{maxHeight:Math.max(24,bounds.height-112)}} bounces={false}>
             <Text numberOfLines={4} style={[styles.peekGloss, { color: ink, fontFamily: body }]}>{item?.meaning || existing?.meaning || message}</Text>
           </ScrollView>
+          {asking&&!saved?<Input autoFocus value={meaning} onChangeText={setMeaning} accessibilityLabel={token+' 的释义'}
+            placeholder="填写释义" returnKeyType="done" submitBehavior="submit" onSubmitEditing={add}
+            style={[styles.peekInput,{backgroundColor:soft}]}/>:null}
           <Pressable accessibilityRole={saved?'text':'button'} accessibilityLabel={status}
             accessibilityHint={saved?existing?.deck:'保存到'+notebookDeck+'，后续学新词时优先安排'}
             accessibilityState={{disabled,busy:saving}} accessibilityLiveRegion="polite"
@@ -379,8 +431,7 @@ function ExampleSwitch({ active, total, onPress }) {
 function Headword({ card, onSpeak, detail, compact }) {
   const { ink, serif } = useTheme();
   const { width } = useWindowDimensions();
-  const ipa=card.phonetic?.trim();
-  const pronunciation=ipa&&(ipa.startsWith('/')||ipa.startsWith('[')?ipa:'/'+ipa+'/');
+  const pronunciation = useTranscription(card);
   const fullPhrase = card.word.length > 19;
   const normal = Math.min(compact ? 46 : detail ? 54 : 71, width * (detail ? .136 : .16));
   // The web preview ignores adjustsFontSizeToFit. Leave long entries free
@@ -398,7 +449,7 @@ function Headword({ card, onSpeak, detail, compact }) {
       >
         {card.word}
       </Text>
-      <Listen label={'朗读 ' + card.word + (card.phonetic ? ' ' + card.phonetic : '')}
+      <Listen label={'朗读 ' + card.word + (pronunciation ? ' ' + pronunciation : '')}
         pronunciation={pronunciation} onPress={() => onSpeak(card.word)}/>
     </View>
   );
@@ -409,7 +460,7 @@ export function StudyReading({
   notebookDeck, addFromExample, busy,
   onPeekChange, exampleIndex = 0, reduceMotion, scrollRef, children, direction = 0, inset = 0,
 }) {
-  const { body, muted, accent, paper } = useTheme();
+  const { body, muted, accent } = useTheme();
   const { height, fontScale } = useWindowDimensions();
   const box = useRef(null);
   const ownScroll = useRef(null);
@@ -417,12 +468,20 @@ export function StudyReading({
   const request = useRef(0);
   const [peek, setPeek] = useState(null);
   const [exampleStep, setExampleStep] = useState(0);
-  const rows = useMemo(() => detail ? readingExamples(card) : studyExamples(card), [card, detail]);
+  const rows = useMemo(() => {
+    if (!detail) return studyExamples(card);
+    const own = readingExamples(card), slang = spokenExample(card.word);
+    return slang && !own.some(row => row.en === slang.en) ? [...own, slang] : own;
+  }, [card, detail]);
+  const slang = useMemo(() => detail ? spokenMeaning(card) : null, [card, detail]);
   const active = rows.length ? (exampleIndex + exampleStep) % rows.length : 0;
   const displayed = detail ? rows : rows.slice(active, active + 1);
   const concealed = protectedWord || (!revealed ? card.word : '');
-  // Only an example picks one sense out of an entry. Without one, show them all.
-  const meaning = detail || !displayed.length ? card.meaning : displayed[0].sense || card.meaning.trim().match(/^[^。\n]+。?/)?.[0] || card.meaning;
+  const family = useFamily(card);
+  const relatives = useMemo(() => family.filter(row => !concealedMatch(row.word, protectedWord)), [family, protectedWord]);
+  // Only an example that was chosen for one sense picks it out of an entry.
+  // Without one, and in the exam lists, show them all.
+  const meaning = detail || !displayed.length || isExamDeck(card.deck) ? card.meaning : displayed[0].sense || card.meaning.trim().match(/^[^。\n]+。?/)?.[0] || card.meaning;
   const animate = !reduceMotion && !detail;
   const atStart = useRef(revealed);
   const resumed = useRef(revealed);
@@ -450,6 +509,7 @@ export function StudyReading({
     setPeek(null);
   }
 
+  useBack(!!peek, dismissPeek);
   useEffect(() => {
     onPeekChange?.(!!peek);
     return () => onPeekChange?.(false);
@@ -482,7 +542,7 @@ export function StudyReading({
         token, item, message, row, offset,
         x: Number.isFinite(pageX) ? pageX - left : width / 2,
         y: Number.isFinite(pageY) ? pageY - top : visibleHeight / 2,
-        bounds: { width, height: visibleHeight - inset },
+        bounds: { top, width, height: visibleHeight - inset },
       });
     });
   }
@@ -490,6 +550,12 @@ export function StudyReading({
   function showDetail(item) {
     dismissPeek();
     onDetail(item);
+  }
+
+  async function showRelative({ word, meaning: gloss }) {
+    const serial = ++request.current;
+    const item = await lookup(word, state.cards).catch(() => null);
+    if (request.current === serial) showDetail(item || { word, meaning: gloss, dictionary: true });
   }
 
   function changeExample() {
@@ -506,10 +572,10 @@ export function StudyReading({
 
   const compact = height < 660 || fontScale>1.25;
   const paddingTop = detail ? 13 : compact ? 15 : Math.min(82, (height - 390) * .135);
-  const canExpand=!detail&&(rows.length>1||meaning!==card.meaning);
+  const canExpand=!detail&&(rows.length>1||meaning!==card.meaning||relatives.length>0);
   return (
     <View ref={box} style={styles.reading} collapsable={false} onLayout={dismissPeek}>
-      <ScrollView
+      <Fading top={detail ? 20 : 0} bottom={detail ? 0 : 20} style={styles.reading}><ScrollView
         ref={scroll}
         contentContainerStyle={[styles.paper, { paddingTop, paddingBottom: 28 + inset }]}
         showsVerticalScrollIndicator={false}
@@ -525,7 +591,7 @@ export function StudyReading({
           ],
         }}>
           <Headword card={card} onSpeak={onSpeak} detail={detail} compact={compact} />
-          <Insert animate={revealMotion} content={revealed ? <Definition meaning={meaning} compact={compact} detail={detail} /> : null}>
+          <Insert animate={revealMotion} content={revealed ? <Definition meaning={slang ? slang.meaning : meaning} note={slang?.note} compact={compact} detail={detail} /> : null}>
             {detail && card.lemma && card.lemma !== card.word ? (
               <View style={styles.root}>
                 <Text style={[styles.caption, { fontFamily: body, color: muted }]}>原形　{card.lemma}</Text>
@@ -534,6 +600,7 @@ export function StudyReading({
                 ) : null}
               </View>
             ) : null}
+            {detail && relatives.length ? <Family rows={relatives} onWord={showRelative} /> : null}
             <Animated.View style={{
               opacity: exampleMotion.interpolate({ inputRange: [0, 1], outputRange: [.55, 1] }),
               transform: [{ translateX: exampleMotion.interpolate({ inputRange: [0, 1], outputRange: [9, 0] }) }],
@@ -573,8 +640,7 @@ export function StudyReading({
             {children}
           </Insert>
         </Animated.View>
-      </ScrollView>
-      <Fade edge={detail ? 'top' : 'bottom'} color={paper} />
+      </ScrollView></Fading>
       {peek ? <WordPeek result={peek} cards={state.cards} onDetail={showDetail} onDismiss={dismissPeek}
         {...{addFromExample,notebookDeck,busy}} /> : null}
     </View>
@@ -595,6 +661,12 @@ const styles = StyleSheet.create({
   exampleCompact: { marginTop: 12 },
   detailExample: { marginTop: 15 },
   root: { marginTop: 14 },
+  fill: { flex: 1 },
+  family: { marginTop: 18 },
+  relative: { flexDirection: 'row', alignItems: 'center', minHeight: 44, columnGap: 6 },
+  relativeText: { flex: 1, flexDirection: 'row', alignItems: 'baseline', columnGap: 12 },
+  relativeWord: { flexShrink: 0, fontSize: 18, lineHeight: 25, fontWeight: '500', letterSpacing: -.2 },
+  relativeGloss: { fontSize: 15, lineHeight: 22 },
   exampleControls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, columnGap: 16 },
   sentenceAudio: { flexDirection: 'row', alignItems: 'center', minHeight: 44, gap: 7 },
   // The symbol, not its larger target, ends at the edge of the text.
@@ -622,6 +694,7 @@ const styles = StyleSheet.create({
   lookedUp: { textDecorationLine: 'underline' },
   peek: { paddingHorizontal: 16, paddingTop: 5, paddingBottom: 3 },
   peekAdd: {flexDirection:'row',alignItems:'center',gap:5,minHeight:44,marginTop:3},
+  peekInput: {fontSize:16,minHeight:46,borderRadius:14,paddingHorizontal:13,paddingVertical:8,marginTop:9},
   peekDeck: {flex:1,marginLeft:6,textAlign:'right',fontSize:12,lineHeight:18},
   peekTop: { flexDirection: 'row', alignItems: 'center', minHeight: 42 },
   peekWord: { fontSize: 21, fontWeight:'600', letterSpacing: -.3, flexShrink: 1 },

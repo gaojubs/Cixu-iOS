@@ -1,46 +1,42 @@
 import React, {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
-import {ActivityIndicator, Alert, Animated, AppState, Easing, Keyboard, Modal, PanResponder, Platform, StyleSheet, View} from 'react-native';
+import {ActivityIndicator, Alert, Animated, AppState, BackHandler, Easing, Keyboard, Modal, PanResponder, Platform, StyleSheet, View} from 'react-native';
 import {SafeAreaProvider, initialWindowMetrics} from 'react-native-safe-area-context';
-import {StatusBar} from 'expo-status-bar';
 import {setBackgroundColorAsync} from 'expo-system-ui';
 import {say,stopVoice,warmVoice} from './src/pronunciation';
 import {ratingCue} from './src/feedbackPolicy';
-import {ThemeProvider, useTheme, Action, feedback, Label, Late, OnPanel, Raised, Scene} from './src/ui';
+import {ThemeProvider, useTheme, Action, alarm, feedback, Label, Late, OnPanel, Raised, Scene} from './src/ui';
 import {MainPages} from './src/Navigation';
 import {apple} from './src/Apple';
 import {FormSheet} from './src/Sheets';
+import {usePull} from './src/useSearchPull';
+import {studyPull} from './src/searchPull';
 import {SearchSheet} from './src/SearchSheet';
 import {Study,WordDetail} from './src/Study';
 import {Finish} from './src/Finish';
 import {load,dispatch} from './src/storage';
 import {needsReadingUpgrade} from './src/readingUpgrade';
-import {getLatest,canUndoSearchAdd} from './src/model';
+import {getLatest,canUndoSearchAdd,standing} from './src/model';
 import {readPreference,writePreference} from './src/preferences';
 import {pickWords,pickBackup,exportBackup,exportTemplate} from './src/transfer';
 import {mark,next,previous,practiceMisses,progress} from './src/round';
-import {studyPlan,beginSession,loadSessions,saveSessions,refreshSessions,nextOption,actionTitle} from './src/studyPlan';
-import {warmup,concealedMatch} from './src/dictionary';
+import {studyPlan,comesToday,beginSession,loadSessions,saveSessions,refreshSessions,nextOption,actionTitle} from './src/studyPlan';
+import {warmup,concealedMatch,deckCards,lookup} from './src/dictionary';
+import {builtIn,deckCounts} from './src/decks';
 import {exampleDeck} from './src/exampleWords';
 import {useHomeWidgets} from './src/widgetBridge';
 import {sheets,initial as noSheet,settled,leaving} from './src/sheetStack';
 import {Preparation} from './src/preparation';
 import {Guard} from './src/guard';
+import {Bars} from './src/bars';
+import {goBack,useBack} from './src/back';
+import {ask,Questions} from './src/ask';
 
-const floatingSearch=Platform.OS==='ios';
+const web=Platform.OS==='web', android=Platform.OS==='android';
 
 // Behind the app the window is white by day and black at night, just as the
 // launch screen. iOS kept a light colour from earlier versions for every launch,
 // so one at night began with a flash.
 if (Platform.OS==='ios') setBackgroundColorAsync(null).catch(()=>{});
-
-function confirmChoice(t,title,body,cancel,proceed,action) {
-  if (Platform.OS==='web') {
-    if(globalThis.confirm(title+'\n'+body)) action();
-    return;
-  }
-  Alert.alert(title,body,[{text:cancel,style:'cancel'},{text:proceed,style:'destructive',onPress:action}],
-    {userInterfaceStyle:t.dark?'dark':'light'});
-}
 
 // UIKit presents the root page sheet. Within it, keep the same presentation
 // and give drill-downs a direction instead of replacing the entire scene.
@@ -53,7 +49,7 @@ function SheetStage({depth,busy,back,children}) {
   useLayoutEffect(()=>{
     const from=previous.current;
     previous.current=depth;
-    if (!floatingSearch||t.lessMotion||depth===from) {x.setValue(0);return;}
+    if (web||t.lessMotion||depth===from) {x.setValue(0);return;}
     x.setValue(depth>from?38:-18);
     const slide=Animated.timing(x,{toValue:0,duration:260,easing:Easing.out(Easing.cubic),useNativeDriver:true});
     slide.start();
@@ -62,7 +58,7 @@ function SheetStage({depth,busy,back,children}) {
   const swipe=useMemo(()=>{
     const reset=()=>Animated.spring(x,{toValue:0,stiffness:470,damping:39,mass:1,useNativeDriver:true}).start();
     return PanResponder.create({
-      onMoveShouldSetPanResponderCapture:(_,g)=>floatingSearch&&current.current.depth>1&&
+      onMoveShouldSetPanResponderCapture:(_,g)=>Platform.OS==='ios'&&current.current.depth>1&&
         !current.current.busy&&!current.current.reader&&g.moveX-g.dx<23&&g.numberActiveTouches===1&&
         g.dx>8&&g.dx>Math.abs(g.dy)*1.6,
       onPanResponderMove:(_,g)=>{if(!current.current.lessMotion)x.setValue(Math.min(78,Math.max(0,g.dx*.44)));},
@@ -76,7 +72,8 @@ function SheetStage({depth,busy,back,children}) {
     });
   },[x]);
   return <View style={[styles.root,{backgroundColor:t.panel}]} onAccessibilityEscape={back}>
-    <Animated.View style={[styles.root,{transform:[{translateX:x}]}]} {...swipe.panHandlers}>
+    <Scene kind="panel"/>
+    <Animated.View style={[styles.root,!apple&&styles.stage,android&&{paddingTop:t.top},{transform:[{translateX:x}]}]} {...swipe.panHandlers}>
       <OnPanel>{children}</OnPanel>
     </Animated.View>
   </View>;
@@ -88,7 +85,7 @@ const doubleTap=350;
 
 // Study and the pages lie on top of each other. The pages keep their place, so
 // leaving a group does not build the four of them again.
-function StudyLayer({visible,cover,children}) {
+function StudyLayer({visible,covered,cover,children}) {
   const t=useTheme();
   const last=useRef(null);
   const [settled,setSettled]=useState(visible);
@@ -106,7 +103,7 @@ function StudyLayer({visible,cover,children}) {
   if (!visible&&!settled) return null;
   return <>
     <Animated.View style={[StyleSheet.absoluteFill,{opacity:cover}]} pointerEvents={visible?'auto':'none'}
-      accessibilityElementsHidden={!visible} importantForAccessibility={visible?'auto':'no-hide-descendants'}>
+      accessibilityElementsHidden={!visible} importantForAccessibility={visible&&!covered?'auto':'no-hide-descendants'}>
       {last.current}
     </Animated.View>
     {/* The second half of a double tap must not reach the page that appears. */}
@@ -126,7 +123,7 @@ function Toast({text}) {
     return ()=>fade.stop();
   },[alpha,text]);
   if (!shown) return null;
-  return <Animated.View pointerEvents="none" style={[styles.toast,{bottom:t.bottom+88,opacity:alpha},
+  return <Animated.View pointerEvents="none" style={[styles.toast,{bottom:t.bottom+(apple?56:74),opacity:alpha},
     !t.lessMotion&&{transform:[{translateY:alpha.interpolate({inputRange:[0,1],outputRange:[9,0]})}]}]}>
     <Raised style={{paddingVertical:13,paddingHorizontal:18}}>
       <Label accessibilityLiveRegion="polite" style={{fontSize:14}}>{shown}</Label>
@@ -159,6 +156,10 @@ function AppContent() {
   const sheetNow=useRef(noSheet);
   const [search,setSearch]=useState(false);
   const panel=useRef(null);
+  // How far the lookup has been pulled into the window. The page goes along.
+  const shift=useRef(web?undefined:new Animated.Value(0,{useNativeDriver:true})).current;
+  // What the library could not find, for the whole dictionary to look up.
+  const asked=useRef('');
   const cover=useRef(new Animated.Value(0)).current;
   const [now,setNow]=useState(Date.now);
   const [busy,setBusy]=useState(false);
@@ -175,6 +176,7 @@ function AppContent() {
   const blockedUntil=useRef(0);
   const continueAfter=useRef(0);
   const familiarAfter=useRef(0);
+  const spelling=useRef(null); // The word that was left halfway in this group.
   const lastTransfer=useRef(-Infinity);
   const {stack}=sheet;
   const activeSheet=stack[stack.length-1];
@@ -297,7 +299,7 @@ function AppContent() {
   function close() {
     if (writing.current) return;
     if (activeSheet?.type==='edit'&&editorGuard.current?.())
-      confirmChoice(t,'放弃更改？','词条中还有未保存的内容。','继续编辑','放弃更改',()=>back(true));
+      ask({title:'放弃更改？',message:'词条中还有未保存的内容。',cancel:'继续编辑',proceed:'放弃更改',dark:t.dark,action:()=>back(true)});
     else back();
   }
   function closeSearch() {
@@ -306,50 +308,42 @@ function AppContent() {
   const secret=card=>!card||hidden&&(concealedMatch(card.word,hidden)||card.lemma&&concealedMatch(card.lemma,hidden));
   function detail(card) {if (!secret(card)) open({type:'detail',card});}
   function related(card) {if (!secret(card)) push({type:'detail',card});}
-  const openSearch=useCallback((source=undefined)=>{
+  // The word of the day may be in a list of this person's already.
+  async function dailyEntry(card) {
+    const full=await lookup(card.word,state.cards).catch(()=>null);
+    return full?.id?full:{...card,meaning:full?.meaning||card.meaning};
+  }
+  async function recommended(card) {actions.current.detail(await dailyEntry(card));}
+  // What its page shows is what gets learned.
+  const choosing=useRef(false);
+  async function learnDaily(card) {
+    if (choosing.current) return;
+    choosing.current=true;
+    try {
+      const {word,phonetic,meaning,example,examples}=await dailyEntry(card);
+      await actions.current.learnNext({word,phonetic,meaning,example,examples});
+    } finally {choosing.current=false;}
+  }
+  function learnNext(card) {
+    return write({type:'learnNext',card,deck:notebookDeck},updated=>{
+      if (updated===state) return;
+      feedback('save');
+      const {card:kept}=standing(updated,card.word);
+      const today=comesToday(updated,refreshSessions(sessions,updated,{type:'learnNext',card}),kept.id);
+      notify('已加入“'+kept.deck+'”，'+(today?'学新词时优先安排':'之后几天优先安排'));
+    });
+  }
+  const openSearch=useCallback((source=undefined,query='')=>{
     if (hidden||search||covered()||writing.current) {panel.current?.cancel();return;}
+    asked.current=query;
+    panel.current?.show(); // It is on its way before React has drawn anything.
     move({type:'close'});
     if (source!=='gesture') feedback('select');
     setSearch(true);
   },[hidden,search,covered,move]);
-  // One responder for the whole session. A pull that is under way must not lose
-  // its state because an answer was saved in the meantime.
-  const pull=useRef(null);
-  pull.current={ready:!!round?.pending&&!showing,top:t.top,openSearch};
-  const studyPull=useMemo(()=>{
-    let startDy=0,dragging=false;
-    const cancel=()=>{
-      if (dragging) panel.current?.cancel();
-      dragging=false;
-    };
-    return PanResponder.create({
-      onMoveShouldSetPanResponder:(_,g)=>{
-        const {ready,top}=pull.current;
-        if (!ready||g.numberActiveTouches!==1||
-            g.moveY-g.dy>=top+106||g.dy<=10||g.dy<=Math.abs(g.dx)*1.5) return false;
-        // React Native resets dy to zero when granting the responder.
-        startDy=g.dy;
-        return true;
-      },
-      onPanResponderGrant:()=>{
-        dragging=true;
-        panel.current?.begin();
-        panel.current?.move(startDy);
-      },
-      onPanResponderStart:(_,g)=>{if(g.numberActiveTouches>1)cancel();},
-      onPanResponderMove:(_,g)=>{
-        if (g.numberActiveTouches!==1) {cancel();return;}
-        if (dragging) panel.current?.move(startDy+g.dy);
-      },
-      onPanResponderRelease:(_,g)=>{
-        if (!dragging) return;
-        dragging=false;
-        const dy=startDy+g.dy;
-        if (panel.current?panel.current.release(dy,g.vy):(dy>64||dy>22&&g.vy>.5)) pull.current.openSearch('gesture');
-      },
-      onPanResponderTerminate:cancel,
-    });
-  },[]);
+  const cardPull=usePull({panel,onSearch:openSearch,
+    allows:g=>studyPull(g,{ready:!!round?.pending&&!showing,top:t.top})});
+  useLayoutEffect(()=>cardPull.cancel,[cardPull,studying]);
   async function write(action,onSaved) {
     // A control of an earlier drawing, such as a panel on its way out, was
     // tapped twice. What it asks for is already saved.
@@ -410,10 +404,13 @@ function AppContent() {
         return;
       }
       if (updated!==state) {
-        const removed=['undo','delete','reset'].includes(action.type)||action.type==='familiar'&&!action.value;
+        const removed=['undo','delete','reset','removeDeck'].includes(action.type)||action.type==='familiar'&&!action.value;
         feedback(removed?'undo':action.type==='homeDeck'?'select':action.type==='regrade'?'change':'save');
       }
+      // The list shows at once what is left.
+      if (action.type==='removeDeck') return;
       if (action.type==='import') notify('已添加 '+(updated.cards.length-state.cards.length)+' 个词');
+      if (action.type==='addDeck') notify('已加入“'+action.deck+'”，共 '+deckCounts(updated.cards).get(action.deck).toLocaleString()+' 个词');
       if (action.type==='restore') notify('已恢复 '+updated.cards.length+' 个词');
       if (action.type==='edit'||activeSheet?.type==='detail'&&action.type!=='delete') {
         if (action.type==='edit'&&move({type:'back',force:true,id:from})) quiet();
@@ -421,8 +418,25 @@ function AppContent() {
       }
       move({type:'close',id:from});
       // Close the editor and the old detail, leaving the query underneath.
-      if (search&&(action.type==='import'||action.type==='delete')) quiet();else closeSearch();
+      // A list that was still being read has nothing to do with a search
+      // opened since.
+      if (!search||from!==null&&action.type!=='import'&&action.type!=='delete') closeSearch();
+      else if (from!==null) quiet();
     });
+  }
+  // The lists that come with the app wait in the dictionary until one is
+  // chosen for the first time.
+  const reading=useRef(false);
+  async function chooseDeck(name) {
+    const deck=builtIn(name);
+    if (!deck||deckCounts(state.cards).has(name)) {commit({type:'homeDeck',deck:name});return;}
+    if (reading.current||writing.current) return;
+    reading.current=true;
+    try {
+      const cards=await deckCards(deck.id);
+      actions.current.commit({type:'addDeck',deck:name,cards});
+    } catch {report('这个词库暂时无法打开，请重试。');}
+    finally {reading.current=false;}
   }
   async function transfer(kind) {
     // A second tap would open another picker or share sheet over the first.
@@ -431,8 +445,8 @@ function AppContent() {
     lastTransfer.current=now;
     setError('');
     try {
-      if (kind==='export') return await exportBackup(state);
-      if (kind==='template') return await exportTemplate();
+      if (kind==='export') return void (await exportBackup(state)&&notify('备份已保存'));
+      if (kind==='template') return void (await exportTemplate()&&notify('模板已保存'));
       const data=kind==='restore'?await pickBackup():await pickWords();
       if (data) move({type:'push',panel:{type:kind,data},force:true});
     } catch(e) {report(e.message);}
@@ -441,9 +455,10 @@ function AppContent() {
     if (writing.current) return;
     const groups=beginSession(state,sessions,mode);
     if (!groups) {setNow(Date.now());notify('当前词库暂时没有可练习的词。');return;}
+    spelling.current=null;
     feedback('start');Keyboard.dismiss();setSessions(groups);setStudying(true);
   }
-  useHomeWidgets({state,sessions,theme:'glass',now,foreground,onOpen:link=>{
+  useHomeWidgets({state,sessions,theme:t.wallpaper,now,foreground,onOpen:link=>{
     // Keep a draft or pending import intact when opening from the Home Screen.
     if (writing.current||showing) return;
     if (link.type==='study') {
@@ -534,14 +549,14 @@ function AppContent() {
     if (!activeSheet) return null;
     if (activeSheet.type!=='detail')
       return <FormSheet key={stack.length+'-'+activeSheet.type} sheet={activeSheet} state={state} nested={stack.length>1} {...{editorGuard,onSwipe}} onUnsaved={setUnsaved}
-        onClose={close} onData={transfer} onPush={push} onDetail={related} onSpeak={speak} onCommit={commit} busy={busy} error={error}/>;
+        onClose={close} onData={transfer} onPush={push} onBook={chooseDeck} onDetail={related} onSpeak={speak} onCommit={commit} busy={busy} error={error}/>;
     const selected=activeSheet.card;
     const card=selected.id?state.cards.find(c=>c.id===selected.id):selected;
     if (!card) return <Action title="返回" onPress={close}/>;
     const id=card.id;
     const editing=!studying;
     return <>
-      {error?<Label accessibilityRole="alert" style={{padding:12,textAlign:'center',color:t.dark?'#f7b5a3':'#a1322a'}}>{error}</Label>:null}
+      {error?<Label accessibilityRole="alert" style={{padding:12,textAlign:'center',color:alarm(t)}}>{error}</Label>:null}
       <WordDetail key={stack.length+'-'+(id||card.word)} {...{state,card,busy,notebookDeck,addFromExample}} nested={stack.length>1} onSpeak={speak} onDetail={related}
         onClose={close} protectedWord={hidden}
         onEdit={editing?()=>push({type:'edit',card}):undefined}
@@ -555,47 +570,55 @@ function AppContent() {
   // TabView, all of its lists and their embedded views. Keep callbacks live
   // without capturing an old sheet, a suspended round or an old revision.
   const actions=useRef(null);
-  useLayoutEffect(()=>{actions.current={openSearch,begin,open,commit,detail,transfer};});
+  useLayoutEffect(()=>{actions.current={openSearch,begin,open,commit,detail,recommended,learnDaily,learnNext,transfer,chooseDeck};});
   // The clock and tab selection should not invalidate every recycled cell.
   const pageActions=useMemo(()=>({
     onEndPractice:group=>setSessions(old=>old.filter(r=>r!==group||!r.items[r.position]?.practice)),
-    onSearch:source=>actions.current.openSearch(source),onStart:(...args)=>actions.current.begin(...args),
-    onDeck:()=>actions.current.open({type:'deck'}),onBook:deck=>actions.current.commit({type:'homeDeck',deck}),
-    onAdd:()=>actions.current.open({type:'add'}),onDetail:card=>actions.current.detail(card),
+    onSearch:(source,query)=>actions.current.openSearch(source,query),onStart:(...args)=>actions.current.begin(...args),
+    onDeck:()=>actions.current.open({type:'deck'}),onBook:deck=>actions.current.chooseDeck(deck),
+    onAdd:()=>actions.current.open({type:'add'}),onDetail:card=>actions.current.detail(card),onWord:card=>actions.current.recommended(card),onLearn:card=>actions.current.learnDaily(card),
     onGoal:()=>actions.current.open({type:'goal'}),
     onHistory:(card,event)=>actions.current.open({type:'history',card,event}),
     onAbout:type=>actions.current.open({type}),onData:kind=>actions.current.transfer(kind),
   }),[]);
   const live=useMemo(()=>!state?null:
-    <MainPages {...{state,route,setRoute,plan,now,panel}} {...pageActions} onSpeak={speak}/>,
-    [state,route,plan,now,speak,pageActions]);
+    <MainPages {...{state,route,setRoute,plan,now,panel,shift}} {...pageActions} onSpeak={speak}/>,
+    [state,route,plan,now,shift,speak,pageActions]);
   // Every answer changes the records. While a group covers the pages, leave
   // them as they are, and bring them up to date once when it ends.
   const pages=useRef(live);
   if (!studying) pages.current=live;
+  useEffect(()=>{
+    if (!android) return;
+    const key=BackHandler.addEventListener('hardwareBackPress',goBack);
+    return ()=>key.remove();
+  },[]);
+  useBack(route!==0,()=>setRoute(0));
+  useBack(studying,leave);
+  useBack(!!activeSheet,close);
   return <View collapsable={false} style={[styles.root,{backgroundColor:t.paper}]}>
-    <StatusBar style={t.dark?'light':'dark'}/>
+    <Bars dark={t.dark} scheme={t.scheme}/>
     {state&&<Preparation state={state} idle={route===0&&!studying&&!search&&sheet.phase==='idle'&&foreground}/>}
     {!state?<View style={styles.loading}>
-      <Scene home/>
+      <Scene kind="home"/>
       {loadError?<><Label style={styles.hint}>{loadError}</Label><Action title="重新打开词库" primary onPress={initialize}/></>:
         <Late><ActivityIndicator color={t.accent}/><Label style={{marginTop:14,color:t.muted}}>正在打开词库…</Label></Late>}
     </View>:<Animated.View style={[styles.root,{opacity:cover.interpolate({inputRange:[0,.99,1],outputRange:[1,1,0]})}]}
       pointerEvents={studying?'none':'auto'} accessibilityElementsHidden={studying}
-      importantForAccessibility={studying?'no-hide-descendants':'auto'}>{pages.current}</Animated.View>}
-    {state&&<StudyLayer visible={studying} cover={cover}><View style={styles.root} {...studyPull.panHandlers}>
-      <Scene/>
-      <View style={styles.study}>
+      importantForAccessibility={studying||search?'no-hide-descendants':'auto'}>{pages.current}</Animated.View>}
+    {state&&<StudyLayer visible={studying} covered={search} cover={cover}><View style={styles.root} {...cardPull.panHandlers}>
+      <Scene kind="reading"/>
+      <Animated.View style={[styles.study,shift&&!t.lessMotion&&{transform:[{translateY:shift}]}]}>
         {current?<Study {...{state,busy,notebookDeck,addFromExample}} card={current} {...progress(round)}
           exampleIndex={item.context??(item.retry?1:0)} revealed={!!round.pending} lastGrade={round.pending?.grade}
           onBack={leave} onUndo={undo} onSpeak={speak} onDetail={detail} onKnow={()=>respond(3)} onForgot={()=>respond(1)}
           onFamiliar={()=>respond(0)} onRate={respond} onContinue={continueStudy}/>:
-          <Finish {...{round,state,busy}} onHome={leave} onMore={()=>begin(more.mode)} moreTitle={more?actionTitle(more):''}
+          <Finish {...{round,state,busy}} unfinished={spelling} onHome={leave} onMore={()=>begin(more.mode)} moreTitle={more?actionTitle(more):''}
             onPractice={()=>{if (writing.current) return;feedback('start');setRound(practiceMisses(round));blockedUntil.current=performance.now()+doubleTap;}} onUndo={undo} onDetail={detail} onSpeak={speak}/>}
-      </View>
+      </Animated.View>
     </View></StudyLayer>}
-    {floatingSearch&&state&&<SearchSheet panel={panel} open={search} {...{state,busy,notebookDeck,addFromSearch,undoSearchAdd}} onSpeak={speak}
-      onDetail={detail} onClose={closeSearch} active={search&&!activeSheet}/>}
+    {!web&&state&&<SearchSheet {...{panel,shift}} open={search} {...{state,busy,notebookDeck,addFromSearch,undoSearchAdd,asked}} onSpeak={speak}
+      onDetail={detail} onOpen={openSearch} onClose={closeSearch} active={search&&!activeSheet}/>}
     <Toast text={activeSheet?'':message}/>
     {apple?<apple.PanelSheet key={sheet.id} {...{t,state,stack}} open={!!activeSheet} locked={busy||unsaved}
       onLeave={()=>{if (move({type:'close',id:sheet.id})) swiped();}} onGone={()=>{
@@ -606,13 +629,17 @@ function AppContent() {
       <SheetStage depth={stack.length} busy={busy} back={close}>
         <Guard resetKey={stack.length} fallback={()=><Broken title="返回" onPress={()=>back(true)}/>}>{renderSheet()}</Guard>
       </SheetStage>
-    </apple.PanelSheet>:showing&&<Modal visible transparent={search} presentationStyle={search?'overFullScreen':'pageSheet'}
-      animationType={search||t.lessMotion?'none':'slide'} onRequestClose={activeSheet?close:closeSearch}>
-      {search&&<SearchSheet {...{state,busy,notebookDeck,addFromSearch,undoSearchAdd}} onSpeak={speak} onDetail={detail} onClose={closeSearch} active={!activeSheet}/>}
-      {activeSheet&&<SheetStage depth={stack.length} busy={busy} back={close}>
-        {renderSheet()}
-      </SheetStage>}
+    </apple.PanelSheet>:(web?showing:activeSheet)&&<Modal visible transparent={web&&search} presentationStyle={web&&search?'overFullScreen':'pageSheet'}
+      animationType={web&&search||t.lessMotion?'none':'slide'} onRequestClose={goBack} statusBarTranslucent navigationBarTranslucent>
+      {web&&search&&<SearchSheet {...{state,busy,notebookDeck,addFromSearch,undoSearchAdd,asked}} onSpeak={speak} onDetail={detail} onOpen={openSearch} onClose={closeSearch} active={!activeSheet}/>}
+      {activeSheet&&<>
+        <SheetStage depth={stack.length} busy={busy} back={close}>
+          {renderSheet()}
+        </SheetStage>
+        <Toast text={message}/>
+      </>}
     </Modal>}
+    <Questions/>
   </View>;
 }
 
@@ -630,7 +657,7 @@ export default function App() {
   </SafeAreaProvider>;
 }
 const styles=StyleSheet.create({
-  root:{flex:1},study:{width:'100%',maxWidth:680,alignSelf:'center',flex:1},
+  root:{flex:1},stage:{width:'100%',maxWidth:700,alignSelf:'center'},study:{width:'100%',maxWidth:680,alignSelf:'center',flex:1},
   loading:{flex:1,alignItems:'center',justifyContent:'center',paddingHorizontal:24},
   hint:{textAlign:'center',marginBottom:18},toast:{position:'absolute',alignSelf:'center',maxWidth:'92%'},
 });

@@ -147,3 +147,14 @@ test('a restored backup with future study records respects the clock',()=>{
   assert.deepEqual(words,[]);
   assert.deepEqual(days.map(d=>d.streak),[0,0,1,2,0,0,0]);
 });
+
+test('the widgets use the colours of the wallpaper that is chosen in the app',()=>{
+  const {palette,wallpaperNames}=require('../src/appearance');
+  const code=require('node:fs').readFileSync(require.resolve('../widgets/WidgetViews.swift'),'utf8');
+  const hex=color=>'0x'+color.slice(1);
+  for (const id of Object.keys(wallpaperNames)) {
+    const day=palette(false,id),night=palette(true,id);
+    const colors='WidgetTheme(base: ('+hex(day.panel)+', '+hex(night.paper)+'), accent: ('+hex(day.accent)+', '+hex(night.accent)+'))';
+    assert.ok(code.includes((id==='ice'?'let ice = ':'"'+id+'": ')+colors),id);
+  }
+});

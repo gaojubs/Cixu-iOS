@@ -1,0 +1,884 @@
+# Slang, spoken English and the short forms of chats, which the dictionary leaves
+# out or only knows in another sense: "slay" was nothing but 杀害.
+#   word + meaning | sentence = translation      the meaning comes after the others
+#   word < meaning | sentence = translation      it comes first
+#   word = meaning | sentence = translation      it is the whole entry
+# The line in brackets above says how the meanings are labelled. " / " begins a
+# new line, and such a meaning has its own labels.
+
+[俚]
+a hot mess = 一团糟的人，乱成一锅粥 | I'm a hot mess today. = 我今天整个人一团糟。
+adulting = n. 像成年人一样生活，干大人该干的事 | Paying bills? Adulting is hard. = 要交各种账单？当大人好难。
+A-lister = n. 一线明星，大腕 | The party was full of A-listers. = 派对上全是一线明星。
+amped = adj. 兴奋的，来劲的 | I'm so amped for the concert. = 演唱会我期待得不得了。
+ate + v. 表现得无可挑剔，绝了（常说 ate and left no crumbs） | She ate that performance. = 她那场表演太绝了。
+ate and left no crumbs = （网络）表现完美，无可挑剔 | She ate and left no crumbs. = 她的表现堪称完美。
+aura + n. 气场值，（网络）帅气指数 | That move cost him so much aura. = 那一下让他掉了好多气场值。
+badass < n. 狠角色，厉害的人；adj. 又酷又猛的（略粗俗） | She's a total badass. = 她真是个狠角色。
+bae < n. 宝贝，亲爱的，对象 | I'm having dinner with bae. = 我在和宝贝吃晚饭。
+bananas + adj. 发疯的，离谱的 | The crowd went bananas. = 观众都疯了。
+banger + n. 超燃的歌，神曲 | This track is a banger. = 这首歌太燃了。
+based + adj. （网络）敢说真话的，有主见的 | He said it to their faces? Based. = 他当面说的？真敢说，佩服。
+basic + adj. 没个性的，随大流的 | That outfit is so basic. = 那身打扮太没个性了。
+beef + n. 过节，矛盾，恩怨 | What's your beef with him? = 你跟他有什么过节？
+bestie = n. 闺蜜，死党，最好的朋友 | Happy birthday, bestie! = 闺蜜，生日快乐！
+bet + int. 行，没问题，说定了 | "Pick me up at eight?" "Bet." = “八点来接我？”“行。”
+big mood = （网络）太真实了，深有同感 | "I want to nap all day." "Big mood." = “好想睡一整天。”“太真实了。”
+bomb + v. 考砸，演砸；n. 棒极了的东西（the bomb） | I totally bombed the interview. = 我面试彻底搞砸了。
+boo < n. 宝贝，亲爱的；int. 嘘（喝倒彩） | Me and my boo. = 我和我家宝贝。
+boomer = n. （网络）老古董，思想过时的长辈；婴儿潮一代 | OK, boomer. = 行行行，您老说得对。
+bop + n. 好听到上头的歌 | This song is such a bop. = 这歌太上头了。
+bot + n. 机器人账号；（游戏）菜鸟 | Half of his followers are bots. = 他一半的粉丝都是机器人账号。
+bougie < adj. 爱装高档的，讲究排场的 | He has such bougie taste. = 他的品位真够小资的。
+boujee = adj. 讲究排场的，爱走高级路线的 | That restaurant is so boujee. = 那家餐厅真够讲究的。
+bounce + v. 走人，撤 | It's late. Let's bounce. = 太晚了，咱们撤吧。
+brain fart = 脑子短路，一时犯迷糊 | Sorry, I had a brain fart. = 抱歉，我脑子短路了。
+brain rot = n. （网络）看太多无脑短视频变傻；洗脑的无脑内容 | Too much scrolling gives you brain rot. = 刷太多手机会把脑子刷傻。
+brainrot = n. （网络）看太多无脑短视频变傻；洗脑的无脑内容 | My feed is pure brainrot. = 我刷到的全是无脑内容。
+bread + n. 钱 | He's making serious bread. = 他赚了不少钱。
+breadcrumbing = n. 若即若离地吊着人 | He's not into you, he's breadcrumbing. = 他不喜欢你，只是吊着你。
+bruh = int. （表示无语、惊讶）老兄，不是吧 | Bruh, are you serious? = 不是吧老兄，你认真的？
+buck + n. （一）美元，块钱 | It only costs five bucks. = 只要五块钱。
+bucks < n. 美元，块钱（buck 的复数） | Can you lend me twenty bucks? = 能借我二十块钱吗？
+buff + adj. 肌肉发达的；v. （游戏）增强；n. 迷，爱好者 | He got really buff this summer. = 他这个夏天练得很壮。
+burn + n. 犀利的回怼，扎心的话 | "Nobody asked you." "Ooh, burn!" = “没人问你。”“哇，扎心了！”
+bussin = adj. （食物）好吃到爆的 | These tacos are bussin. = 这塔可好吃到爆。
+bust one's chops = 拼命干；故意找茬，逗弄 | Stop busting my chops. = 别老找我茬。
+butthurt = adj. 玻璃心的，为点小事气呼呼的（粗俗） | Don't get so butthurt. = 别这么玻璃心。
+buzzed < adj. 微醺的，喝得有点上头的 | I'm not drunk, just a little buzzed. = 我没醉，就是有点上头。
+cap + n. 谎话，吹牛（no cap 不骗你） | That's cap and you know it. = 你就吹吧，你自己也清楚。
+carry + v. （游戏、团队）带飞，扛起全场 | She carried the whole team. = 她一个人带飞全队。
+catch feelings = 动了真情 | I think I'm catching feelings. = 我好像动真感情了。
+catfish + v. 用假照片假身份网恋骗人；n. 网络照骗 | He got catfished by someone online. = 他被网上的人用假照片骗了。
+caught in 4K = （网络）被拍个正着，证据确凿 | He got caught in 4K. = 他被抓个现行，证据确凿。
+chad + n. （网络）猛男，自信爆棚的男人 | What a chad. = 真是条汉子。
+chef's kiss = 完美，绝了 | The ending was chef's kiss. = 结局堪称完美。
+chill + adj. 随和的，淡定的，放松的；v. 放松，闲待着；别激动 | He's a really chill guy. = 他这人特别随和。
+chillax = v. 放轻松，淡定 | Just chillax, dude. = 哥们儿，淡定。
+chug < v. 一口闷，大口灌 | He chugged the whole bottle. = 他一口气灌下整瓶。
+clapback = n. 漂亮的回怼 | That was a great clapback. = 那句回怼太漂亮了。
+clout < n. 影响力，流量，人气 | He'll do anything for clout. = 为了流量他什么都干得出来。
+clown + n. 蠢货，笑话；v. 取笑 | He made a clown of himself. = 他让自己成了笑话。
+clutch + adj. 关键时刻靠得住的，救场的 | That last shot was clutch. = 最后那一球太关键了。
+collab = n. 联名，合作；v. 合作 | I love their new collab. = 我很喜欢他们的新联名。
+come in clutch = 关键时刻救场 | You really came in clutch. = 你真是关键时刻救了我。
+cook + v. 大展身手（let him cook 让他发挥） | Wait, let him cook. = 先别打断，让他发挥。
+cope + v. （网络）嘴硬，自我安慰 | Just cope, you lost. = 别嘴硬了，你输了。
+copypasta = n. （网络）被反复复制粘贴的段子 | That's an old copypasta. = 那是个老段子了。
+crash out = （网络）情绪失控，崩溃发飙；倒头大睡 | I'm about to crash out. = 我要崩溃了。
+cringe + adj. 尴尬的，尬得让人脚趾抠地的 | That video is so cringe. = 那个视频尬得要命。
+crush + n. 暗恋对象，心动的人；v. 完美搞定 | My crush just texted me! = 我喜欢的人刚给我发消息了！
+cuffing season = n. 脱单季（秋冬想找人作伴的时节） | It's cuffing season again. = 又到了想脱单的季节。
+cute + adj. 自作聪明的 | Don't get cute with me. = 少跟我耍小聪明。
+dad bod = 老爸身材，微胖有小肚子的身材 | She likes the dad bod. = 她喜欢微胖身材。
+dank + adj. （网络）很棒的，超搞笑的（梗图） | He posts nothing but dank memes. = 他发的全是超好笑的梗图。
+dead + adj. 笑死，笑不活了 | That video has me dead. = 那个视频让我笑不活了。
+deadass = adv. 说真的，绝不开玩笑（纽约俚语） | I'm deadass tired. = 我真的累死了。
+deets = n. 细节，详情 | Send me the deets. = 把详情发我。
+delulu = adj. （网络）爱幻想的，自我陶醉的 | I know I'm being delulu. = 我知道自己在做白日梦。
+diamond hands = （网络）死拿不卖的人 | Diamond hands, never sell! = 死拿住，绝不卖！
+dig + v. 喜欢，欣赏 | I really dig your style. = 我挺喜欢你的风格。
+diss + v. 贬低，嘲讽，骂；n. 羞辱的话 | He dissed her in his new song. = 他在新歌里骂了她。
+doggo < n. 狗狗 | Look at that good doggo! = 看那只乖狗狗！
+dope + adj. 超棒的，很酷的 | Your new jacket is dope. = 你的新夹克太酷了。
+douchebag = n. 混蛋，讨厌鬼（粗俗） | Her boss is a douchebag. = 她老板是个混蛋。
+dough + n. 钱 | It cost a lot of dough. = 花了不少钱。
+down bad = （网络）恋爱脑上头，单相思到不行 | He's down bad for her. = 他被她迷得不行。
+down for = 愿意（做），乐意参加 | I'm down for karaoke. = 去唱歌我可以。
+dox < v. 人肉，曝光他人隐私 | It's not okay to dox people. = 人肉别人是不对的。
+doxx = v. 人肉，曝光他人隐私 | He got doxxed after the video. = 视频发出后他被人肉了。
+drama + n. 狗血纠纷，是非，闹剧 | I'm staying out of the drama. = 我可不掺和这些破事。
+drip + n. 潮流穿搭，时髦范儿 | Check out his drip. = 看看他这身穿搭，真潮。
+dweeb = n. 书呆子，呆瓜 | He was a dweeb in high school. = 他高中时是个书呆子。
+Easter egg = 复活节彩蛋；（电影、游戏里的）彩蛋 | Did you spot the Easter egg? = 你发现彩蛋了吗？
+emo < adj. 情绪低落的，伤感的；n. 情绪摇滚 | I get a little emo at night. = 我一到晚上就有点 emo。
+emotional damage = （网络）心灵暴击，扎心了 | She said I look old. Emotional damage! = 她说我显老，心灵暴击！
+extra + adj. 太夸张的，戏太多的 | A red carpet for a picnic? You're so extra. = 野餐还铺红毯？你也太夸张了。
+face palm = 捂脸，无语 | That's a face palm moment. = 真让人捂脸。
+fail + n. （网络）翻车，失败 | My cooking was an epic fail. = 我做菜彻底翻车了。
+fam < n. 兄弟们，好朋友；家人 | What's good, fam? = 兄弟们，最近咋样？
+fanboy = n. 迷弟，狂热粉丝；v. 疯狂追捧 | He's an Apple fanboy. = 他是苹果的死忠粉。
+fangirl = n. 迷妹；v. 疯狂追星 | I totally fangirled when I met her. = 见到她时我完全成了小迷妹。
+feel sb = 懂（某人的感受） | I feel you, man. = 兄弟，我懂你。
+final boss = （游戏）最终大魔王 | Math is the final boss of school. = 数学就是上学的终极大魔王。
+finna = 正要，马上要（= going to） | I'm finna eat. = 我正要吃饭。
+finsta = n. （网络）小号，私密账号 | She only posts that on her finsta. = 那种东西她只发小号。
+fire + adj. 超赞的，棒极了的 | This pizza is fire. = 这披萨绝了。
+fit + n. 穿搭，一身打扮（= outfit） | Nice fit! = 穿搭不错！
+flex + v. 炫耀，显摆；n. 炫耀的资本 | He keeps flexing his new watch. = 他老是显摆他的新手表。
+fling + n. 短暂的恋情，一段露水情缘 | It was just a summer fling. = 那只是一段夏日恋情。
+flop + n. 扑街，惨败；v. 彻底失败 | His last movie was a total flop. = 他上一部电影彻底扑街。
+fly + adj. 时髦的，很潮的 | You look so fly tonight. = 你今晚好潮。
+freaking = adj. 该死的；adv. 超级，真他妈（较委婉） | It's freaking cold today! = 今天冷死了！
+fresh + adj. 很潮的；放肆的，轻佻的 | Those sneakers are fresh. = 那双球鞋很潮。
+friend zone = 好人卡，只能做朋友的处境 | She put me in the friend zone. = 她给我发了好人卡。
+friends with benefits = 床伴，只有肉体关系的朋友 | They're just friends with benefits. = 他们只是床伴关系。
+fugazi = adj. 假的，山寨的 | That watch is fugazi. = 那块表是假的。
+gangsta = n. 帮派分子；adj. 很拽很酷的 | That was gangsta. = 那太拽了。
+gas + v. 吹捧，夸（gas sb up）；n. 好笑或好玩的事 | My friends always gas me up. = 朋友们总是夸我、给我打气。
+gassed + adj. 累瘫的；（英）兴奋得意的 | I was gassed after two laps. = 跑完两圈我就累瘫了。
+gatekeep = v. （网络）藏着掖着不分享；设门槛排外 | Don't gatekeep, where did you buy it? = 别藏着，在哪儿买的？
+geek out = 聊到热爱的东西就停不下来 | We geeked out over old games. = 我们聊起老游戏就停不下来。
+get lit = 嗨起来；喝醉 | Let's get lit tonight! = 今晚嗨起来！
+get wasted = 喝得烂醉 | They got wasted on Friday. = 他们周五喝得烂醉。
+ghost + v. 突然断联，玩消失，不回消息 | He ghosted me after two dates. = 约了两次会，他就人间蒸发了。
+ghosting < n. 突然断联，人间蒸发式分手 | Ghosting someone is just rude. = 突然断联真的很没礼貌。
+girl dinner = （网络）女生随便凑的一顿小食 | Cheese and grapes: girl dinner. = 奶酪配葡萄，凑合就是一顿。
+girlboss = n. 女强人，大女主 | She's such a girlboss. = 她真是个大女主。
+glaze + v. （网络）无脑吹捧，跪舔 | Stop glazing him. = 别再无脑吹他了。
+glow up = 华丽蜕变，变美逆袭 | He really glowed up after high school. = 他高中毕业后彻底逆袭了。
+glow-up = n. 华丽蜕变，逆袭变美 | What a glow-up! = 简直是华丽逆袭！
+gnarly < adj. 棘手的；酷毙了的（冲浪俚语） | He took a gnarly fall. = 他摔得够惨的。
+go ham = 全力以赴，火力全开 | She went ham on that project. = 她在那个项目上火力全开。
+goat + n. 史上最强，最伟大的人（GOAT = greatest of all time） | Messi is the GOAT. = 梅西是史上最佳。
+gobsmacked = adj. （英）目瞪口呆的 | I was gobsmacked by the price. = 那个价钱让我目瞪口呆。
+grass + n. 大麻；（英）告密者 | They got caught smoking grass. = 他们抽大麻被抓了。
+grind + v. 埋头苦干，（游戏）刷级；n. 枯燥的苦差事 | I've been grinding all week. = 我拼命干了一整周。
+hammered < adj. 喝得烂醉的 | He got hammered at the wedding. = 他在婚礼上喝得烂醉。
+hater = n. 黑粉，喷子 | Ignore the haters. = 别理那些黑粉。
+have beef with = 跟……有过节 | Do you have beef with him? = 你跟他有过节？
+have game = 很会撩，情场高手 | He's got game. = 他很会撩。
+heat + n. 批评，压力；警察 | She took a lot of heat for that post. = 她因为那个帖子挨了不少批评。
+hella = adv. 超级，非常 | This place is hella expensive. = 这地方贵得要死。
+high + adj. （吸毒后）飘飘然的，嗨的 | He was high on something. = 他嗑了什么药，正飘着呢。
+high-key = 毫不掩饰地，明摆着的 | I'm high-key jealous. = 我是真的嫉妒。
+highkey = adv. 毫不掩饰地，明摆着地 | I highkey love this song. = 我就是超爱这首歌。
+hit different = 感觉就是不一样，格外带劲 | Cold noodles hit different in summer. = 夏天吃凉面就是不一样。
+hits different = 感觉就是不一样，格外带劲 | Music hits different at night. = 夜里听歌感觉就是不一样。
+hold the L = 认输，自认倒霉 | Just hold the L and move on. = 认输吧，往前看。
+homie < n. 哥们儿，铁哥们 | He's my homie from way back. = 他是我多年的铁哥们。
+hot take = 暴论，与众不同的大胆观点 | Hot take: pineapple belongs on pizza. = 暴论：菠萝就该放在披萨上。
+hottie = n. 性感的人，辣妹，帅哥 | Who's that hottie? = 那个帅哥是谁？
+hustle + n. 拼劲；副业；骗局；v. 拼命赚钱 | You have to respect her hustle. = 你不得不佩服她那股拼劲。
+hyped < adj. 兴奋的，超期待的 | We're all hyped for the game. = 我们都超期待这场比赛。
+I can't even = （网络）我真是无语了，受不了了 | He wore socks with sandals. I can't even. = 他凉鞋配袜子，我真是无语了。
+ice + n. 钻石，珠宝 | Look at all that ice on her. = 看她身上那些钻石。
+ick = n. 突然下头的感觉（the ick） | He chews loudly. It gives me the ick. = 他吃饭吧唧嘴，让我瞬间下头。
+I'm dead = 笑死我了，笑不活了 | That face! I'm dead. = 那表情！笑死我了。
+in your feels = 陷在情绪里，伤感上头 | This song puts me in my feels. = 这首歌让我一下子伤感起来。
+it girl = 时髦当红的女孩 | She was the it girl of the 90s. = 她是九十年代的当红女孩。
+it's giving = （网络）有……那味儿了，给人……的感觉 | It's giving rich aunt. = 有那种有钱姨妈的味儿了。
+iykyk = abbr. 懂的都懂（if you know, you know） | Best noodles in town. IYKYK. = 全城最好吃的面，懂的都懂。
+janky = adj. 劣质的，不靠谱的，凑合的 | The website is so janky. = 这网站做得太烂了。
+jock < n. （头脑简单的）运动健将，体育生 | He was a jock in high school. = 他高中时是个体育生。
+juice + n. 电量；影响力，人脉 | My phone is out of juice. = 我手机没电了。
+Karen < n. （网络）动不动就投诉的刁蛮大妈 | A Karen yelled at the waiter. = 有个刁蛮大妈冲服务员吼。
+kick ass = 表现超猛，大获全胜（略粗俗） | You're going to kick ass tomorrow. = 你明天一定会大杀四方。
+kick-ass = adj. 超厉害的，超棒的（略粗俗） | They put on a kick-ass show. = 他们的表演超棒。
+kicks + n. 运动鞋，球鞋；乐子 | Nice kicks! = 鞋子不错！
+kill + v. 表现炸裂；让人笑死 | You killed it on stage! = 你在台上表现炸了！
+killer + adj. 超棒的，迷倒人的 | She has a killer smile. = 她的笑容迷死人。
+kiss ass = 拍马屁（粗俗） | He got promoted by kissing ass. = 他靠拍马屁升了职。
+let him cook = （网络）让他发挥，别打断他 | Hold on, let him cook. = 等等，让他发挥。
+let it rip = 放手去干，尽情来 | OK, let it rip! = 好，放开了来！
+lit + adj. 嗨翻天的，超带劲的；喝醉的 | The party was lit! = 派对嗨翻了！
+living rent-free = （网络）在脑子里挥之不去 | That line is living rent-free in my head. = 那句话一直在我脑子里挥之不去。
+lol < abbr. 哈哈，笑死（laughing out loud） | That's so funny lol. = 太好笑了哈哈哈。
+lowkey = adv. 有点儿，暗暗地；adj. 低调的 | I lowkey miss him. = 我其实有点想他。
+lurk + v. （网络）潜水，只看不发言 | I mostly just lurk on that forum. = 我在那个论坛基本只潜水。
+mad + adv. 超级，非常 | I have mad respect for her. = 我超佩服她。
+main + n. （游戏）主玩的角色；v. 主玩（某角色） | Who's your main? = 你主玩哪个角色？
+main character energy = （网络）主角光环，主角气场 | She has main character energy. = 她自带主角光环。
+meh < int. 一般般，无所谓，没兴趣 | "How was the movie?" "Meh." = “电影怎么样？”“一般般。”
+mental + adj. （英）疯了的，离谱的 | The traffic today is mental. = 今天的交通太离谱了。
+mid + adj. （网络）平庸的，很一般的 | The movie was mid. = 那电影很一般。
+mood + n. （表示同感）太真实了，就是我本人 | "I need a nap." "Mood." = “我得睡个午觉。”“太真实了。”
+nepo baby = n. 星二代，靠爹妈的关系户 | People call her a nepo baby. = 大家说她是靠爹妈的星二代。
+nerf + v. （游戏）削弱 | They nerfed my favorite character. = 我最爱的角色被削弱了。
+Netflix and chill = （委婉）来我家“看片”，约会亲热 | He texted: "Netflix and chill?" = 他发消息说：“来我家看片？”
+no cap = 不骗你，说真的 | That was the best meal ever, no cap. = 那是我吃过最好吃的一顿，不骗你。
+no chill = 一点都不淡定，毫不收敛 | My brother has no chill. = 我弟弟一点都不淡定。
+no shit = 废话；真的假的（粗俗） | No shit, Sherlock. = 废话，还用你说。
+noob = n. 菜鸟，新手（带嘲讽） | He plays like a noob. = 他玩得像个菜鸟。
+normie = n. （网络）普通人，圈外人 | Normies won't get this joke. = 圈外人看不懂这个梗。
+NPC = n. （网络）随大流、没主见的人；（游戏）非玩家角色 | Stop acting like an NPC. = 别像个没脑子的路人甲。
+OK boomer = （网络）行行行，您老说得对 | "Kids today are lazy." "OK boomer." = “现在的孩子真懒。”“行行行，您说得对。”
+on fleek = （妆容、打扮）完美，精致到位 | Her eyebrows are on fleek. = 她的眉毛画得太完美了。
+on god = 我发誓，千真万确 | I'll pay you back, on god. = 我发誓会还你钱。
+on point = 恰到好处，无可挑剔 | Your outfit is on point. = 你这身打扮恰到好处。
+on the down low = 偷偷地，暗地里 | They're dating on the down low. = 他们在偷偷交往。
+paper hands = （网络）一跌就卖的散户，拿不住 | He sold early. Paper hands. = 他早早就卖了，拿不住啊。
+peeps = n. 朋友们，小伙伴 | I'm hanging out with my peeps. = 我在和小伙伴们玩。
+pick me girl = （网络）踩低同性来讨好男生的女生 | She's such a pick me girl. = 她就爱踩别的女生讨好男生。
+piss off = 惹毛，激怒；滚开（粗俗） | That really pisses me off. = 那真让我火大。
+pissed = adj. 气炸了的；（英）喝醉的（粗俗） | He's still pissed at me. = 他还在生我的气。
+pissed off = 气炸了的（粗俗） | He looked pretty pissed off. = 他看起来气坏了。
+plastered + adj. 喝得烂醉的 | He was completely plastered. = 他喝得烂醉。
+plot armor = （网络）主角光环 | He only survived thanks to plot armor. = 他全靠主角光环才活下来。
+pop off = 大放异彩，火力全开；突然发火 | She popped off in the second half. = 她下半场火力全开。
+pressed + adj. 心烦的，被惹毛的 | Why are you so pressed about it? = 你干吗为这事这么上火？
+punk + n. 小混混，不良少年；v. 捉弄，耍 | Some punk stole my bike. = 不知哪个小混混偷了我的自行车。
+rad < adj. 超棒的，很酷的 | That's a rad skateboard. = 那滑板真酷。
+rage bait = （网络）引战内容，故意惹人生气 | That post is just rage bait. = 那个帖子就是引战的。
+rage quit = 一气之下不玩了 | He rage quit after losing again. = 他又输了，一气之下不玩了。
+rando = n. 不认识的路人，陌生人 | Some rando messaged me. = 有个不认识的人给我发消息。
+rat + v. 告密，打小报告；n. 叛徒，告密者 | Who ratted us out? = 谁把我们出卖了？
+ratchet + adj. 粗俗的，没品的 | That show is so ratchet. = 那节目太低俗了。
+ratio + v. （网络）（回复的赞超过原帖）被群嘲 | That tweet got ratioed. = 那条推文被群嘲了。
+receipts + n. 证据，实锤，聊天截图 | I have the receipts. = 我有实锤。
+ride or die = 生死之交，不离不弃的伴侣 | She's my ride or die. = 她是我的生死之交。
+rip + v. 狠批（rip into）；n. 坑人的价格（rip-off）；abbr. 安息，一路走好（RIP = rest in peace） | The critics ripped the film apart. = 影评人把这部片子批得体无完肤。
+ripped + adj. 肌肉线条分明的 | That guy is ripped. = 那家伙一身肌肉。
+rizz = n. 撩人的本事，吸引异性的魅力 | He's got no rizz. = 他一点都不会撩。
+salty + adj. 不爽的，酸溜溜的，输不起的 | He's still salty about losing. = 他输了比赛，到现在还酸着呢。
+sauce + n. 范儿，格调；酒 | She's got the sauce. = 她很有范儿。
+savage + adj. 太狠了，毫不留情的，霸气的 | Her reply was savage. = 她那句回怼太狠了。
+say less = 懂了，不用多说 | "Free food at mine." "Say less." = “来我家免费吃。”“懂了，马上到。”
+scream + n. 特别逗的人或事 | Your brother is a scream. = 你哥太逗了。
+screw + v. 坑，整（人）；搞砸（screw up）（粗俗） | They really screwed me over. = 他们可把我坑惨了。
+screw around = 鬼混，瞎闹；乱搞（粗俗） | Stop screwing around. = 别瞎闹了。
+screwed < adj. 完蛋了，倒大霉的 | If the boss finds out, we're screwed. = 要是老板发现了，我们就完了。
+send me = （网络）笑死我了 | This video sent me. = 这个视频笑死我了。
+sexting = n. 发送露骨短信 | Schools warn students about sexting. = 学校提醒学生不要发露骨短信。
+shade + n. 阴阳怪气的话，暗讽（throw shade） | That comment was pure shade. = 那条评论完全是在阴阳怪气。
+ship + v. 嗑（某对）CP，希望两人在一起 | I totally ship those two. = 我真的好嗑他们俩。
+shook + adj. 震惊到了，吓傻了 | I'm shook. = 我惊呆了。
+shoot + int. 哎呀，糟糕 | Shoot, I forgot my keys. = 哎呀，我忘带钥匙了。
+shoot your shot = 大胆表白，抓住机会试一把 | Just shoot your shot! = 大胆去试吧！
+showmance = n. 荧幕情侣，剧组恋情 | It was only a showmance. = 那只是剧组恋情。
+sick + adj. 太牛了，超酷的 | That trick was sick! = 那个动作太牛了！
+sick burn = 犀利的回怼 | Ooh, sick burn! = 哇，怼得漂亮！
+side eye = 斜眼，白眼（表示嫌弃） | She gave me the side eye. = 她斜了我一眼。
+sigma + n. （网络）独来独往的强者 | He thinks he's such a sigma. = 他还真以为自己是个孤狼强者。
+simp < n. 舔狗，对人一味讨好的人；v. 舔，一味讨好 | He's simping for her again. = 他又在舔她了。
+situationship = n. 暧昧关系，没名分的恋爱 | We're in a situationship. = 我们就是暧昧，没名没分。
+skill issue = （网络）纯属你菜 | "This level is impossible!" "Skill issue." = “这关根本过不了！”“是你菜。”
+slay + v. 惊艳全场，美翻了，表现绝佳；（感叹）绝了 | You slayed tonight! = 你今晚美翻全场！
+slide into sb's DMs = （网络）私信撩人 | He slid into her DMs. = 他发私信撩她。
+smartass = n. 自作聪明的人（粗俗） | Don't be a smartass. = 别自作聪明。
+smashed + adj. 喝得烂醉的 | They got smashed on cheap wine. = 他们喝便宜红酒喝得烂醉。
+smoke + v. 轻松击败，完胜 | We smoked them 5–0. = 我们五比零完胜他们。
+snack + n. 秀色可餐的人 | He looks like a snack today. = 他今天真是秀色可餐。
+snatched + adj. （妆容、身材）精致利落的，美爆的 | Your makeup is snatched. = 你的妆太精致了。
+snitch < n. 告密者；v. 告密，打小报告 | Nobody likes a snitch. = 没人喜欢告密的人。
+snowflake + n. 玻璃心的人（贬） | Don't be such a snowflake. = 别那么玻璃心。
+sorry not sorry = 抱歉，但我不后悔 | I ate the last slice. Sorry not sorry. = 最后一块我吃了，抱歉，但不后悔。
+speed run = （游戏）速通；飞快地做完 | I speed ran my homework. = 我飞快地把作业赶完了。
+spill the tea = 爆料，说八卦 | Come on, spill the tea! = 快点，爆个料！
+squad + n. 小团体，好友团 | I'm going out with my squad. = 我要和我那帮死党出去玩。
+stacked + adj. （阵容）强大的；身材火辣的 | Their team is stacked this year. = 他们队今年阵容超强。
+stan < n. 铁粉，狂热粉丝；v. 死忠追捧 | I stan her so hard. = 我是她的死忠粉。
+stiff + v. 赖账，不给钱；n. 尸体 | The customer stiffed the waiter. = 那个客人没给服务员小费。
+straight fire = 超赞，绝了 | That beat is straight fire. = 那节奏太炸了。
+stud + n. 猛男，型男 | He thinks he's a real stud. = 他自以为是个大帅哥。
+suit + n. 西装革履的高管（贬） | The suits upstairs made the decision. = 是楼上那些高管做的决定。
+sus < adj. 可疑的，不对劲的 | That guy is acting sus. = 那家伙举止很可疑。
+swag + n. 范儿，气场；赠品，周边 | They gave out free swag at the event. = 活动上发了免费周边。
+sweaty + adj. （游戏）过分较真的，太拼的 | This lobby is so sweaty. = 这一局的人都太拼了。
+swole = adj. 练得很壮的，肌肉发达的 | He got swole in six months. = 他半年就练壮了。
+take the L = 认栽，接受失败 | Just take the L, bro. = 兄弟，认栽吧。
+tea + n. 八卦，内幕（spill the tea 爆料） | So what's the tea? = 快说，有什么瓜？
+that's cap = 骗人的，吹牛 | You met Taylor Swift? That's cap. = 你见过泰勒·斯威夫特？吹牛吧。
+the ick = 突然下头的感觉 | His baby talk gave me the ick. = 他装可爱说话让我瞬间下头。
+the tea = 八卦，内幕消息 | I've got the tea on them. = 我有他们的八卦。
+thirst trap = （网络）故意撩人的照片 | That selfie is a total thirst trap. = 那张自拍就是故意撩人。
+thirsty + adj. 渴望关注的，急着撩人的 | His comments are so thirsty. = 他的留言也太饥渴了。
+throw hands = 动手打架 | They were ready to throw hands. = 他们差点动起手来。
+throw shade = 阴阳怪气，暗讽 | Was she throwing shade at me? = 她是在阴阳我吗？
+tight + adj. 关系很铁的；很棒的 | We've been tight since school. = 我们从上学起就是铁哥们。
+tilted + adj. （游戏）心态崩了的，气急败坏的 | I'm too tilted to keep playing. = 我心态崩了，打不下去了。
+tool + n. 被人利用的傻瓜，讨厌鬼 | Don't be a tool. = 别犯傻。
+touch grass = （网络）出去走走，别老上网 | You need to touch grass. = 你该出去走走了。
+trashed + adj. 喝得烂醉的 | They got trashed at the party. = 他们在派对上喝得烂醉。
+triggered + adj. 被戳到痛处的，一点就炸的 | He gets triggered so easily. = 他一点就炸。
+trip + v. 想多了，抽风（You're tripping.）；n. 吸毒后的幻觉 | You're tripping. She never said that. = 你想多了，她可没说过这话。
+troll + n. 网络喷子，故意挑事的人；v. 钓鱼引战，故意惹人 | Don't feed the trolls. = 别搭理喷子。
+tryhard = n. 用力过猛的人 | He's such a tryhard. = 他太用力过猛了。
+turkey + n. 失败之作，烂片；蠢人 | His last film was a real turkey. = 他上一部电影烂透了。
+twerk = v. 跳电臀舞 | She can really twerk. = 她电臀舞跳得真好。
+unalive = v. （网络）“杀死”“自杀”的委婉说法 | The villain gets unalived in the end. = 反派最后领了盒饭。
+understood the assignment = （网络）完全到位，做得完美 | Her dress? She understood the assignment. = 她那条裙子？完全到位。
+upchuck = v. 呕吐 | I almost upchucked. = 我差点吐了。
+valid + adj. 说得在理的，没毛病的 | Your feelings are valid. = 你有这种感受很正常。
+vibe < n. 氛围，感觉；v. 合得来，沉浸其中 | I love the vibe here. = 我喜欢这儿的氛围。
+vibe check = （网络）看看状态、气场对不对 | He failed the vibe check. = 他气场不对。
+wack < adj. 差劲的，离谱的 | That's so wack. = 那也太差劲了。
+walk of shame = （过夜后）灰溜溜地回家 | He did the walk of shame at 7 a.m. = 他早上七点灰溜溜地回了家。
+wasted + adj. 喝得烂醉的 | He was so wasted he couldn't walk. = 他醉得路都走不了。
+weeb = n. （网络）过度痴迷日本文化的人，日漫迷 | I'm kind of a weeb. = 我算是个日漫迷。
+whip + n. 好车，豪车 | Is that your new whip? = 那是你的新车？
+woke + adj. 关注社会不公的；（贬）过分讲究政治正确的 | Some people say the show is too woke. = 有人说这部剧太讲政治正确。
+wuss = n. 怂包，胆小鬼 | Jump, you wuss! = 跳啊，怂包！
+yap < v. 喋喋不休，叨叨个没完 | She yapped for two hours. = 她叨叨了两个小时。
+yapper = n. 话痨 | I'm a professional yapper. = 我是个职业话痨。
+yeet = v. 用力扔出去；int. （表示兴奋）冲啊 | He yeeted the ball over the fence. = 他一把把球扔过了栅栏。
+yellow + adj. 胆小的，怯懦的 | Are you too yellow to fight? = 你怂得不敢打吗？
+you ate that = （网络）你做得太绝了 | Girl, you ate that! = 姐妹，你太绝了！
+you go girl = 姐妹加油，好样的 | You got the promotion? You go, girl! = 你升职了？姐妹好样的！
+zero chill = 一点都不淡定 | My mom has zero chill. = 我妈一点都不淡定。
+zip + n. 零，啥也没有 | I know zip about cars. = 我对车一窍不通。
+zonked = adj. 累瘫的；烂醉的 | I'm totally zonked. = 我彻底累瘫了。
+zoomer < n. Z世代，九五后零零后 | Zoomers grew up online. = Z世代是在网络上长大的。
+
+[口]
+ace + v. 考得极好，轻松拿下 | I aced the math test! = 我数学考得超好！
+ain't = 不是，没有（= am not / isn't / aren't / haven't，非正式） | It ain't easy. = 这可不容易。
+airhead = n. 没脑子的人，笨蛋 | He's no airhead. = 他可不傻。
+awesome = adj. 太棒了，超赞的 | You did an awesome job. = 你干得太棒了。
+babe + n. 宝贝，亲爱的；辣妹 | Good morning, babe. = 早上好，宝贝。
+baby + n. 宝贝，亲爱的 | I miss you, baby. = 我想你，宝贝。
+bad vibes = 不好的感觉，负能量 | That place gives me bad vibes. = 那地方让我感觉不舒服。
+bail + v. 临时走人，放鸽子 | He bailed on us at the last minute. = 他最后一刻放了我们鸽子。
+beat it = 滚开，走开；逃跑 | Beat it, kid! = 走开，小鬼！
+big + adj. 很火的，受欢迎的 | K-pop is big here. = 韩流在这儿很火。
+bigwig = n. 大人物，要员 | Some bigwig from the head office is coming. = 总部有个大人物要来。
+binge < v. 一口气刷完（剧），狂吃；n. 放纵，暴饮暴食 | We binged the whole season. = 我们一口气刷完了整季。
+binge-watch = v. 刷剧，一口气看完 | I binge-watched it over the weekend. = 我周末把它一口气看完了。
+bite + n. 一点吃的，便饭 | Let's grab a bite. = 咱们去随便吃点东西。
+bitter + adj. 耿耿于怀的，心里不平衡的 | She's still bitter about the divorce. = 她对离婚的事还耿耿于怀。
+blah < adj. 没劲的，无聊的；n. 废话（blah blah blah 等等等等） | I feel kind of blah today. = 我今天有点提不起劲。
+blast + n. 特别开心的事，玩得很痛快 | We had a blast last night. = 我们昨晚玩得特别痛快。
+blow + v. 搞砸，错失（机会）；挥霍 | I blew my chance. = 我把机会搞砸了。
+booze < n. 酒 | Who's bringing the booze? = 谁带酒来？
+bright + adj. 聪明的 | She's a bright kid. = 她是个聪明孩子。
+bro < n. 兄弟，哥们儿 | What's up, bro? = 兄弟，最近怎么样？
+broke < adj. 没钱的，身无分文的 | I'm broke until payday. = 发工资前我一分钱都没有。
+bromance = n. 兄弟情 | Their bromance is adorable. = 他俩的兄弟情太可爱了。
+brown-nose = v. 拍马屁，巴结 | He's always brown-nosing the boss. = 他老拍老板马屁。
+brown-noser = n. 马屁精 | Everyone knows he's a brown-noser. = 谁都知道他是马屁精。
+bud + n. 伙计，老兄 | Hey bud, need a hand? = 嘿伙计，要帮忙吗？
+buddy = n. 好朋友，伙伴；（称呼）老兄 | He's my old college buddy. = 他是我大学时的老朋友。
+bug + v. 烦，打扰；n. 小病；漏洞 | Stop bugging me! = 别烦我！
+bummed = adj. 失望的，郁闷的 | I'm bummed that you can't come. = 你来不了，我好失望。
+bummer = n. 扫兴的事，令人失望的事 | You lost your ticket? What a bummer! = 票丢了？真扫兴！
+bust + v. 逮捕，抓个正着 | The police busted three dealers. = 警察抓了三个毒贩。
+busted + adj. 被抓包的，露馅的 | Busted! I saw you eat the last cookie. = 被我抓到了！最后一块饼干是你吃的。
+busybody = n. 爱管闲事的人 | My neighbor is a busybody. = 我邻居爱管闲事。
+butterfingers = n. 手滑的人，老掉东西的人 | Nice catch, butterfingers. = 接得真“好”啊，手滑大王。
+buzz + n. 热议，热度；微醺的感觉 | There's a lot of buzz around this movie. = 这部电影热度很高。
+buzzkill = n. 扫兴的人，扫兴的事 | Don't be a buzzkill. = 别扫兴。
+call + n. 决定，判断 | Good call! = 这决定不错！
+call sb out = 当众指出（错误），点名批评；挑战 | She called him out for lying. = 她当众戳穿他说谎。
+catch + n. 猫腻，隐藏的条件；理想对象 | It's free? What's the catch? = 免费的？有什么猫腻？
+catch some rays = 晒太阳 | Let's go catch some rays. = 咱们去晒晒太阳。
+catch some Z's = 睡一会儿 | I need to catch some Z's. = 我得睡一会儿。
+celeb = n. 名人，明星 | She takes selfies with celebs. = 她和明星合影自拍。
+chatterbox = n. 话匣子，话痨 | My daughter is a chatterbox. = 我女儿是个话匣子。
+cheapskate = n. 小气鬼，抠门的人 | Don't be such a cheapskate. = 别这么抠门。
+cheers + int. 干杯；（英）谢谢，再见 | "Here's your coffee." "Cheers!" = “你的咖啡。”“谢啦！”
+cheesy + adj. 土味的，俗套的，矫情的 | That pick-up line is so cheesy. = 那句搭讪的话太土了。
+chick + n. 小妞，年轻女子（可能冒犯） | Who's that chick over there? = 那边那个妞是谁？
+chick flick = 女生爱看的爱情片 | It's just another chick flick. = 又是一部小妞电影。
+chicken + n. 胆小鬼；adj. 怂的 | Don't be such a chicken. = 别这么怂。
+chicken out = 临阵退缩，怂了 | He chickened out at the last second. = 他最后一刻怂了。
+chill out = 放松一下；冷静点，别激动 | Chill out, it's only a game. = 冷静点，只是个游戏。
+click + v. 一见如故，合得来；恍然大悟 | We clicked right away. = 我们一见如故。
+clickbait = n. 标题党，骗点击的内容 | Don't click, it's clickbait. = 别点，是标题党。
+clueless = adj. 一无所知的，毫无头绪的 | I'm clueless about cars. = 我对车一窍不通。
+cold turkey = 突然彻底戒掉（烟、酒等） | I quit smoking cold turkey. = 我一下子就把烟戒了。
+comfy = adj. 舒服的 | This sofa is so comfy. = 这沙发太舒服了。
+cool + adj. 酷的，很棒的；没问题的 | "I'll be late." "That's cool." = “我会晚点到。”“没事儿。”
+cop + n. 警察；v. 弄到，买到 | Someone called the cops. = 有人报了警。
+copycat = n. 学人精，模仿者 | Stop being a copycat! = 别老学我！
+corny + adj. 老掉牙的，土味的 | His jokes are corny but cute. = 他的笑话很老套，不过挺可爱。
+couch potato = 整天窝在沙发看电视的人 | Don't be a couch potato. = 别整天瘫在沙发上。
+couch-surf = v. 轮流借住朋友家，睡沙发 | I couch-surfed across Europe. = 我一路借宿玩遍了欧洲。
+coulda = 本来可以（= could have） | You coulda told me. = 你本来可以告诉我的。
+cranky < adj. 暴躁的，爱发脾气的 | The baby gets cranky when he's tired. = 宝宝一累就闹脾气。
+crappy < adj. 糟糕的，劣质的（略粗俗） | I had a crappy day. = 我今天过得糟透了。
+crash + v. 倒头就睡，借宿；不请自来 | Can I crash at your place tonight? = 今晚我能在你家借住一晚吗？
+crash and burn = 惨败，彻底失败 | My first business crashed and burned. = 我第一次创业一败涂地。
+crazy + adj. 着迷的，疯狂喜欢的（crazy about） | I'm crazy about you. = 我为你着迷。
+creep + n. 变态，让人不舒服的怪人 | Stay away from that creep. = 离那个变态远点。
+crybaby = n. 爱哭鬼 | Don't be such a crybaby. = 别那么爱哭。
+cutie = n. 可爱的人，小可爱 | Your baby is such a cutie. = 你家宝宝真是个小可爱。
+cuz = 因为（= because） | I'm late cuz I overslept. = 我迟到是因为睡过头了。
+dad joke = 冷笑话，老爸式笑话 | My teacher loves dad jokes. = 我老师就爱讲冷笑话。
+dang < int. 哎呀，天哪（damn 的委婉说法） | Dang, that's hot! = 哎呀，好烫！
+darn = int. 真讨厌，糟糕（damn 的委婉说法）；v. 织补 | Darn, I missed the bus. = 真糟糕，我没赶上车。
+deadbeat < n. 赖账的人，不负责任的人 | Her ex is a deadbeat dad. = 她前夫是个不管孩子的爹。
+deal + n. 约定，成交；划算的买卖 | It's a deal! = 一言为定！
+diehard < adj. 铁杆的，死忠的；n. 死忠粉 | He's a diehard fan of the team. = 他是这支球队的铁杆球迷。
+dimwit = n. 笨蛋 | You dimwit! = 你这笨蛋！
+dirt + n. 黑料，丑闻 | Do you have any dirt on him? = 你有他的黑料吗？
+ditch + v. 甩掉，丢下；逃（课） | He ditched class to go fishing. = 他逃课去钓鱼。
+ditzy = adj. 傻乎乎的，迷迷糊糊的 | She acts ditzy, but she's smart. = 她看着迷糊，其实很聪明。
+dork = n. 呆瓜，傻里傻气的人 | You're such a dork! = 你真是个呆瓜！
+dorky = adj. 呆头呆脑的，傻里傻气的 | I love his dorky laugh. = 我喜欢他那傻乎乎的笑。
+down + adj. 乐意参加的，没意见的（be down for） | I'm down for pizza. = 吃披萨？我没问题。
+drag + n. 扫兴的人或事；v. 痛批，吐槽 | Waiting in line is such a drag. = 排队真烦人。
+drama queen = 小题大做的人，戏精 | Don't be such a drama queen. = 别这么戏精。
+drill + n. 惯例，老规矩 | You know the drill. = 老规矩，你懂的。
+drop + v. 发布，上线；别再提了 | Her new album drops on Friday. = 她的新专辑周五发布。
+drop the ball = 掉链子，搞砸 | I dropped the ball on this one. = 这次是我掉链子了。
+dude < n. 哥们儿，老兄；家伙 | Dude, where have you been? = 哥们儿，你去哪儿了？
+duh = int. （讽刺）废话，这还用说 | "Is water wet?" "Duh!" = “水是湿的吗？”“废话！”
+dump + v. 甩掉（恋人） | She dumped him by text. = 她发条短信就把他甩了。
+dunno = 不知道（= don't know） | "Where's Tom?" "Dunno." = “汤姆呢？”“不知道。”
+earworm = n. 洗脑神曲，在脑子里循环的歌 | That jingle is such an earworm. = 那段广告歌太洗脑了。
+edgy + adj. 前卫的，另类的 | Her style is a bit edgy. = 她的风格有点另类。
+epic + adj. 超赞的；惨到家的 | It was an epic fail. = 那次败得惨到家了。
+ew = int. 咦，好恶心 | Ew, what's that smell? = 咦，什么味儿？
+eww = int. 咦，好恶心 | Eww, there's a hair in it! = 咦，里面有根头发！
+ex + n. 前任，前男友，前女友 | I ran into my ex yesterday. = 我昨天碰到了前任。
+fan + n. 粉丝，爱好者 | I'm a big fan of yours. = 我是你的铁粉。
+fancy + v. （英）想要，喜欢；adj. 高档的，花哨的 | Do you fancy a coffee? = 想喝杯咖啡吗？
+fat chance = 想得美，没门儿 | Him, apologize? Fat chance! = 他会道歉？想得美！
+fine + adj. 好看的，迷人的 | Damn, he's fine. = 天哪，他真帅。
+fishy + adj. 可疑的，有猫腻的 | Something's fishy here. = 这里面有猫腻。
+fix + n. （咖啡、毒品等）让人过瘾的一份 | I need my morning coffee fix. = 我早上得来杯咖啡过过瘾。
+flake + v. 放鸽子，说好了又不来；n. 不靠谱的人 | Don't flake on me again. = 别再放我鸽子了。
+flaky + adj. 不靠谱的，老放鸽子的 | He's fun but really flaky. = 他很有意思，就是太不靠谱。
+flunk < v. 挂科，考试不及格 | I flunked chemistry. = 我化学挂了。
+folks + n. 各位，大伙儿；父母，家人 | That's all, folks! = 各位，就到这里！
+foodie = n. 吃货，美食爱好者 | She's a real foodie. = 她是个十足的吃货。
+for real = 真的，说真的 | Are you for real? = 你说真的？
+frame + v. 诬陷，栽赃 | I was framed! = 我是被陷害的！
+freak + n. 怪胎；狂热爱好者；v. 吓坏，抓狂（freak out） | She's a neat freak. = 她有洁癖。
+freak out = 吓坏，抓狂，情绪失控；极度兴奋 | Mom's going to freak out. = 妈妈会抓狂的。
+freebie = n. 免费的东西，赠品 | They were handing out freebies. = 他们在发免费赠品。
+freeloader = n. 蹭吃蹭喝的人 | My roommate is a freeloader. = 我室友老是蹭吃蹭喝。
+frenemy = n. 亦敌亦友的人，塑料朋友 | She's more of a frenemy. = 她更像是个塑料姐妹。
+gal pal = n. 闺蜜，女性好友 | She's out with her gal pals. = 她和闺蜜出去玩了。
+geek < n. 极客，技术宅，（某领域的）发烧友 | He's a real computer geek. = 他是个十足的电脑迷。
+geez < int. 哎呀，天哪 | Geez, take it easy. = 天哪，别激动。
+gig + n. 零工，临时的活儿；（小型）演出 | She has a gig at the bar tonight. = 她今晚在酒吧有演出。
+gimme = 给我（= give me） | Gimme a minute. = 给我一分钟。
+ginormous = adj. 巨大无比的 | That burger is ginormous. = 那个汉堡巨大无比。
+glam < adj. 华丽迷人的；v. 盛装打扮 | You look so glam! = 你好美艳！
+go nuts = 发疯，兴奋到失控 | The fans went nuts. = 粉丝们都疯了。
+gonna = 将要，打算（= going to） | I'm gonna be late. = 我要迟到了。
+good vibes = 好氛围，正能量 | Good vibes only. = 只留好心情。
+goofball < n. 活宝，傻里傻气的人 | My dad is a goofball. = 我爸是个活宝。
+goofy = adj. 傻乎乎的，滑稽的 | He made a goofy face. = 他做了个滑稽的鬼脸。
+gosh = int. 天哪，哎呀 | Oh my gosh, it's beautiful! = 天哪，太美了！
+gotcha = 明白，懂了；逮到你了（= got you） | "Meet at six." "Gotcha." = “六点见。”“明白。”
+gotta = 必须，得（= have got to） | I gotta go. = 我得走了。
+grand + n. 一千美元，一千英镑 | The car cost him ten grand. = 那辆车花了他一万块。
+green + adj. 没经验的，嫩的 | He's still a bit green. = 他还嫩了点。
+grill + v. 盘问，追问 | My parents grilled me about my grades. = 爸妈追着我问成绩。
+gross + adj. 恶心的 | Eww, that's gross! = 咦，好恶心！
+grown-up < n. 大人，成年人；adj. 成熟的 | Ask a grown-up for help. = 找大人帮忙。
+grub + n. 吃的，食物 | Let's grab some grub. = 咱们去弄点吃的。
+grumpy = adj. 脾气坏的，闷闷不乐的 | He's always grumpy in the morning. = 他早上总是很暴躁。
+gut + n. 直觉（go with your gut 凭直觉） | Trust your gut. = 相信你的直觉。
+guy + n. 家伙，小伙子；（复数）各位，你们 | Hey guys, let's get started. = 各位，我们开始吧。
+gym rat = n. 健身狂，天天泡健身房的人 | He's become a real gym rat. = 他成了个健身狂。
+hack + n. 妙招，小窍门 | Here's a great travel hack. = 教你一个旅行小妙招。
+hafta = 必须，得（= have to） | I hafta work tomorrow. = 我明天得上班。
+half-assed = 敷衍的，半吊子的（粗俗） | That was a half-assed apology. = 那道歉太敷衍了。
+handle + n. 账号名，网名 | What's your Instagram handle? = 你的 Instagram 账号是什么？
+hangry = adj. 饿到发火的 | Feed me, I'm getting hangry. = 快给我吃的，我饿得要发火了。
+hard pass = 坚决不要，免谈 | Karaoke? Hard pass. = 唱卡拉OK？免谈。
+heartthrob = n. 万人迷，男神 | He was a teen heartthrob. = 他当年是少女们的男神。
+heck = int. 见鬼，该死（hell 的委婉说法） | What the heck is that? = 那到底是什么玩意儿？
+hipster = n. 文艺潮人 | The café was full of hipsters. = 咖啡馆里全是文艺青年。
+hit + n. 大热之作，爆款 | The song was a huge hit. = 这首歌大火。
+hit me up = 联系我，找我 | Hit me up when you're in town. = 你来了就找我。
+hit the books = 用功学习 | I have to hit the books tonight. = 我今晚得用功了。
+hit the gym = 去健身 | I hit the gym after work. = 我下班后去健身。
+hit the jackpot = 中大奖，走大运 | We hit the jackpot with this house. = 我们买到这房子真是走大运了。
+hit the road = 出发，上路 | It's time to hit the road. = 该上路了。
+hiya = int. 嗨，你好 | Hiya, how are you? = 嗨，你好吗？
+homebody = n. 宅家的人，恋家的人 | I'm a bit of a homebody. = 我有点宅。
+hon = n. 亲爱的（= honey） | Are you OK, hon? = 亲爱的，你没事吧？
+honey + n. 亲爱的，宝贝 | Honey, I'm home! = 亲爱的，我回来了！
+hook + v. 给（某人）弄到、牵线（hook sb up） | I can hook you up with a job. = 我可以帮你介绍份工作。
+hookup < n. 一夜情，露水情缘；（设备的）连接 | It was just a hookup. = 那只是一夜情。
+hooray < int. 好哇，万岁 | Hooray, we won! = 好哇，我们赢了！
+hot + adj. 性感的，火辣的，长得好看的 | Her new boyfriend is hot. = 她的新男友很帅。
+huh = int. 啊，什么；哼；是吧 | Huh? What did you say? = 啊？你说什么？
+hunk + n. 肌肉型男，猛男 | The lifeguard is a real hunk. = 那个救生员真是个型男。
+hype + n. 炒作，热捧；v. 炒热，吹捧 | The show lived up to the hype. = 这部剧没有辜负大家的热捧。
+icky = adj. 恶心的，黏糊糊的 | My hands feel icky. = 我的手黏糊糊的。
+iffy = adj. 不确定的，有点悬的，不太靠谱的 | The weather looks iffy. = 天气看着有点悬。
+jam + n. 最爱的歌；困境；v. 即兴演奏 | Turn it up, this is my jam! = 调大声点，这是我最爱的歌！
+jerk + n. 混蛋，讨厌鬼 | Stop being such a jerk. = 别那么混蛋。
+joint + n. 小馆子，去处；大麻烟卷 | I know a great burger joint. = 我知道一家很棒的汉堡店。
+juicy + adj. （八卦）劲爆的 | Give me all the juicy details. = 劲爆的细节全都告诉我。
+junkie + n. 有瘾的人，狂热爱好者 | I'm a total coffee junkie. = 我嗜咖啡如命。
+kid + v. 开玩笑 | I'm just kidding. = 我开玩笑的。
+kiddo = n. 小家伙，孩子 | How was school, kiddo? = 小家伙，今天上学怎么样？
+killjoy = n. 扫兴的人 | Don't be a killjoy. = 别扫兴。
+kinda = adv. 有点儿，算是（= kind of） | I'm kinda hungry. = 我有点饿。
+klutz = n. 笨手笨脚的人 | I'm such a klutz. = 我真是笨手笨脚。
+lame + adj. 差劲的，没意思的；（借口）站不住脚的 | That's a lame excuse. = 这借口也太烂了。
+legit + adj. 靠谱的，正经的，真的；adv. 真的 | Is this website legit? = 这个网站靠谱吗？
+lemme = 让我（= let me） | Lemme see. = 让我看看。
+lemon + n. 次品，问题车 | The car I bought was a lemon. = 我买的那辆车是个次品。
+like + adv. （口头语）就是，那个；像是说 | It was, like, really weird. = 那个，就是，真的很怪。
+loaded + adj. 超有钱的；喝醉的 | His family is loaded. = 他家超有钱。
+loser + n. 窝囊废，没出息的人 | Don't call yourself a loser. = 别说自己是窝囊废。
+lost + adj. 一头雾水的 | Sorry, you lost me. = 抱歉，我没听懂。
+mate + n. （英、澳）老兄，伙计，朋友 | Thanks, mate! = 谢了，伙计！
+mean + adj. 刻薄的，欺负人的；（美）出色的 | Don't be mean to your sister. = 别欺负你妹妹。
+mess + n. 一团糟的人；烂摊子 | My life is a mess right now. = 我现在的生活一团糟。
+messy + adj. （人际关系）混乱的，狗血的 | Their breakup got messy. = 他们分手闹得很难看。
+mooch < v. 蹭（吃喝），占便宜 | He's always mooching off his friends. = 他老是蹭朋友的。
+munchies = n. 嘴馋，想吃零食；零食 | I've got the munchies. = 我嘴馋了。
+nah = int. 不，不用了（= no） | "Want some?" "Nah, I'm good." = “来点儿？”“不用，谢谢。”
+nail + v. 完美搞定，做得漂亮 | You nailed it! = 你做得太漂亮了！
+neat + adj. （美）很棒的，不错的 | That's a neat idea. = 这主意不错。
+nerd < n. 书呆子；技术宅，（某领域的）发烧友 | I'm a total history nerd. = 我是个历史迷。
+newbie = n. 新手，菜鸟 | I'm a newbie at yoga. = 我是瑜伽新手。
+nope = int. 不，没有（= no） | "Any questions?" "Nope." = “有问题吗？”“没有。”
+nuke + v. 用微波炉加热 | Just nuke it for two minutes. = 放微波炉里转两分钟就行。
+nuts + adj. 发疯的，离谱的；着迷的（nuts about） | Are you nuts? = 你疯了吗？
+off + adj. 不对劲的；（食物）变质的 | Something feels off. = 感觉哪里不对劲。
+offbeat < adj. 另类的，不落俗套的 | I like his offbeat humor. = 我喜欢他那种另类的幽默。
+okey-dokey = int. 好的，行 | Okey-dokey, let's go. = 好嘞，走吧。
+old-timer = n. 老前辈，老资格 | Ask one of the old-timers. = 去问问老前辈。
+oops = int. 哎呀（不小心弄错时） | Oops, wrong number. = 哎呀，打错了。
+oopsie = n. 小失误；int. 哎呀 | I made a little oopsie. = 我犯了个小错。
+ouch < int. 哎哟，好痛 | Ouch, that hurts! = 哎哟，好疼！
+outta = 从……出去，离开（= out of） | Let's get outta here. = 咱们离开这儿吧。
+pad + n. 住处，窝 | Welcome to my pad. = 欢迎来我的小窝。
+party animal = 派对狂，夜店咖 | He used to be a party animal. = 他以前是个派对狂。
+party pooper = 扫兴的人 | Don't be a party pooper. = 别扫大家的兴。
+peanuts + n. 一点点钱，微薄的收入 | They pay him peanuts. = 他们就给他那么一点钱。
+phew = int. 呼，好险（松一口气） | Phew, that was close! = 呼，好险！
+phony < adj. 假的，虚伪的；n. 骗子，冒牌货 | His accent sounded phony. = 他的口音听着很假。
+pic < n. 照片，图片 | Send me the pics. = 把照片发给我。
+pick-up line = 搭讪用语，撩人的话 | That's the worst pick-up line ever. = 这是我听过最烂的搭讪。
+picky = adj. 挑剔的，挑食的 | He's a picky eater. = 他很挑食。
+pig + n. 贪吃的人；（贬）警察 | I ate like a pig. = 我吃得像头猪。
+player + n. 花花公子，情场老手 | Be careful, he's a player. = 小心点，他是个海王。
+plug + n. 有门路的人，供货人；v. 打广告，推广 | She used the interview to plug her book. = 她借采访给自己的书打广告。
+pop + v. 突然出现；（顺便）去一下（pop in）；n. （美）汽水 | I'll pop in later. = 我待会儿过来一下。
+poser < n. 装模作样的人，装酷的人 | He's just a poser. = 他就是在装。
+pricey = adj. 贵的，价钱高的 | It's nice but a bit pricey. = 挺好的，就是有点贵。
+pro + n. 高手，行家 | You cook like a pro. = 你做饭像个大厨。
+psst = int. （悄悄引人注意）喂，嘿 | Psst, over here! = 喂，这边！
+psyched = adj. 兴奋的，激动的 | I'm psyched about the trip. = 一想到这次旅行我就激动。
+puke < v. 呕吐，吐；n. 呕吐物 | I feel like I'm going to puke. = 我觉得要吐了。
+pull a fast one = 耍花招，糊弄 | He tried to pull a fast one on me. = 他想糊弄我。
+pumped < adj. 兴奋的，干劲十足的 | I'm so pumped for tonight. = 我对今晚超期待。
+push + v. 勉强，逼迫；快到（某年纪） | Don't push it. = 别得寸进尺。
+pushover = n. 好说话的人，软柿子 | She's no pushover. = 她可不是好欺负的。
+rebound + n. 失恋后的过渡恋情 | He's just a rebound. = 他只是个过渡对象。
+retail therapy = 购物疗法，靠买东西解压 | I need some retail therapy. = 我得去买点东西治愈一下。
+rip sb off = 坑人，宰客 | The taxi driver ripped us off. = 出租车司机宰了我们一笔。
+roast + v. 毒舌吐槽，损（人） | They roasted him on his birthday. = 他生日那天大家狠狠损了他一顿。
+rock + v. 很棒，很厉害；驾驭（某种打扮） | You rock! = 你真棒！
+rom-com = n. 浪漫喜剧，爱情喜剧 | Let's watch a rom-com. = 咱们看部爱情喜剧吧。
+rough + adj. 难熬的，倒霉的 | I've had a rough day. = 我今天过得很糟。
+sack + v. 解雇，炒鱿鱼；n. 床（hit the sack） | He got sacked last week. = 他上周被炒了。
+scaredy-cat = n. 胆小鬼 | Come on, scaredy-cat! = 来呀，胆小鬼！
+schmooze < v. 套近乎，攀谈拉关系 | He schmoozed with the investors. = 他跟投资人套近乎。
+scoop + n. 内幕，最新八卦 | So what's the scoop? = 有什么内幕？
+score + v. 弄到手，搞到 | I scored two tickets! = 我搞到两张票！
+seriously + adv. （表示惊讶、不满）真的假的，认真的吗 | Seriously? Again? = 真的假的？又来？
+shady + adj. 可疑的，不正经的 | That deal sounds shady. = 那笔买卖听着有猫腻。
+shape + n. 身体状态，体形 | I'm out of shape. = 我身体素质下降了。
+sharp + adj. （穿着）帅气的，讲究的 | You look sharp in that suit. = 你穿那套西装真精神。
+shh = int. 嘘，别出声 | Shh, the baby is sleeping. = 嘘，宝宝在睡觉。
+shoot the breeze = 闲聊，侃大山 | We sat around shooting the breeze. = 我们坐着侃大山。
+shopaholic = n. 购物狂 | My sister is a shopaholic. = 我姐是个购物狂。
+shot + n. 一小杯烈酒；打针；adj. 累垮的，坏掉的 | My nerves are shot. = 我的神经都要崩了。
+shoulda = 本来应该（= should have） | I shoulda known. = 我早该知道。
+shrink + n. 心理医生，精神科医生 | He sees a shrink every week. = 他每周都去看心理医生。
+side hustle = 副业 | Her side hustle is baking cakes. = 她的副业是做蛋糕。
+sis = n. 姐妹，妹妹，姐姐 | Love you, sis! = 爱你，姐妹！
+sketchy + adj. 可疑的，不靠谱的，不太安全的 | This neighborhood looks sketchy. = 这一带看着不太安全。
+slacker < n. 懒鬼，混日子的人 | He's smart but a slacker. = 他很聪明，就是爱混日子。
+slam + v. 猛烈抨击 | Fans slammed the new ending. = 粉丝痛批新结局。
+sleeper + n. 黑马，冷门佳作 | The film was a sleeper hit. = 那部片子是匹黑马。
+slick + adj. 圆滑的，花言巧语的；很有一套的 | He's a slick talker. = 他很会花言巧语。
+slowpoke = n. 慢性子，磨磨蹭蹭的人 | Hurry up, slowpoke! = 快点，磨蹭鬼！
+smarty-pants = n. 自作聪明的人 | OK, smarty-pants, you try it. = 好吧，聪明人，你来试试。
+smooth + adj. 圆滑的，很会撩的 | Wow, smooth move. = 哇，真会撩。
+snap + v. 突然崩溃，情绪失控；n. 轻而易举的事 | He just snapped. = 他突然就绷不住了。
+snooze < v. 打盹，小睡；（闹钟）稍后提醒 | I hit the snooze button twice. = 我按了两次“稍后提醒”。
+social butterfly = 社交达人，交际花 | She's a real social butterfly. = 她真是个社交达人。
+solid + adj. 靠谱的，很不错的；n. 帮忙，人情 | Can you do me a solid? = 能帮我个忙吗？
+sorta = adv. 有点儿，算是（= sort of） | I sorta like it. = 我有点喜欢。
+spam + v. 刷屏，狂发；n. 垃圾信息 | Stop spamming the group chat. = 别在群里刷屏了。
+spill + v. 爆料，说出秘密 | Come on, spill! = 快说快说！
+split + v. 走人，离开 | It's getting late, let's split. = 不早了，咱们走吧。
+splurge < v. 挥霍一把，奢侈一回 | I splurged on a new phone. = 我奢侈了一把，买了新手机。
+spooky = adj. 阴森可怕的，瘆人的 | This house is spooky. = 这房子阴森森的。
+spot + n. 地方，店；v. 借给，垫付 | Can you spot me ten bucks? = 能先借我十块钱吗？
+steal + n. 超值的便宜货 | At that price, it's a steal. = 这个价钱简直是白捡。
+stoked < adj. 超级兴奋的，激动的 | I'm stoked to see you. = 见到你我超开心。
+straight + adj. 异性恋的；坦率的 | Just be straight with me. = 跟我实话实说吧。
+street smarts = 社会经验，生存智慧 | He has street smarts. = 他社会经验很丰富。
+stuff + n. 东西，玩意儿；那些事 | I've got a lot of stuff to do. = 我有一堆事要做。
+stuffed + adj. 吃撑了的 | No more, thanks. I'm stuffed. = 不要了，谢谢，我吃撑了。
+suck + v. 很烂，糟透了 | This movie sucks. = 这电影烂透了。
+sucker + n. 容易上当的人，冤大头；毫无抵抗力的人 | I'm a sucker for chocolate. = 我对巧克力毫无抵抗力。
+suck-up = n. 马屁精 | He's such a suck-up. = 他真是个马屁精。
+sugar daddy = 包养年轻人的有钱男人，干爹 | Everyone thinks he's her sugar daddy. = 大家都以为他是包养她的人。
+sup < int. 最近怎么样，咋了（= what's up） | Sup, man? = 老兄，咋样？
+super + adv. 超级，非常 | I'm super excited. = 我超级兴奋。
+swamped + adj. 忙得不可开交的 | I'm swamped with work this week. = 这周我忙得不可开交。
+sweat + v. 担心，紧张（Don't sweat it. 别担心） | Don't sweat the small stuff. = 别为小事操心。
+sweet + int. 太好了，真棒 | "I got us a table." "Sweet!" = “我订到位子了。”“太棒了！”
+sweetheart < n. 亲爱的，宝贝；心肠好的人 | Thanks, you're a sweetheart. = 谢谢，你人真好。
+sweetie = n. 亲爱的，宝贝 | Good night, sweetie. = 晚安，宝贝。
+swipe + v. 顺走，偷；滑动屏幕 | Someone swiped my umbrella. = 有人顺走了我的伞。
+ta-da = int. （展示成果时）当当，看 | Ta-da! What do you think? = 当当！怎么样？
+talk smack = 说人坏话，放狠话 | They were talking smack before the game. = 他们赛前互放狠话。
+talk trash = 说人坏话，放狠话 | He talks trash about everyone. = 他谁的坏话都说。
+tank + v. 暴跌，惨败 | The stock tanked overnight. = 那只股票一夜之间暴跌。
+tattletale < n. 爱打小报告的人（儿语） | Don't be a tattletale. = 别打小报告。
+tearjerker = n. 催泪片，催泪的故事 | That movie is a real tearjerker. = 那部电影太催泪了。
+tease + v. 逗弄，挑逗；n. 爱撩人的人 | Stop teasing him about it. = 别再拿这事逗他了。
+techie = n. 技术控，搞技术的人 | Ask the techies upstairs. = 去问楼上搞技术的。
+thingy = n. 那玩意儿，那个东西 | Pass me that thingy. = 把那玩意儿递给我。
+third wheel = 电灯泡 | I don't want to be a third wheel. = 我不想当电灯泡。
+throwback < n. 怀旧，回忆杀 | This song is such a throwback. = 这首歌真是回忆杀。
+tipsy = adj. 微醉的，有点醉的 | I got tipsy after one beer. = 我喝了一瓶啤酒就有点醉。
+to die for = 好得要命，棒极了 | The cheesecake is to die for. = 这芝士蛋糕好吃得要命。
+toast + n. 完蛋的人，死定了的人 | If Mom finds out, you're toast. = 要是妈妈发现了，你就死定了。
+tough + adj. 倒霉的，没办法的（tough luck） | Tough luck! = 真不走运！
+toxic + adj. （人、关系）消耗人的，令人窒息的 | She finally left that toxic relationship. = 她终于离开了那段有毒的关系。
+trash + adj. 烂透了的；v. 贬低，喷 | The service there is trash. = 那儿的服务烂透了。
+trash talk = 垃圾话，（赛前）放狠话 | Trash talk is part of the game. = 放狠话也是比赛的一部分。
+treat + n. 请客；犒劳，享受 | Dinner is my treat. = 晚饭我请客。
+tryna = 想要，试图（= trying to） | I'm tryna sleep. = 我想睡觉呢。
+tummy = n. 肚子，肚肚（儿语） | My tummy hurts. = 我肚子疼。
+turf + n. 地盘 | Stay off my turf. = 别来我的地盘。
+ugh = int. 唉，讨厌，恶心 | Ugh, Monday again. = 唉，又是周一。
+uh-huh = int. 嗯，对 | "Is that yours?" "Uh-huh." = “那是你的吗？”“嗯。”
+uh-oh = int. 糟了，不妙 | Uh-oh, we're in trouble. = 糟了，我们有麻烦了。
+veg out = 彻底放空，瘫着什么都不干 | I just want to veg out tonight. = 我今晚只想瘫着。
+veggie = n. 蔬菜；素食者；adj. 素的 | Eat your veggies. = 把蔬菜吃了。
+wanna = 想要，要不要（= want to） | Wanna grab lunch? = 要不要一起吃午饭？
+wannabe = n. 一心想成为……的人，山寨货 | He's just a wannabe rapper. = 他就是个想当说唱歌手的人。
+wear the pants = 当家做主，说了算 | She wears the pants in that house. = 他们家她说了算。
+weed + n. 大麻 | Weed is illegal in many countries. = 大麻在许多国家是违法的。
+weird + adj. 怪怪的，奇怪的 | Don't make it weird. = 别搞得怪怪的。
+weirdo = n. 怪人，怪胎 | Ignore him, he's a weirdo. = 别理他，他是个怪人。
+wet blanket = 扫兴的人 | Don't be a wet blanket. = 别扫兴。
+whatchamacallit = n. 那个叫什么来着的东西 | Hand me the whatchamacallit. = 把那个叫什么来着的递给我。
+whatever + int. 随便，无所谓，爱咋咋地 | "I'm right." "Whatever." = “我是对的。”“随便你吧。”
+wheels + n. 车，座驾 | Nice wheels! = 车不错啊！
+whoa = int. 哇；等一下，慢着 | Whoa, slow down! = 哇，慢点！
+whoops = int. 哎呀（出小错时） | Whoops, I dropped it. = 哎呀，掉了。
+wicked + adj. 超棒的；adv. 超级，非常 | That was a wicked goal! = 那球进得太漂亮了！
+wimp < n. 懦夫，软骨头 | Don't be a wimp. = 别那么怂。
+wing + v. 临场发挥，即兴应付（wing it） | I didn't prepare, so I'll just wing it. = 我没准备，就临场发挥吧。
+wired + adj. 亢奋的，精神过头的 | I had too much coffee and I'm wired. = 我咖啡喝多了，亢奋得很。
+wishy-washy = adj. 优柔寡断的，态度含糊的 | Don't be so wishy-washy. = 别这么优柔寡断。
+workaholic = n. 工作狂 | My dad is a workaholic. = 我爸是个工作狂。
+woulda = 本来会（= would have） | I woulda helped you. = 我本来会帮你的。
+wrap + n. 收工，杀青（That's a wrap.） | That's a wrap, everyone! = 各位，收工！
+wreck + n. 身心俱疲的人，崩溃的人 | I was a wreck after the breakup. = 分手后我整个人都垮了。
+y'all = pron. 你们大家，各位（美国南方） | How are y'all doing? = 大家都好吗？
+yay = int. 耶，好哇 | Yay, it's Friday! = 耶，周五了！
+yep = int. 对，是的（= yes） | "Ready?" "Yep." = “好了吗？”“好了。”
+yikes = int. （表示惊讶、尴尬）哎呀，天哪 | Yikes, that's expensive! = 天哪，好贵！
+yo = int. 喂，嘿，哟 | Yo, what's up? = 哟，咋样？
+you do you = 做你自己就好，你随意 | It's not my style, but you do you. = 我不喜欢这种，不过你随意。
+yuck = int. 呸，真恶心 | Yuck, this milk is sour. = 呸，这牛奶酸了。
+yum = int. 真香，好吃 | Yum, that smells good. = 真香。
+yummy = adj. 好吃的，美味的 | These dumplings are yummy. = 这饺子真好吃。
+yup = int. 对，是的（= yes） | Yup, that's me. = 对，就是我。
+zone out = 走神，发呆 | I zoned out during the meeting. = 开会时我走神了。
+
+[英]
+arvo = n. （澳）下午 | See you this arvo. = 今天下午见。
+banter < n. 互相打趣，斗嘴；v. 开玩笑 | It was just friendly banter. = 只是朋友间打趣。
+barmy < adj. 疯疯癫癫的 | You must be barmy! = 你一定是疯了！
+bloke = n. 家伙，男人 | He's a nice bloke. = 他人不错。
+bloody + adv. 非常，该死的（粗俗） | It's bloody freezing! = 冷死了！
+bollocks = n. 胡说八道（粗俗） | That's a load of bollocks. = 纯属胡说八道。
+bonkers = adj. 疯了的，离谱的 | The whole idea is bonkers. = 这主意简直疯了。
+brekkie = n. 早餐 | What's for brekkie? = 早餐吃什么？
+brill < adj. 太棒了，极好的（= brilliant） | That's brill, thanks! = 太棒了，谢谢！
+brilliant + adj. 太棒了，好极了 | "I passed!" "Brilliant!" = “我通过了！”“太棒了！”
+brolly = n. 雨伞 | Take a brolly with you. = 带把伞。
+cheeky = adj. 厚脸皮的，调皮的 | Don't be cheeky! = 别没大没小的！
+cheerio + int. 再见 | Cheerio, see you tomorrow! = 再见，明天见！
+chinwag = n. 闲聊，唠嗑 | We had a good chinwag. = 我们聊得很痛快。
+chuffed = adj. 高兴得意的 | I'm chuffed with my results. = 我对成绩很满意。
+crikey = int. 哎呀，天哪 | Crikey, look at the time! = 天哪，都几点了！
+cuppa = n. 一杯茶 | Fancy a cuppa? = 来杯茶吗？
+dodgy = adj. 可疑的，不靠谱的，有风险的 | He sold me a dodgy phone. = 他卖给我一部有问题的手机。
+faff = v. 瞎忙，磨磨蹭蹭；n. 麻烦事 | Stop faffing about! = 别磨蹭了！
+fiver = n. 五英镑（钞票） | Lend me a fiver. = 借我五英镑。
+G'day = int. （澳）你好 | G'day, mate! = 你好啊，伙计！
+gutted + adj. 极度失望的，难过的 | I was gutted when we lost. = 我们输了，我难过死了。
+innit = 不是吗，对吧（= isn't it） | It's cold, innit? = 挺冷的，对吧？
+kip < v. 睡觉；n. 小睡 | I need a kip. = 我得睡一会儿。
+knackered = adj. 累垮的，筋疲力尽的 | I'm absolutely knackered. = 我累垮了。
+lad + n. 小伙子，哥们儿 | He's out with the lads. = 他和哥们儿出去了。
+loo < n. 厕所，洗手间 | Where's the loo? = 洗手间在哪儿？
+lorry = n. 卡车，货车 | He drives a lorry. = 他开货车。
+mozzie = n. 蚊子 | The mozzies are terrible here. = 这儿的蚊子太可怕了。
+muppet + n. 笨蛋，傻瓜 | You muppet! = 你这个笨蛋！
+naff < adj. 土气的，俗气的 | What a naff tie! = 这领带真土！
+natter < v. 闲聊，唠嗑；n. 闲聊 | They nattered for hours. = 她们唠了好几个小时。
+nick + v. 偷；逮捕；n. 监狱 | Someone nicked my phone. = 有人偷了我的手机。
+peckish = adj. 有点饿的 | I'm feeling a bit peckish. = 我有点饿了。
+pinch + v. 顺手牵羊，偷 | Who pinched my pen? = 谁拿了我的笔？
+posh = adj. 高档的，豪华的；上流社会的 | She has a posh accent. = 她说话带着上流社会的口音。
+prat < n. 蠢货，傻瓜 | Don't be such a prat. = 别犯傻。
+quid + n. 英镑 | It cost me fifty quid. = 花了我五十英镑。
+rubbish + n. 胡说八道；adj. 很差劲的 | I'm rubbish at maths. = 我数学很差。
+skint = adj. 没钱的，身无分文的 | I'm skint till Friday. = 周五前我都没钱。
+skive < v. 逃课，翘班 | He's skiving again. = 他又逃课了。
+smashing + adj. 极好的，棒极了的 | We had a smashing time. = 我们玩得开心极了。
+snog < v. 亲热，热吻 | They were snogging on the bus. = 他们在公交车上亲热。
+sorted + adj. 搞定了的，安排好的 | It's all sorted. = 全搞定了。
+swot < n. 书呆子；v. 死读书 | He's a bit of a swot. = 他有点书呆子气。
+ta + int. 谢谢 | Ta very much! = 多谢啦！
+telly = n. 电视 | What's on telly tonight? = 今晚电视有什么节目？
+tenner = n. 十英镑（钞票） | I found a tenner. = 我捡到十英镑。
+twit < n. 傻瓜，笨蛋 | You silly twit! = 你这个小傻瓜！
+wonky = adj. 歪的，不稳的，出毛病的 | One leg of the table is wonky. = 桌子有条腿不稳。
+
+[]
+ADHD = abbr. 注意缺陷多动障碍，多动症（attention deficit hyperactivity disorder）
+AF < abbr. （网络）超级，……得要命（as fuck，粗俗） | I'm tired AF. = 我累得要命。
+AFAIK = abbr. （网络）据我所知（as far as I know）
+AFK = abbr. （网络）暂时离开，挂机（away from keyboard） | I'll be AFK for ten minutes. = 我离开十分钟。
+AKA = abbr. 又名，也叫做（also known as） | Shawn Carter, aka Jay-Z = 肖恩·卡特，又名 Jay-Z
+AMA < abbr. （网络）有问必答，随便问（ask me anything） | I'm a pilot, AMA. = 我是飞行员，随便问。
+ASAP = abbr. 尽快（as soon as possible） | Please reply ASAP. = 请尽快回复。
+ASMR = abbr. 自发性知觉经络反应，颅内高潮（听轻柔声音产生的酥麻放松感）
+bare minimum = 最低限度，最起码的 | He does the bare minimum at work. = 他上班能少干就少干。
+BFF = abbr. 永远的好朋友，最好的朋友（best friend forever） | She's my BFF. = 她是我最好的朋友。
+blow up = 爆炸；充气；放大（照片）；发火 / [俚] 爆红；（手机）响个不停 | My video blew up overnight. = 我的视频一夜爆红。
+body count = 死亡人数 / [俚] 性伴侣的数量 | The movie has a high body count. = 这部电影里死了好多人。
+BOGO = abbr. 买一送一（buy one, get one free）
+boss fight = （游戏）首领战，打大魔王 | The boss fight took me an hour. = 这场首领战我打了一个小时。
+BRB < abbr. （网络）马上回来（be right back） | BRB, someone's at the door. = 马上回来，有人敲门。
+BS < abbr. 胡扯，扯淡（bullshit，粗俗）；理学学士（Bachelor of Science） | That's total BS. = 纯属扯淡。
+BTS < abbr. 幕后花絮（behind the scenes）；防弹少年团（韩国男团）
+BTW = abbr. 顺便说一下（by the way） | BTW, are you free tonight? = 对了，你今晚有空吗？
+BYOB = abbr. 请自带酒水（bring your own bottle）
+call out = 大声喊；召唤；当众指出，点名批评；（工人）罢工 | Fans called out the brand. = 粉丝公开批评这个品牌。
+cancel culture = 取消文化，（对名人的）集体抵制 | Cancel culture is a hot topic. = 取消文化是个热门话题。
+CEO = abbr. 首席执行官（chief executive officer）
+cooked = adj. 煮熟的，烹调好的 / [俚] adj. 完蛋了，没救了；累瘫的 | I didn't study at all. I'm cooked. = 我完全没复习，这下完蛋了。
+DINK < abbr. 丁克（双收入、无子女，double income, no kids）
+DIY = abbr. 自己动手做，手工（do it yourself） | I love DIY projects. = 我喜欢自己动手做东西。
+DM < abbr. （网络）私信（direct message） | DM me for details. = 详情私信我。
+DND = abbr. 请勿打扰，免打扰（do not disturb）
+doomscroll = v. 停不下来地刷负面新闻 | I doomscrolled until 3 a.m. = 我刷负面新闻刷到凌晨三点。
+doomscrolling = n. 停不下来地刷负面新闻 | Doomscrolling is bad for your sleep. = 没完没了地刷负面新闻影响睡眠。
+ELI5 = abbr. （网络）说得通俗点，当我五岁那样解释（explain like I'm five）
+EOD < abbr. 下班前，今天之内（end of day） | Send it to me by EOD. = 下班前发给我。
+ETA = abbr. 预计到达时间（estimated time of arrival） | What's your ETA? = 你大概几点到？
+FAQ < abbr. 常见问题（frequently asked questions）
+FOMO = abbr. 错失恐惧，生怕错过什么（fear of missing out） | I only went because of FOMO. = 我去只是因为怕错过。
+FR < abbr. （网络）真的，说真的（for real） | That was crazy fr. = 真的太离谱了。
+FTW < abbr. （网络）最棒，必胜（for the win） | Pizza FTW! = 披萨最棒！
+FWIW = abbr. （网络）仅供参考（for what it's worth）
+FYI = abbr. 供你参考，顺便告诉你（for your information） | FYI, the store closes at six. = 提醒一下，店六点关门。
+G2G < abbr. （网络）得走了（got to go）
+gamer = n. 游戏玩家 | He's a serious gamer. = 他是个资深玩家。
+gaslight + v. 用话术操控，让人怀疑自己（PUA） | Stop trying to gaslight me. = 别想用这种话操控我。
+gaslighting = n. 煤气灯效应，精神操控（PUA） | That's not love, that's gaslighting. = 那不是爱，那是精神操控。
+GG < abbr. （游戏）打得不错；完了，没戏了（good game） | GG, everyone. = 各位，打得不错。
+ghost town = 空城，冷冷清清的地方；废弃的城镇 | The mall is a ghost town now. = 那个商场现在冷冷清清。
+go off = （闹钟、警报）响起；爆炸；发火；离开；（灯）熄灭；（食物）变质 / [俚] （网络）说得太好了，太绝了 | My alarm didn't go off. = 我的闹钟没响。
+GPA = abbr. 平均学分绩点（grade point average）
+green flag = （对方）值得交往的加分点 | Being kind to waiters is a green flag. = 对服务员友善是个加分项。
+GTG = abbr. （网络）得走了（got to go）
+guilty pleasure = 不好意思承认的小爱好 | Reality TV is my guilty pleasure. = 看真人秀是我不好意思说的小爱好。
+hard launch = 正式发布 / [俚] （网络）高调官宣恋情 | She hard launched her boyfriend. = 她高调官宣了男朋友。
+HBD = abbr. （网络）生日快乐（happy birthday）
+hit on = [口] 搭讪，调情 / 忽然想到，碰巧发现 | Some guy hit on me at the bar. = 酒吧里有个男的跟我搭讪。
+HMU < abbr. （网络）联系我，找我（hit me up） | HMU if you're free. = 有空就找我。
+hook up = 连接，接通（设备） / [俚] 勾搭，发生关系；牵线介绍 | They hooked up at a party. = 他们在派对上搞到一起了。
+humblebrag = n. 凡尔赛，假谦虚真炫耀；v. 凡尔赛 | That's such a humblebrag. = 你这也太凡尔赛了。
+ICYMI = abbr. （网络）怕你错过，再发一次（in case you missed it）
+IDC < abbr. （网络）我不在乎（I don't care） | IDC what they think. = 我才不管他们怎么想。
+IDK = abbr. （网络）不知道（I don't know） | IDK, ask her. = 不知道，去问她吧。
+IG < abbr. （网络）Instagram；我猜（I guess）
+IKR = abbr. （网络）可不是嘛，就是说啊（I know, right?） | "He's so cute!" "IKR!" = “他好可爱！”“就是说啊！”
+ILY = abbr. （网络）我爱你（I love you）
+IMHO = abbr. （网络）依我拙见（in my humble opinion）
+IMO < abbr. （网络）我觉得，依我看（in my opinion） | It's overrated IMO. = 我觉得名过其实。
+influencer = n. 网红，博主 | She's a beauty influencer. = 她是美妆博主。
+IRL < abbr. （网络）在现实生活中（in real life） | We've never met IRL. = 我们在现实里没见过面。
+ISO < abbr. （网络）求购，寻找（in search of）；国际标准化组织
+JK < abbr. （网络）开玩笑的（just kidding） | You're fired. JK! = 你被开除了。开玩笑的！
+JOMO = abbr. 错过的快乐，不凑热闹的自在（joy of missing out）
+kick back = [口] 放松休息 / 反弹；给回扣 | Let's kick back and watch a movie. = 咱们放松一下，看部电影。
+KOL = abbr. 意见领袖，大V（key opinion leader）
+KPI = abbr. 关键绩效指标（key performance indicator）
+LDR < abbr. （网络）异地恋（long-distance relationship）
+LGBT = abbr. 性少数群体（女同性恋、男同性恋、双性恋和跨性别者）
+LMAO = abbr. （网络）笑死我了（laughing my ass off） | LMAO that's hilarious. = 笑死我了，太逗了。
+LMK = abbr. （网络）告诉我一声（let me know） | LMK when you get home. = 到家了告诉我一声。
+love bombing = （恋爱初期的）糖衣轰炸 | All those gifts were love bombing. = 那些礼物都是糖衣炮弹。
+low-key = 低调的 / [俚] 有点儿，暗自地 | I'm low-key nervous. = 我其实有点紧张。
+main character = 主角 / [俚] （网络）人生主角，自我中心的人 | You're the main character of your life. = 你是自己人生的主角。
+make out = 看清，辨认出；理解；过得（如何）；开（支票） / [俚] 亲热，热吻 | They were making out in the car. = 他们在车里亲热。
+mansplain = v. （男人对女人）居高临下地说教，爹味说教 | Please don't mansplain my own job to me. = 别来跟我说教我自己的工作。
+MC < abbr. 主持人，司仪；说唱歌手（master of ceremonies）
+meltdown + n. 情绪崩溃，大哭大闹 | He had a meltdown at work. = 他上班时情绪崩溃了。
+meme < n. 梗图，表情包，网络梗；模因 | She sent me a cat meme. = 她给我发了张猫咪表情包。
+MIA < abbr. 失联的，不见人影的；战斗中失踪的（missing in action） | He's been MIA all week. = 他一整周不见人影。
+moody = adj. 情绪化的，阴晴不定的；郁郁寡欢的 | Teenagers can be moody. = 青少年有时喜怒无常。
+MVP = abbr. 最有价值球员（most valuable player）
+NBD = abbr. （网络）没什么大不了的（no big deal）
+NDA < abbr. 保密协议（non-disclosure agreement）
+NGL = abbr. （网络）说实话，不骗你（not gonna lie） | NGL, that was pretty good. = 说实话，挺不错的。
+NP < abbr. （网络）没事，不客气（no problem）
+NSFW = abbr. （网络）不适合上班时看，少儿不宜（not safe for work）
+NVM < abbr. （网络）没事了，算了（never mind） | NVM, I found it. = 没事了，我找到了。
+OG < abbr. 元老，资深前辈，最初的（original gangster） | He's an OG in this game. = 他是这行的元老。
+OMG < abbr. 我的天哪（oh my God） | OMG, I can't believe it! = 天哪，我不敢相信！
+OMW < abbr. （网络）在路上了（on my way） | OMW, five minutes. = 在路上了，五分钟到。
+on the rocks = （酒）加冰的；（关系、生意）岌岌可危的；触礁 | A whiskey on the rocks, please. = 来杯威士忌加冰。
+OOO = abbr. 不在办公室，休假中（out of office）
+OOTD = abbr. （网络）今日穿搭（outfit of the day）
+OP < abbr. （网络）楼主，发帖人（original poster）；（游戏）强得过分的（overpowered）
+OT < abbr. 加班（overtime）
+OTP = abbr. （网络）最爱的CP（one true pairing）；一次性验证码（one-time password）
+out of pocket = 自掏腰包 / [俚] 过分的，离谱的 | That comment was out of pocket. = 那句话太过分了。
+partner in crime = [口] 死党，最佳拍档 / 共犯，同伙 | She's my partner in crime. = 她是我的最佳拍档。
+PDA < abbr. 当众秀恩爱（public display of affection） | No PDA, please! = 拜托别当众秀恩爱！
+PJs = n. 睡衣（pajamas） | I stayed in my PJs all day. = 我一整天都穿着睡衣。
+plot twist = 剧情反转 | Nobody saw that plot twist coming. = 谁也没料到这个反转。
+PM < abbr. （网络）私信（private message）；下午（p.m.）；首相（Prime Minister） | PM me the address. = 把地址私信给我。
+POV = abbr. （网络）第一视角，观点（point of view）
+PR < abbr. 公关，公共关系（public relations）
+PSA < abbr. 公益广告，公告（public service announcement）
+PTO < abbr. 带薪休假（paid time off）；请翻页（please turn over）
+QR code = 二维码（quick response code）
+quiet quitting = 躺平式上班，只干分内的活 | Quiet quitting is common these days. = 现在很多人上班只干分内的活。
+red flag = 危险信号，警示；红旗 / [俚] （对方）值得警惕的缺点 | Lying about his job is a red flag. = 在工作上说谎是个危险信号。
+rent-free = 免租金的 / [俚] （网络）在脑子里挥之不去（live rent-free in one's head） | That song lives rent-free in my head. = 那首歌在我脑子里挥之不去。
+RN < abbr. （网络）现在，此刻（right now）；注册护士（registered nurse） | I'm busy rn. = 我现在很忙。
+ROFL = abbr. （网络）笑到打滚（rolling on the floor laughing）
+R&R = abbr. 休息放松（rest and relaxation）
+RSVP = abbr. 请回复是否出席（法语 répondez s'il vous plaît） | Please RSVP by Friday. = 请在周五前回复是否出席。
+shut up = 闭嘴，住口；关紧 / [俚] （表示惊讶）不会吧，真的假的 | "I got the job!" "Shut up! Really?" = “我拿到那份工作了！”“不会吧！真的？”
+side quest = （游戏）支线任务 / [俚] 临时起意的小冒险 | Getting ice cream was a fun side quest. = 顺路去买冰淇淋是段有趣的小插曲。
+SMH < abbr. （网络）无语，直摇头（shaking my head） | He forgot again, smh. = 他又忘了，真无语。
+so + abbr. （网络）另一半，伴侣（SO = significant other）
+social battery = 社交电量，社交精力 | My social battery is dead. = 我的社交电量耗尽了。
+soft launch = 试运营，试发布 / [俚] （网络）含蓄地晒恋情 | A photo of his hand? That's a soft launch. = 只晒他的手？这是低调官宣。
+staycation = n. 宅家度假，本地游 | We're having a staycation this year. = 我们今年就在本地度假。
+suck up = 吸收，吸走 / [口] 拍马屁，巴结（suck up to sb） | Stop sucking up to the teacher. = 别老拍老师马屁。
+SUV = abbr. 运动型多用途汽车，越野车（sport utility vehicle）
+TBA < abbr. 待公布（to be announced）
+TBC = abbr. 待确认（to be confirmed）；未完待续（to be continued）
+TBD = abbr. 待定（to be determined）
+TBH = abbr. （网络）说实话，老实说（to be honest） | TBH, I didn't like it. = 说实话，我不喜欢。
+TBT = abbr. （网络）怀旧星期四，发老照片（throwback Thursday）
+TFW = abbr. （网络）当你……的那种感觉（that feeling when）
+TGIF = abbr. 谢天谢地，终于周五了（thank God it's Friday）
+THX < abbr. （网络）谢谢（thanks）
+tick off = 打钩，勾掉；（英）责骂 / [口] 惹恼，激怒 | His attitude ticks me off. = 他的态度让我恼火。
+TIL < abbr. （网络）今天才知道（today I learned） | TIL octopuses have three hearts. = 今天才知道章鱼有三颗心脏。
+TL;DR = abbr. （网络）太长不看，一句话总结（too long; didn't read）
+TLDR = abbr. （网络）太长不看，一句话总结（too long; didn't read）
+TMI < abbr. 说太多了，我不想知道这么细（too much information） | Whoa, TMI! = 打住，这就不用告诉我了！
+trust issues = 信任障碍，很难相信别人 | I have trust issues. = 我很难相信别人。
+TTYL = abbr. （网络）回头聊（talk to you later） | Gotta go, TTYL! = 得走了，回头聊！
+TY < abbr. （网络）谢谢（thank you）
+TYSM = abbr. （网络）非常感谢（thank you so much）
+UFO = abbr. 不明飞行物，飞碟（unidentified flying object）
+unfollow = v. （网络）取关 | I unfollowed him ages ago. = 我早就取关他了。
+unfriend = v. （网络）删好友 | She unfriended me. = 她把我删了。
+VIP < abbr. 贵宾，重要人物（very important person）
+virtue signaling = 道德作秀 | That post is just virtue signaling. = 那个帖子不过是道德作秀。
+VPN = abbr. 虚拟专用网络（virtual private network）
+WBU = abbr. （网络）你呢（what about you）
+WFH = abbr. 居家办公（work from home） | I WFH on Fridays. = 我周五居家办公。
+WIP < abbr. 未完成的作品，正在做的（work in progress）
+WTF < abbr. 搞什么鬼，什么鬼（what the fuck，粗俗）
+WTH = abbr. 什么鬼，搞什么（what the hell）
+WYD = abbr. （网络）你在干吗（what are you doing）
+WYSIWYG = abbr. 所见即所得（what you see is what you get）
+XOXO = abbr. （网络）亲亲抱抱（hugs and kisses）
+YMMV = abbr. （网络）因人而异，仅供参考（your mileage may vary）
+YOLO = abbr. 人生只有一次，及时行乐（you only live once） | Let's do it. YOLO! = 干吧，人生只有一次！
+YTD = abbr. 年初至今（year to date）
+YW < abbr. （网络）不客气（you're welcome）

@@ -1,0 +1,741 @@
+# Meanings of the words that come first in the exam lists. ECDICT gives the
+# senses of a common word in no useful order (issue: 发行, 问题, ...), so these
+# begin with the one that is met most. " / " begins the next part of speech.
+issue n. 问题，议题；（报刊的）期，号 / v. 发布，发行；颁发
+actually adv. 实际上，事实上；竟然
+economic adj. 经济的，经济上的；有利可图的
+involve v. 涉及，包含；使参与，使卷入
+program n. 节目；程序；计划，项目；课程 / v. 编写程序
+site n. 地点，场所；网站；遗址 / v. 使坐落于
+source n. 来源，出处；根源；水源
+management n. 管理，经营；管理层
+military adj. 军事的，军队的 / n. 军队，军方
+claim v. 声称，断言；索取；认领 / n. 声称，主张；索赔；权利
+current adj. 当前的，现在的；流通的 / n. 水流，气流；电流；趋势
+financial adj. 金融的，财务的
+image n. 形象，印象；图像，影像；意象
+series n. 系列，连续；（电视）连续剧
+election n. 选举
+establish v. 建立，创立；确立；证实
+economy n. 经济；经济体；节约
+individual adj. 个人的，单独的；独特的 / n. 个人，个体
+detail n. 细节，详情 / v. 详细说明
+region n. 地区，区域；（身体）部位
+response n. 反应，回应；回答，答复
+property n. 财产；房地产；特性，性质
+resource n. 资源；物力，财力；办法
+significant adj. 重要的，意义重大的；显著的
+fund n. 基金，专款；资金 / v. 资助，拨款给
+council n. 委员会，理事会；市议会，地方议会
+concerned adj. 担心的，忧虑的；有关的；关注的
+maintain v. 维持，保持；维修，保养；坚称
+career n. 职业，事业；生涯
+guy n. 家伙，小伙子
+feature n. 特征，特色；专题报道；五官之一 / v. 以……为特色；由……主演
+reveal v. 揭示，透露；露出，显露
+strategy n. 策略；战略
+environmental adj. 环境的，有关环境保护的
+item n. 项目，条目；一件（物品）；（新闻）一条
+realize v. 意识到，认识到；实现
+element n. 要素，成分；元素；少量
+generally adv. 通常，一般地；普遍地；大体上
+professional adj. 专业的，职业的 / n. 专业人士，职业选手
+original adj. 最初的，原来的；独创的；原作的 / n. 原件，原作
+employee n. 雇员，员工
+previous adj. 以前的，先前的；（时间上）稍前的
+congress n. 代表大会；（美国）国会
+impact n. 影响；冲击，撞击 / v. 对……产生影响
+involved adj. 参与的，卷入的；复杂难懂的
+recognize v. 认出，识别；承认，认可
+ensure v. 确保，保证
+positive adj. 积极的，乐观的；肯定的；阳性的；正的
+survey n. 调查；勘测；概述 / v. 调查；勘测；审视
+united adj. 联合的，统一的；团结一致的
+writer n. 作家，作者
+solution n. 解决办法，答案；溶液
+scale n. 规模，范围；等级；比例尺；鳞片；天平 / v. 攀登
+stuff n. 东西，物品；材料 / v. 塞满，填充
+cultural adj. 文化的，文化上的
+release v. 释放；发布，发行；排放 / n. 释放；发布，新发行的作品
+responsible adj. 负责的，有责任的；可靠的；是……原因的
+context n. 上下文，语境；背景，环境
+slightly adv. 稍微，略微
+additional adj. 额外的，附加的
+sample n. 样本，样品 / v. 抽样；品尝，尝试
+contact n. 联系，联络；接触；熟人 / v. 联系
+absolutely adv. 绝对地，完全地；（口语）当然
+opposition n. 反对，对抗；对手；反对党
+regional adj. 地区的，区域的
+largely adv. 很大程度上，主要地
+existing adj. 现有的，现存的
+currently adv. 目前，当前
+code n. 密码，代码；准则，法规 / v. 编码，编程
+location n. 位置，地点；（电影）外景拍摄地
+democrat n. 民主主义者；（美国）民主党人
+educational adj. 教育的；有教育意义的
+contrast n. 对比，对照；（明显的）差异 / v. 对比；形成对照
+teaching n. 教学，教学工作；教义，学说
+grant n. 拨款，补助金 / v. 授予，给予；准许；承认
+improvement n. 改进，改善；进步
+limited adj. 有限的；受限制的
+mostly adv. 主要地，大部分；通常
+negative adj. 消极的，负面的；否定的；阴性的；负的 / n. 否定；底片
+democracy n. 民主，民主制度；民主国家
+critic n. 评论家，批评家；批评者
+normally adv. 通常，正常情况下；正常地
+housing n. 住房，住宅；住房供给；外壳
+seriously adv. 严重地；认真地，严肃地
+asset n. 资产，财产；有价值的人或物，优势
+display n. 展示，陈列；显示器 / v. 展示，陈列；显示，表现
+pursue v. 追求，致力于；追赶，追捕；继续从事
+fashion n. 时尚，流行款式；方式，样子 / v. 制作，塑造
+poll n. 民意调查；投票 / v. 对……进行民意调查；获得（选票）
+cabinet n. 橱柜，陈列柜；内阁
+complain v. 抱怨，投诉
+emotional adj. 情感的，情绪的；情绪激动的，感人的
+frame n. 框架；画框，镜框；（人的）体格 / v. 给……装框；制定；陷害
+muscle n. 肌肉；力量
+governor n. 州长；总督；（机构的）主管
+regime n. 政权，政体；管理制度；养生法
+landscape n. 风景，景色；地形；风景画 / v. 美化……的环境
+solve v. 解决；解答
+column n. 专栏；圆柱；（报刊的）栏；纵列
+gap n. 差距；缺口，缝隙；间隔，空白
+marketing n. 营销，市场推广
+negotiation n. 谈判，协商
+center n. 中心，中央；活动中心 / v. 以……为中心，集中
+engineering n. 工程；工程学
+championship n. 锦标赛；冠军称号
+working adj. 工作的，在职的；有效的，可行的 / n. 运转，工作方式
+complaint n. 抱怨，投诉；疾病
+bother v. 打扰；费心，麻烦；使烦恼 / n. 麻烦
+treaty n. 条约，协定
+voter n. 选民，投票人
+rarely adv. 很少，难得
+personality n. 个性，性格；名人
+detailed adj. 详细的
+inner adj. 内部的，里面的；内心的
+jury n. 陪审团；评审团
+definitely adv. 肯定地，当然；明确地
+chip n. 芯片；薯条，薯片；碎片；缺口 / v. 碰出缺口；削下
+neighbor n. 邻居；邻国
+fishing n. 钓鱼；捕鱼，渔业
+elderly adj. 年老的，上了年纪的
+ideal adj. 理想的，完美的 / n. 理想；典范
+mood n. 心情，情绪；气氛；（语法）语气
+occasionally adv. 偶尔，有时
+odd adj. 奇怪的；奇数的；零星的，不成对的
+derive v. 获得，得到；源自，起源于
+spending n. 花费，开支
+originally adv. 起初，原来；独创地
+stir v. 搅拌；激起，打动；（使）微动 / n. 搅拌；轰动，骚动
+advertising n. 广告业；做广告
+spokesman n. 发言人
+drama n. 戏剧，戏；戏剧性事件
+delivery n. 递送，投递；分娩；演讲方式
+initially adv. 最初，起初
+era n. 时代，年代；纪元
+coverage n. 新闻报道；覆盖范围；保险范围
+regularly adv. 定期地；经常；有规律地
+visible adj. 看得见的；明显的
+sum n. 总数，总和；金额；算术 / v. 总结，概括（sum up）
+evaluation n. 评估，评价
+favorite adj. 最喜欢的 / n. 最喜爱的人或事物；热门人选
+wrap v. 包，裹；缠绕 / n. 披肩；包装材料
+mystery n. 谜，神秘的事物；神秘；推理小说
+gender n. 性别；（语法的）性
+designer n. 设计师 / adj. 名师设计的
+infection n. 感染；传染病
+shell n. 壳，贝壳；外壳；炮弹 / v. 剥去……的壳；炮击
+principal adj. 主要的，首要的 / n. 校长；本金；主角
+deficit n. 赤字，亏损；不足额，缺陷
+advanced adj. 先进的；高级的，高等的；晚期的
+stake n. 股份；利害关系；赌注；木桩 / v. 以……打赌，冒……的险
+constitutional adj. 宪法的，符合宪法的；体质的
+lane n. 小路，小巷；车道；航线；跑道
+commander n. 指挥官，司令官
+snap v. （使）突然断裂；厉声说；拍快照；猛咬 / n. 快照；劈啪声
+confront v. 面对，面临；对抗；使当面对质
+ally n. 盟友，同盟国 / v. 结盟，联合
+attorney n. 律师；代理人
+further adv. 进一步；更远地 / adj. 更多的，进一步的；更远的 / v. 促进，推动
+mortgage n. 按揭，抵押贷款 / v. 抵押
+inspector n. 检查员，督察；（英国）巡官
+headquarters n. 总部；司令部
+portrait n. 肖像，画像；描绘；纵向（版式）
+recession n. 经济衰退；后退
+suicide n. 自杀
+sake n. 缘故，理由；利益（for the sake of 为了）
+roughly adv. 大约，大致；粗暴地
+distinct adj. 截然不同的；清楚的，明显的
+assault n. 攻击，袭击；侵犯人身 / v. 袭击，殴打
+standing n. 地位，声望；持续时间 / adj. 站立的；长期有效的，常设的
+conviction n. 定罪；坚定的信念
+bet v. 打赌；敢说，确信 / n. 打赌，赌注
+infant n. 婴儿，幼儿 / adj. 婴幼儿的；初期的
+crown n. 王冠；王权，王位；顶部 / v. 为……加冕
+shrug v. 耸肩 / n. 耸肩
+related adj. 有关的，相关的；有亲属关系的
+rub v. 摩擦，揉搓；涂抹
+sophisticated adj. 复杂精密的；老练的，见多识广的
+tunnel n. 隧道，地道 / v. 挖隧道
+fig n. 无花果
+discourse n. 论述，演讲；交谈；（语言学）语篇
+correspondent n. 记者，通讯员；通信者
+giant n. 巨人；巨头，大公司 / adj. 巨大的
+killer n. 杀手，凶手；致命的事物
+episode n. （电视剧的）一集；一段经历，插曲；（疾病的）发作
+premise n. 前提，假设；（复数）营业场所，房屋
+horror n. 恐惧，震惊；惨状，恐怖
+fixed adj. 固定的，不变的
+provided conj. 只要，假如，倘若
+unity n. 团结，统一；整体性
+hunting n. 打猎；寻找
+prosecution n. 起诉，检举；控方；实施
+assert v. 断言，坚称；维护（权利）
+administrator n. 管理人员，行政人员
+comprise v. 包括，由……组成；构成
+defense n. 防御，保卫；辩护；（体育）防守
+pit n. 坑，深坑；矿井；（果）核 / v. 使与……较量
+convinced adj. 确信的，深信的
+structural adj. 结构的，结构上的
+naked adj. 裸体的；无遮盖的；赤裸裸的
+ideology n. 意识形态，思想体系
+rhythm n. 节奏，韵律；规律
+plaintiff n. 原告
+tenant n. 房客，租户；佃户 / v. 租住
+physically adv. 身体上；实际上，真实地
+proceeding n. （复数）诉讼程序，会议记录；进程，活动
+practitioner n. 从业者，执业者（尤指医生、律师）
+dose n. （药的）一剂，剂量；一份 / v. 给……服药
+inspection n. 检查，检验；视察
+toss v. 抛，扔；（使）摇摆；掷（硬币）决定；辗转反侧 / n. 抛，扔
+clue n. 线索，提示
+render v. 使成为，使变得；提供，给予；翻译；演绎，表现
+diversity n. 多样性；差异
+founder n. 创始人，创办者 / v. （计划）失败；（船）沉没
+sin n. 罪，罪恶 / v. 犯罪，违反教规
+contest n. 比赛，竞赛；争夺 / v. 争夺；对……提出质疑
+clause n. 从句，分句；（法律文件的）条款
+accounting n. 会计，会计学
+echo n. 回声；共鸣，反响 / v. 发出回声；重复，附和
+judicial adj. 司法的，法庭的
+dining n. 进餐，用餐
+allegation n. （无证据的）指控，指称
+oven n. 烤箱，烤炉
+compound n. 化合物，混合物；复合词；有围墙的建筑群 / adj. 复合的 / v. 使恶化，加重
+tactic n. 策略，手法；（复数）战术
+sue v. 控告，起诉；请求
+jail n. 监狱 / v. 监禁，关押
+grin v. 咧嘴笑 / n. 咧嘴笑
+kit n. 成套工具；成套用品；（运动）装备
+plead v. 恳求；（在法庭）申辩，认（罪）；以……为借口
+charter n. 宪章，章程；特许状；包租 / v. 包租（飞机、船等）
+execute v. 执行，实施；处决
+ruling n. 裁决，裁定 / adj. 统治的，执政的；占支配地位的
+doctrine n. 教义，信条；学说，主义
+script n. 剧本，脚本；笔迹；文字，字母表
+nightmare n. 噩梦；可怕的经历
+legitimate adj. 合法的；正当的，合理的
+constraint n. 限制，约束
+guilt n. 内疚，负罪感；有罪
+statute n. 法规，法令；章程
+cluster n. 一群，一簇，一串 / v. 聚集，丛生
+depict v. 描绘，描写，描述
+diplomatic adj. 外交的；有策略的，圆通的
+sheer adj. 纯粹的，十足的；陡峭的；（织物）极薄的 / v. 急转向
+portfolio n. 投资组合；作品集；文件夹，公文包；部长职责
+resume v. 重新开始，继续；恢复 / n. 简历
+monetary adj. 货币的，金融的
+elbow n. 肘，肘部 / v. 用肘推挤
+vendor n. 小贩；供应商，卖主
+log n. 原木；日志，记录 / v. 记录；伐木（log in 登录）
+purely adv. 纯粹地，完全，仅仅
+isolate v. 使隔离，使孤立；分离出
+mortality n. 死亡率；死亡人数；必死性
+rider n. 骑手，乘坐者；附加条款
+confine v. 限制；使局限于；禁闭 / n. （复数）界限，范围
+distinctive adj. 独特的，有特色的
+molecule n. 分子
+bulk n. 大部分，大多数；（大）体积；大批，散装
+imperial adj. 帝国的，皇帝的；英制的
+conceive v. 构想，设想；怀孕
+comply v. 遵守，服从（comply with）
+legacy n. 遗产；遗留问题，后遗症
+jurisdiction n. 管辖权，司法权；管辖范围
+salmon n. 三文鱼，鲑鱼；橙红色
+endorse v. （公开）支持，赞同；（为产品）代言；背书
+merit n. 优点，长处；价值 / v. 值得，应得
+stance n. 立场，态度；站姿
+fraction n. 小部分，一点儿；分数
+subsidy n. 补贴，津贴
+casualty n. 伤亡人员；受害者；（医院）急诊室
+rifle n. 步枪，来复枪 / v. 快速翻找；抢劫
+stiff adj. 僵硬的，硬的；激烈的，严厉的；拘谨的
+hostile adj. 敌对的，有敌意的；不利的，恶劣的
+fulfil v. 履行，实现；满足（要求）；使满足
+audit n. 审计，查账 / v. 审计；旁听（课程）
+cognitive adj. 认知的
+raid n. 突袭，袭击；（警察的）突击搜查 / v. 突袭，搜查；抢劫
+induce v. 引起，导致；诱使，劝说；催（产）
+coup n. 政变；漂亮的成功之举
+dissolve v. （使）溶解；解散；解除（婚姻）
+verdict n. （陪审团的）裁决；判断，意见
+galaxy n. 星系；银河系（the Galaxy）；一群（名人）
+fiscal adj. 财政的，国库的
+convict v. 宣判……有罪 / n. 囚犯
+dividend n. 红利，股息；回报；被除数
+rip v. 撕裂，撕破；扯掉 / n. 裂口
+elementary adj. 基础的，初级的；简单的
+specimen n. 标本，样本；实例
+striking adj. 显著的，惊人的；引人注目的；罢工的
+resignation n. 辞职，辞呈；顺从，听任
+inspiration n. 灵感；鼓舞人心的人或事
+riot n. 暴乱，骚乱 / v. 发生暴乱，闹事
+realm n. 领域，范围；王国
+reckon v. 认为，觉得；估计；计算
+ethical adj. 道德的，伦理的；合乎道德的
+debut n. 首次登台，初次亮相 / v. 首次亮相
+deem v. 认为，视为
+contemplate v. 沉思，仔细考虑；打算；凝视
+buck n. 美元；雄鹿，公兔 / v. 抵制，反抗；（马）弓背跃起
+concession n. 让步，妥协；特许权；优惠票价
+depressed adj. 沮丧的，抑郁的；不景气的
+divine adj. 神的，神圣的；极好的
+proposition n. 主张，观点；提议；命题
+magnificent adj. 宏伟的，壮丽的；极好的
+custody n. 监护权；拘留，羁押；保管
+delegate n. 代表 / v. 委派，授权
+monopoly n. 垄断，专营；垄断企业
+weird adj. 奇怪的，怪异的
+allege v. （无证据地）指控，声称
+commodity n. 商品；有用的东西
+ballot n. 投票选举；选票 / v. 投票表决
+auction n. 拍卖 / v. 拍卖
+marginal adj. 微小的，少量的；边缘的；页边的
+reminder n. 提醒，提示；催单
+conceal v. 隐藏，隐瞒
+holding n. 股份；持有的财产；馆藏；租种的土地
+protocol n. 协议，草案；礼仪；（医疗、实验）规程
+hostility n. 敌意，敌对；（复数）战斗
+plunge v. 骤降；跳入，猛地落下；使陷入 / n. 骤降；跳水
+sack n. 麻袋，粗布袋；解雇 / v. 解雇；洗劫
+proclaim v. 宣布，宣告；表明
+costume n. 服装，戏服
+rhetoric n. 修辞，修辞学；华丽空洞的言辞
+creep v. 悄悄移动；爬行，蔓延 / n. 讨厌的人
+testify v. 作证，证明；表明
+plea n. 恳求，请求；（被告的）抗辩；借口
+sentiment n. 情绪，看法；感伤
+anonymous adj. 匿名的，不知名的；无特色的
+justification n. 正当理由，辩护
+contend v. 声称，主张；竞争，争夺；应对（contend with）
+elaborate adj. 精心制作的，复杂的 / v. 详细说明；精心制作
+broker n. 经纪人，中间人 / v. 安排，协商
+marked adj. 显著的，明显的；有标记的
+compliance n. 遵守，服从
+parameter n. 参数；界限，范围
+predecessor n. 前任，前辈；前身
+compel v. 强迫，迫使
+composer n. 作曲家
+aesthetic adj. 审美的，美学的；美的 / n. 美学，审美观
+hut n. 小屋，棚屋
+statutory adj. 法定的，法令规定的
+portray v. 描绘，描写；扮演
+intact adj. 完好无损的，完整的
+trophy n. 奖杯，奖品；战利品
+dictate v. 口述，听写；命令，支配；决定 / n. 命令，准则
+circulation n. 流通，传播；（血液）循环；（报刊）发行量
+punch v. 用拳猛击；打孔；按（键） / n. 一拳；打孔机；潘趣酒
+remains n. 剩余物，残留；遗迹；遗体
+rib n. 肋骨；肋状物
+outfit n. 全套服装；团队，机构；全套装备 / v. 装备，供给
+matrix n. 矩阵；（社会、政治等的）环境，母体；基质
+formulate v. 制定，规划；确切表达
+reassure v. 使安心，打消……的疑虑
+directive n. 指令，指示 / adj. 指导的
+prospective adj. 预期的，未来的；可能成为的
+embody v. 体现，使具体化；包含
+faction n. 派别，小集团；派系斗争
+gospel n. 福音；信条，真理；福音音乐
+franchise n. 特许经营权；特许经销店；选举权 / v. 授予特许经营权
+pant v. 喘气，气喘吁吁；渴望 / n. 喘息
+cult n. 异教团体，邪教；狂热崇拜 / adj. 受特定群体欢迎的
+evoke v. 唤起，引起（记忆、情感）
+shove v. 猛推，推挤；乱塞 / n. 猛推
+inmate n. （监狱等的）被收容者，囚犯
+mandatory adj. 强制的，法定的，义务的
+configuration n. 配置，布局；构造，外形
+referendum n. 全民公决，公民投票
+valve n. 阀门；（心脏的）瓣膜；（乐器的）活塞
+spatial adj. 空间的
+methodology n. 方法论，一套方法
+corps n. 军团，部队；（从事某工作的）一群人
+cocaine n. 可卡因
+motif n. 主题，主旨；装饰图案
+incur v. 招致，遭受；引起
+tilt v. （使）倾斜；（使）倾向于 / n. 倾斜
+shatter v. 打碎，粉碎；使破灭；使极度震惊
+differentiate v. 区分，辨别；使不同
+pal n. 朋友，伙伴
+sip v. 小口喝，抿 / n. 一小口
+forge v. 锻造；伪造；建立（牢固关系） / n. 铁匠铺；熔炉
+nicely adv. 很好地，令人满意地；友好地
+encompass v. 包含，涉及；围绕
+confer v. 授予（学位、权利）；商讨，协商
+implicit adj. 含蓄的，不言明的；内含的；绝对的
+inflict v. 使遭受（打击、伤害等）
+par n. 同等水平；标准杆；票面价值
+terrain n. 地形，地势
+litigation n. 诉讼
+bearing n. 关系，影响；举止，姿态；方位；轴承
+rattle v. （使）发出咔嗒声；使慌乱，使紧张 / n. 咔嗒声；拨浪鼓
+correlate v. （使）相互关联 / n. 相关物
+mound n. 土堆，土丘；一堆
+psychiatrist n. 精神科医生
+hull n. 船身，船体；（果实的）外壳 / v. 去壳
+tenure n. 任期；（大学教师的）终身职位；（土地）占有权
+trauma n. 精神创伤；外伤
+equilibrium n. 平衡，均衡；平静
+coherent adj. 连贯的，条理清楚的；一致的
+tract n. 大片土地；（器官的）道，束；小册子
+reconciliation n. 和解，和好；协调一致
+inhibit v. 抑制，阻碍；使拘束
+quantum n. 量子；数量
+wary adj. 谨慎的，提防的
+paradigm n. 范式，典范；词形变化表
+velocity n. 速度
+arsenal n. 军火库，兵工厂；武器储备
+node n. 节点；（植物的）节；结节
+gauge n. 测量仪表；标准，尺度；轨距 / v. 估计，判断；测量
+appraisal n. 评价，评估，鉴定
+flip v. （使）快速翻转；轻弹，抛；浏览 / n. 空翻；轻抛
+haven n. 避难所，安全的地方
+turning n. 转弯处，岔路口
+sweeping adj. 彻底的，影响广泛的；过于笼统的 / n. 清扫
+prone adj. 易于……的，有……倾向的；俯卧的
+beneficiary n. 受益人，受惠者
+formulation n. 制定；（药、化妆品的）配方；表达方式
+mummy n. 木乃伊；妈咪
+potent adj. 强有力的；效力大的
+regression n. 退化，倒退；（统计）回归
+manifestation n. 表现，显示；表现形式
+nucleus n. 原子核；细胞核；核心
+juvenile adj. 青少年的；幼稚的 / n. 青少年
+wicked adj. 邪恶的，缺德的；调皮的；（口语）极好的
+logo n. 标识，徽标
+finely adv. 精细地，细微地；精美地
+substantive adj. 实质性的，重大的
+embed v. 嵌入，把……插入；使深植于
+con v. 欺骗，诈骗 / n. 骗局；反对的理由
+slash v. 大幅削减；砍，划破 / n. 砍；伤口；斜线号
+lethal adj. 致命的；危害极大的
+marital adj. 婚姻的，夫妻间的
+fixture n. 固定装置；（定期的）体育赛事；固定成员
+retention n. 保持，保留；记忆力；滞留
+constrain v. 限制，约束；强迫
+underlie v. 构成……的基础，是……的起因
+robust adj. 强健的；坚固的；稳健的，强劲的
+ulcer n. 溃疡
+asylum n. （政治）庇护，避难；精神病院
+bout n. （疾病的）发作；一阵，一段；（拳击）比赛
+intimacy n. 亲密；亲密的言行
+dangle v. 悬荡，悬挂；以……引诱
+lure v. 引诱，诱惑 / n. 诱惑力；诱饵
+slab n. 厚板，厚片
+proximity n. （时间、空间的）接近，邻近
+allegiance n. 忠诚，效忠
+ensemble n. 合奏组，剧团；整体；全套服装
+align v. （使）排成一行，对齐；使一致；结盟
+reverend n. （对牧师的尊称）牧师，神父
+dub v. 把……称为；给……配音
+electorate n. 全体选民
+fitting adj. 合适的，恰当的 / n. 试穿；配件，装置
+proliferation n. 激增，扩散；增殖
+kin n. 亲属，家族
+variant n. 变体，变种 / adj. 不同的
+plasma n. 血浆；等离子体
+serum n. 血清；浆液
+curator n. （博物馆、美术馆的）馆长，策展人
+drape v. 悬挂，披；装饰 / n. 帘，帷幕
+pressing adj. 紧迫的，迫切的
+lurk v. 潜伏，埋伏；潜在
+mediate v. 调停，调解；促成
+plaster n. 灰泥；石膏；创可贴 / v. 抹灰泥；厚厚地涂抹
+turmoil n. 混乱，动荡；焦虑
+stark adj. 明显的，鲜明的；严酷的；荒凉的；完全的
+pragmatic adj. 务实的，讲求实际的；语用的
+culminate v. 达到顶点，以……告终（culminate in）
+consortium n. 财团，联合企业
+beating n. 打，殴打；惨败
+peripheral adj. 次要的；外围的，边缘的 / n. 外围设备
+cute adj. 可爱的；机灵的
+pastoral adj. 田园的，乡村的；牧师的 / n. 田园诗
+advent n. 到来，出现
+covenant n. 契约，盟约；协议
+generic adj. 一般的，通用的；类的；（药品）无商标的
+probation n. 试用期；缓刑
+hiss v. 发出嘶嘶声；发嘘声 / n. 嘶嘶声；嘘声
+mosaic n. 马赛克，镶嵌图案；拼合体
+elusive adj. 难以捉摸的；难找的，难得到的
+foul adj. 肮脏恶臭的；令人厌恶的；恶劣的 / n. 犯规 / v. 犯规；弄脏
+plaque n. 匾牌，纪念牌；牙菌斑
+vet n. 兽医；老兵 / v. 审查
+payroll n. 工资单；工资总额
+composite adj. 合成的，复合的 / n. 合成物
+squash v. 压扁，挤；制止，镇压 / n. 壁球；南瓜；果汁饮料
+pending adj. 待定的，未决的；即将发生的 / prep. 在……之前，直到
+shuffle v. 拖着脚走；洗牌；打乱次序 / n. 洗牌；调整
+rap n. 说唱乐；快速敲击；指责 / v. 敲击；厉声批评
+convoy n. 护送队，车队，船队 / v. 护送
+cram v. 塞满，挤满；临时死记硬背
+colon n. 冒号；结肠
+cape n. 披肩，斗篷；海角，岬
+repression n. 镇压；压抑，抑制
+lucrative adj. 利润丰厚的，赚钱的
+scholarly adj. 学术的；博学的
+exacerbate v. 使恶化，使加剧
+complementary adj. 互补的，补充的
+pharmaceutical adj. 制药的，药物的 / n. 药物
+preclude v. 阻止，排除，使不可能
+perimeter n. 周长；边缘，外围
+contingency n. 可能发生的事，意外事件
+incoming adj. 进来的，到达的；新当选的，新任的
+niche n. 合适的位置；（市场的）缝隙，商机；壁龛；生态位
+affinity n. 喜爱，亲近感；密切关系，相似；亲和力
+buffer n. 缓冲，缓冲物；（计算机）缓冲区 / v. 缓冲，保护
+frantic adj. 慌乱的，忙乱的；（因恐惧等）发狂的
+efficacy n. 功效，效力
+injunction n. 禁令，强制令；命令
+ascertain v. 查明，弄清
+reminiscent adj. 使人联想起……的（reminiscent of）；怀旧的
+void n. 空虚，空白；空间 / adj. 无效的；缺乏的 / v. 使无效
+backdrop n. （事情发生的）背景；背景幕布
+scary adj. 可怕的，吓人的
+alleviate v. 减轻，缓和
+amnesty n. 大赦，赦免
+conjure v. 变戏法；使想起（conjure up）
+avert v. 避免，防止；转移（目光）
+tab n. 标签，拉环；账单；制表键，标签页
+brace v. 使做好准备；支撑，加固 / n. 支架；牙箍；（复数）背带
+flicker v. 闪烁，摇曳；闪现 / n. 闪烁；（情感的）一闪
+intrinsic adj. 内在的，固有的，本质的
+mortar n. 砂浆，灰泥；迫击炮；研钵
+dire adj. 极其严重的，可怕的；极差的
+foil n. 箔，锡纸；陪衬 / v. 挫败，阻止
+aerospace n. 航空航天（工业）
+revert v. 恢复，回到（原状、原题）；归还
+pinch v. 捏，掐；夹痛；（口语）偷 / n. 捏；一撮
+scrub v. 用力擦洗；取消 / n. 擦洗；灌木丛
+memorandum n. 备忘录
+rein n. 缰绳；（复数）控制权 / v. 控制，约束（rein in）
+flank n. 侧面，侧翼；胁腹 / v. 位于……的侧面
+canoe n. 独木舟，皮划艇 / v. 划独木舟
+grievance n. 不满，委屈；申诉
+warranty n. 保修单，保证书
+plank n. 木板；政策要点
+benign adj. 良性的；温和的，和善的
+aquarium n. 水族馆；鱼缸
+lateral adj. 侧面的，横向的
+mumble v. 含糊地说，咕哝 / n. 咕哝
+parasite n. 寄生虫，寄生植物；依赖他人者
+patronage n. 资助，赞助；光顾，惠顾；任免权
+confide v. 吐露（秘密）；信赖（confide in）
+loft n. 阁楼；（由仓库改建的）公寓
+bypass n. 旁道，绕行路；（心脏）搭桥手术 / v. 绕过，避开；越过（程序）
+whisk v. 搅打（鸡蛋等）；迅速带走 / n. 打蛋器
+buddy n. 好朋友，伙伴
+battalion n. （军队的）营；大批人
+intimidate v. 恐吓，威胁
+wield v. 行使，运用（权力）；挥舞，使用（工具）
+chuck v. 扔，抛；放弃
+folder n. 文件夹
+redundant adj. 多余的；被裁员的；累赘的
+propel v. 推动，推进；驱使
+suffice v. 足够，满足要求
+anguish n. 极度痛苦
+redemption n. 赎回；拯救，救赎；（股票的）兑现
+redundancy n. 裁员；多余，冗余
+hub n. 中心，枢纽；轮毂
+forensic adj. 法医的，刑侦科学的；法庭的
+impetus n. 动力，推动力，促进
+juror n. 陪审员
+nominal adj. 名义上的；（费用）极少的；名词性的
+prominence n. 重要，著名；突出，显眼
+evangelical adj. 福音派的；狂热宣传的
+saga n. 长篇传奇，家族故事；一连串的事件
+succumb v. 屈服，屈从；（因病）死亡
+provisional adj. 临时的，暂定的
+cavity n. 洞，腔；（牙齿的）蛀洞
+stalk n. 茎，柄 / v. 悄悄跟踪；趾高气扬地走
+intuition n. 直觉
+deliberation n. 深思熟虑；商议，审议；从容
+harass v. 骚扰，烦扰；不断袭击
+scripture n. 圣经，经文
+skinny adj. 极瘦的；（衣服）紧身的
+relentless adj. 持续不断的；不懈的；无情的
+lust n. 强烈的欲望；性欲 / v. 渴望
+lush adj. 茂盛的，郁郁葱葱的；豪华的
+marking n. 记号，斑纹；评分，批改
+rig v. （用不正当手段）操纵；装配 / n. 钻井平台；成套设备
+validate v. 证实，验证；使生效；认可
+transcend v. 超越，超出
+preoccupied adj. 心事重重的；全神贯注的
+derby n. （同城）德比大战；赛马会；（美）圆顶礼帽
+convene v. 召集，召开（会议）
+converge v. 汇集，聚集；趋同；（线条等）会合
+adorn v. 装饰，装扮
+contour n. 轮廓，外形；等高线
+ram v. 猛撞；用力塞 / n. 公羊
+deterrent n. 威慑力量，制止物 / adj. 威慑的
+martial adj. 军事的，战争的；尚武的
+anomaly n. 异常，反常（现象）
+nostalgia n. 怀旧，念旧
+bum n. 流浪汉；懒汉；（英，口语）屁股
+bunker n. 地堡，掩体；（高尔夫）沙坑；煤舱
+aggregate n. 总数，合计 / adj. 总计的 / v. 合计；聚集
+parsley n. 欧芹
+dice n. 骰子 / v. 把（食物）切丁
+unleash v. 释放，发泄；使爆发
+hack v. 非法侵入（计算机）；砍，劈 / n. 雇佣文人；（电脑）窍门
+adversary n. 对手，敌手
+solvent n. 溶剂 / adj. 有偿付能力的
+fingertip n. 指尖
+iris n. 虹膜；鸢尾花
+vicinity n. 附近，邻近地区
+hierarchical adj. 等级制度的，分层的
+fumble v. 笨手笨脚地摸索；结结巴巴地说；失球 / n. 摸索
+huddle v. 挤作一团，蜷缩 / n. 拥挤的一群
+mar v. 破坏，损毁
+overt adj. 公开的，明显的
+necessitate v. 使成为必要
+apprehension n. 忧虑，担心；逮捕；理解
+clump n. （树、草的）丛，簇；块 / v. 聚成一团
+rinse v. 冲洗，漂洗 / n. 冲洗；染发剂
+emanate v. 发出，散发（emanate from 源自）
+ledge n. 窗台；壁架，岩架
+defer v. 推迟，延期；听从，遵从（defer to）
+wording n. 措辞，用语
+crook n. 骗子；弯曲处；（牧羊人的）曲柄杖 / v. 弯曲（手指）
+perpetuate v. 使持续，使永久化
+maze n. 迷宫；错综复杂
+forefront n. 最前沿，重要位置
+prudent adj. 谨慎的，审慎的
+ecstasy n. 狂喜，心醉神迷
+simmer v. 用文火煮，炖；（冲突等）酝酿
+hamper v. 妨碍，阻碍 / n. （带盖的）食篮
+segregation n. 隔离；种族隔离
+mesh n. 网状物，网 / v. （使）吻合，协调
+facet n. 方面；（宝石的）琢面
+# Words that a high school teaches as well. They come last in the lists.
+power n. 力量；权力；能力；电力；大国 / v. 驱动，供以动力
+view n. 看法，观点；视野；景色 / v. 看待；观看
+figure n. 数字；人物；身材，体形；图表 / v. 认为；弄清楚（figure out）
+subject n. 主题；科目；研究对象；主语 / adj. 易受……影响的 / v. 使遭受
+approach n. 方法，途径；接近 / v. 接近，靠近；着手处理
+represent v. 代表；表示，象征；描绘
+performance n. 表现，业绩；表演，演出；性能
+range n. 范围；一系列；山脉 / v. （在一定范围内）变化；排列
+staff n. 全体员工，工作人员 / v. 为……配备人员
+apply v. 申请；应用；适用；涂抹
+account n. 账户；描述，报告；解释 / v. 解释，说明；（在数量上）占（account for）
+concern n. 担忧；关心的事；公司 / v. 涉及，与……有关；使担心
+charge n. 费用；指控；主管；电荷 / v. 收费；指控；充电；冲锋
+character n. 性格；人物，角色；特点；文字，字符
+pattern n. 模式，规律；图案，花样；样板 / v. 仿照
+cell n. 细胞；单人牢房；电池；小格
+affect v. 影响；使感动；（疾病）侵袭；假装
+remove v. 移走，去除；脱掉；免除（职务）
+relate v. 有联系，把……联系起来；讲述；理解，认同（relate to）
+treat v. 对待；治疗；处理；款待 / n. 款待；乐事
+refer v. 提到，谈及；参考，查阅；指的是；转交，提交
+specific adj. 具体的，明确的；特定的；特有的
+tend v. 倾向于，往往会；照料，照看
+reflect v. 反映；反射；认真思考
+determine v. 决定；确定，查明；下决心
+press n. 报刊，新闻界；出版社；印刷机 / v. 按，压；催促
+commitment n. 承诺；投入，奉献；承担的义务
+appreciate v. 欣赏；感激；领会；升值
+attend v. 出席，参加；上（学、教堂）；处理，照料（attend to）
+track n. 小道；足迹，踪迹；跑道；轨道；曲目 / v. 跟踪，追踪
+strike v. 撞击，打；突然想到；（灾难）侵袭；罢工 / n. 罢工；袭击
+credit n. 信用，赊购；学分；赞扬，功劳 / v. 把……归功于；存入（账户）
+spot n. 地点；斑点；少量 / v. 看出，发现
+handle v. 处理，应付；拿，触摸 / n. 把手，柄
+block n. 街区；大块；大楼；障碍 / v. 堵塞，阻挡
+roll v. 滚动，翻滚；卷 / n. 卷；名单；面包卷
+sheet n. 床单；一张（纸）；薄片
+suit n. 套装，西服；诉讼 / v. 适合；相配
+fairly adv. 相当地；公平地
+means n. 方法，手段；收入，财力
+concentrate v. 集中（注意力），专心；聚集；浓缩 / n. 浓缩物
+latter adj. 后者的；后半的，后期的 / n. 后者
+opening n. 开口，洞；开始；（职位）空缺；开幕式 / adj. 开始的
+leading adj. 主要的，最重要的；领先的
+tear n. 眼泪；裂口 / v. 撕裂，撕掉；飞奔
+consist v. 由……组成（consist of）；在于（consist in）
+process n. 过程，进程；工序 / v. 加工；处理
+court n. 法院，法庭；球场；宫廷 / v. 讨好；追求
+major adj. 主要的，重大的 / n. 主修科目；少校 / v. 主修（major in）
+case n. 情况，实例；案件；病例；箱，盒
+stage n. 阶段；舞台 / v. 上演；举行，组织
+argue v. 争论，争吵；主张，认为；论证
+particular adj. 特定的，特别的；挑剔的 / n. 细节，详情
+effect n. 影响，效果；结果 / v. 实现，引起
+base n. 基础；底部；基地，总部 / v. 以……为基础
+project n. 项目，工程；课题 / v. 预测，推断；投射；突出
+amount n. 数量，数额 / v. 总计，等于（amount to）
+occur v. 发生；存在，出现；（想法）被想到（occur to）
+per prep. 每，每一；按照
+security n. 安全，保安；保障；（复数）证券
+support v. 支持；支撑；供养；证实 / n. 支持；支撑物
+benefit n. 益处，好处；福利，补助金 / v. 有益于；受益
+firm n. 公司 / adj. 坚固的，结实的；坚定的 / v. 使坚固
+production n. 生产，产量；（电影、戏剧的）制作，作品
+indicate v. 表明，显示；指示；暗示
+legal adj. 法律的；合法的
+attack v. 攻击，抨击；（疾病）侵袭 / n. 攻击；（疾病）发作
+style n. 风格，作风；样式，款式；时尚
+union n. 工会；联盟，联合；结合
+scene n. 场景，（戏剧的）一场；现场；景色
+physical adj. 身体的；物质的，有形的；物理的 / n. 体检
+administration n. 管理，行政；（美国）政府
+suffer v. 遭受，经历；受苦；（因病）受折磨；变差
+demand n. 需求；要求 / v. 要求；需要
+principle n. 原则；原理；道德准则
+bar n. 酒吧；条，棒；障碍；律师业 / v. 阻挡，禁止
+perform v. 表演，演奏；执行，履行；表现
+budget n. 预算 / v. 编制预算 / adj. 便宜的
+function n. 功能，作用；函数；宴会 / v. 运转，起作用
+title n. 标题，题目；头衔；冠军
+agent n. 代理人，经纪人；特工；（化学）剂；原动力
+operate v. 操作；运转；经营；动手术
+affair n. 事务，事情；风流韵事
+senior adj. 级别高的，资深的；年长的；高年级的 / n. 年长者；（美国）毕业班学生
+focus v. 集中（注意力），聚焦 / n. 焦点，重点
+lack n. 缺乏，不足 / v. 缺乏，没有
+association n. 协会，社团；关联，联系；联想
+survive v. 幸存，活下来；比……活得长；挺过
+shot n. 射击，开枪；镜头，照片；投篮，击球；注射；尝试
+average adj. 平均的；普通的 / n. 平均数；一般水平
+consequence n. 结果，后果；重要性
+branch n. 树枝；分支，分店，分部 / v. 分岔
+tough adj. 艰难的；坚强的，结实的；严厉的；（肉）老的
+link n. 联系，关联；链接；（链条的）环 / v. 连接，联系
+due adj. 到期的；预期的；应得的；由于（due to） / n. （复数）应付款
+border n. 边界，国界；边缘 / v. 与……接壤
+appearance n. 外貌，外观；出现；露面
+familiar adj. 熟悉的；通晓的（familiar with）；亲近的
+instrument n. 仪器，器械；乐器；手段
+equal adj. 相等的；平等的；能胜任的 / n. 同等的人 / v. 等于；比得上
+minority n. 少数；少数民族，少数群体
+stress n. 压力，紧张；强调；重音 / v. 强调；使紧张
+band n. 乐队；一群人；带子；波段
+# The school book has these for one phrase or one passage only.
+factor n. 因素；系数，因子 / v. 把……纳入考虑（factor in）
+demonstrate v. 证明，说明；示范；示威游行
+facility n. 设施，设备；场所；才能，天赋
+commission n. 委员会；佣金；委托 / v. 委托（创作、调查等）
+# Not in any list. The search shows this.
+orange n. 橙子，橘子，柑橘；橙色，橘黄色 / adj. 橙色的，橘黄色的
+wood n. 木头，木材；树林 / adj. 木制的

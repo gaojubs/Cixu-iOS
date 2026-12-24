@@ -1,0 +1,32 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'cixu'
+version = '1.0.0'
+
+// The rows of numbers for the dictionary are the same file as on iPhone.
+def meanings = layout.buildDirectory.dir('generated/meanings')
+def copyMeanings = tasks.register('copyMeanings', Sync) {
+  from('../ios/Meaning') {
+    include 'meaning.bin', 'characters.txt'
+  }
+  into meanings.map { it.dir('cixu') }
+}
+tasks.named('preBuild') { dependsOn copyMeanings }
+
+android {
+  namespace 'expo.modules.cixu'
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+    consumerProguardFiles 'proguard-rules.pro'
+  }
+  sourceSets.main.assets.srcDirs += meanings.get().asFile
+}
+
+dependencies {
+  implementation 'com.facebook.react:react-android'
+  implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.31.1'
+}

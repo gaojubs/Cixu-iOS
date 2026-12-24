@@ -308,6 +308,7 @@ async function testTransfer() {
     create() {}
     async write(content) { mock.text = content; }
     async text() { if (mock.unreadable) throw new Error('native text error'); return mock.text; }
+    delete() { mock.deleted = this.uri; }
   }
   const modules = {
     'react-native':{Platform:{OS:'ios'}},
@@ -329,6 +330,7 @@ async function testTransfer() {
     assert.match(mock.uri,/\.csv$/);
     mock.selected='临时词库.csv';
     const first = await transfer.pickWords();
+    assert.equal(mock.deleted,'test://selected');
     assert.equal(first.deck,'临时词库');
     assert.equal(first.cards.length,1);
     assert.equal(first.cards[0].word,'recall');
@@ -344,9 +346,14 @@ async function testTransfer() {
     await assert.rejects(transfer.pickWords(),/从备份恢复/);
     // A spreadsheet saved in a Chinese encoding is a common first attempt.
     mock.unreadable=true;
+    mock.deleted=null;
     await assert.rejects(transfer.pickWords(),/CSV UTF-8/);
     await assert.rejects(transfer.pickBackup(),/JSON 备份/);
+    assert.equal(mock.deleted,'test://selected');
     mock.unreadable=false;
+    // Android reads such a file all the same, and gets nonsense.
+    mock.text=new TextDecoder().decode(Uint8Array.from([0x68,0x61,0x6e,0x64,0x2c,0xca,0xd6,0x0a]));
+    await assert.rejects(transfer.pickWords(),/CSV UTF-8/);
     const state = initialState(start);
     await transfer.exportBackup(state);
     assert.match(mock.uri,/词序备份-.*\.json$/);

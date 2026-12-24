@@ -3,7 +3,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {newDrag,trackDrag,settleDrag}=require('../src/pickerDrag');
-const {palette}=require('../src/appearance');
+const {palette,wallpaperNames}=require('../src/appearance');
 const {rowPronunciation}=require('../src/libraryData');
 
 function luminance(color) {
@@ -16,12 +16,21 @@ function contrast(a,b) {
   return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
 }
 
-test('both glass palettes have readable text on paper and prominent actions',()=>{
-  for (const dark of [false,true]) {
-    const t=palette(dark);
-    for (const foreground of [t.ink,t.muted,t.accent]) assert.ok(contrast(t.paper,foreground)>=4.5,foreground);
-    assert.ok(contrast(t.accent,t.buttonInk)>=4.5,'button');
+test('text and actions can be read in the colours of every wallpaper, by day and at night',()=>{
+  const seen=new Set();
+  for (const wallpaper of Object.keys(wallpaperNames)) for (const dark of [false,true]) {
+    const t=palette(dark,wallpaper), name=wallpaper+(dark?' night ':' day ');
+    for (const ground of [t.paper,t.panel,t.raised]) for (const text of [t.ink,t.muted,t.accent]) {
+      assert.ok(contrast(ground,text)>=4.5,name+ground+' '+text);
+    }
+    assert.ok(contrast(t.accent,t.buttonInk)>=4.5,name+'button');
+    seen.add(t.accent);
+    // Cards show the picture, unless less transparency is asked for.
+    assert.match(t.card,/^#[\da-f]{8}$/);
+    assert.match(palette(dark,wallpaper,true).card,/^#[\da-f]{6}$/);
   }
+  assert.equal(seen.size,10);
+  assert.equal(palette(false,'gone'),palette(false,'ice'));
 });
 
 test('picker tracks the lens, resists boundary jitter, respects reversal and clamps a flick',()=>{

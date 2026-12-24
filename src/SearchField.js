@@ -1,6 +1,6 @@
 import React, {useImperativeHandle, useRef} from 'react';
-import {Platform, StyleSheet, TextInput, View} from 'react-native';
-import {Glass, Glyph, IconButton, useTheme} from './ui';
+import {Platform, StyleSheet, View} from 'react-native';
+import {Glass, Glyph, IconButton, Input, useTheme} from './ui';
 
 /** @param {import('./SearchField.types').SearchFieldProps} props */
 export function SearchField({
@@ -21,11 +21,9 @@ export function SearchField({
   const input = (
     <View style={[styles.field, {minHeight:embedded ? 54 : 45}]}>
       <Glyph name="magnifyingglass" size={17} color={t.muted} style={styles.fixed}/>
-      <TextInput ref={field} value={value} onChangeText={onChangeText} placeholder={placeholder}
+      <Input ref={field} value={value} onChangeText={onChangeText} placeholder={placeholder}
         accessibilityLabel={accessibilityLabel} autoCapitalize="none" autoCorrect={false} spellCheck={false}
-        style={[styles.input, {fontFamily:t.body, color:t.ink}]} selectionColor={t.accent}
-        placeholderTextColor={t.muted} keyboardAppearance={t.dark ? 'dark' : 'light'}
-        returnKeyType="search" submitBehavior={onSubmit ? 'submit' : 'blurAndSubmit'}
+        style={styles.input} returnKeyType="search" submitBehavior={onSubmit ? 'submit' : 'blurAndSubmit'}
         onSubmitEditing={e => onSubmit?.(e.nativeEvent.text ?? value)}
         onKeyPress={({nativeEvent:e}) => {if (e.key === 'Escape' && !('isComposing' in e && e.isComposing)) onEscape?.();}}/>
       {value ? <IconButton name="xmark" size={15} color={t.muted} label={clearLabel} onPress={clear} style={styles.fixed}/> : null}

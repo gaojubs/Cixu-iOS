@@ -15,6 +15,13 @@ async function open() {
   return db;
 }
 
+// All rows as one text. With every word list there are some 25,000 cards, and
+// one long array is read much faster than so many short ones.
+async function readRows(tx, table) {
+  const row = await tx.getFirstAsync("SELECT group_concat(body,',') AS list FROM (SELECT body FROM " + table + ' ORDER BY rowid)');
+  return JSON.parse('[' + (row?.list || '') + ']');
+}
+
 async function read(db) {
   let state = null;
   await db.withExclusiveTransactionAsync(async tx => {
@@ -28,11 +35,9 @@ async function read(db) {
       }
       return;
     }
-    const cards = await tx.getAllAsync('SELECT body FROM cards ORDER BY rowid');
-    const events = await tx.getAllAsync('SELECT body FROM events ORDER BY rowid');
     state = {
       revision:meta.revision, settings:JSON.parse(meta.settings), homeDeck:meta.deck,
-      cards:cards.map(row => JSON.parse(row.body)), events:events.map(row => JSON.parse(row.body)),
+      cards:await readRows(tx,'cards'), events:await readRows(tx,'events'),
     };
   });
   return state;
